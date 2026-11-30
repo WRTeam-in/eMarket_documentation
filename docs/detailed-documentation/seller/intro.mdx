@@ -1,0 +1,169 @@
+---
+sidebar_position: 0
+slug: /detailed-documentation/seller
+title: Seller Panel Overview & Dashboard
+description: How a seller signs in to the eMarket seller panel, registers a new store, uses the header controls and reads the seller dashboard, with a map of every seller panel page.
+---
+
+# eMarket Seller Panel — Detailed Documentation
+
+The seller panel is the web panel of one store (seller). A seller manages only their own orders, products, delivery boys, Point of Sale, payouts and reports here. Everything the seller sees is limited to their own store: reports show the pill **Your store only**, and product lists show only the seller's products.
+
+The examples on these pages use the demo store **RealPizza** in the **Food Delivery** module.
+
+---
+
+## 1. Login (`/seller/login`)
+
+![Seller login](/img/detailed-documentation/seller/login.webp)
+
+### Overview
+The shared login page for all three panels. The switch at the top has **Admin**, **Seller** and **Delivery**; **Seller** is selected on `/seller/login` and the page says "Welcome Back! Please login to your seller account".
+
+### Screen layout
+
+| Field / link | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Email Address | Yes | The seller's login email (or a seller user's email, see [Seller Users](./staff.mdx#1-seller-users-sellerusers)). | owner@realpizza.com |
+| Password | Yes | The eye icon shows or hides the password. | |
+| Forgot Password? | — | Opens `/forgot-password` ("Reset Your Password Here"), where a reset link can be requested. | |
+| Login | — | Signs in and opens the [Dashboard](#4-dashboard-seller). | |
+| Register | — | "Don't have an account? Register" opens `/seller/register`. | |
+
+### Tutorial: Sign in to the seller panel
+Scenario: the owner of RealPizza starts the working day.
+
+1. Open `/seller/login` (or open `/login` and click **Seller** in the switch).
+2. Enter the **Email Address** and **Password**.
+3. Click **Login**.
+
+**Result:** the seller dashboard opens with "Welcome, RealPizza".
+
+:::tip Tips
+- Forgot the password? Click **Forgot Password?**. A signed-in seller changes the password in [Settings](./settings.mdx#3-settings-sellersettings) or with **Change password** in the profile menu.
+- Seller users (staff accounts) use the same login page with their own email and password.
+:::
+
+---
+
+## 2. Seller Registration (`/seller/register`)
+
+![Seller registration](/img/detailed-documentation/seller/register.webp)
+
+### Overview
+The **Complete Seller Profile** form a new store fills in to apply as a seller. **Back to login** returns to the login page. After **Complete**, the admin reviews and approves the seller in the admin panel (see [Sellers](../sellers.mdx)).
+
+### Field reference
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Name / Email / Mobile | Yes | Owner details. The email is the login. | Rahul Mehta |
+| Password / Confirm Password | Yes | Login password; both must match. | |
+| Select Module | Yes | The module the store sells in. | Food Delivery |
+| Category access | Yes | **All Categories** ("Gets every category of the module, including new ones") or **Selected categories** (pick them). | All Categories |
+| Store Name | Yes | Name shown to customers. | RealPizza |
+| Select or Search City | Yes | One or more cities the store serves. | Bhuj |
+| Who Delivers My Orders? | Yes | **Admin's Delivery Boys** or **My Own Delivery Boys**. "This can only be changed later by an admin, not by you - choose carefully." | My Own Delivery Boys |
+| Logo | Yes | Store logo upload. | |
+| Store Description | Yes | Rich-text description. | |
+| Custom Fields | As set by admin | By default: Tax Name, Tax Number, PAN Number, NID (National ID) upload, Address Proof upload, Bank Name, Bank A/C No., Bank IFSC, A/C Name. | GST / 24ABCDE1234F1Z5 |
+
+:::caution Choose the delivery option carefully
+**Who Delivers My Orders?** decides whether the [Delivery](./delivery.mdx) pages are useful to you. Only the admin can change it later.
+:::
+
+---
+
+## 3. Header Controls
+
+![Profile menu](/img/detailed-documentation/seller/profile-menu.webp)
+
+The top bar is the same on every page:
+
+| Control | What it does |
+| --- | --- |
+| ☰ (menu) | Collapses or expands the sidebar. |
+| **Search** (⌘K / Ctrl+K) | Opens the command palette: type a page name and press Enter. ↑↓ navigate, ↵ opens, Esc closes. |
+| **POS** | Opens the [Point of Sale](./pos.mdx#1-point-of-sale-sellerpoint_of_sale). |
+| Moon icon | Switches light / dark theme. |
+| Globe icon | Opens the customer website in a new tab. |
+| Bell (with count) | Notifications; **See all notifications** opens the full list. |
+| Translate icon | Panel language (for example English, Arabic, Hindi). |
+| Store name / **Seller** | Profile menu: "Hello, RealPizza!", **My Profile**, **Settings**, **Install eMarket** (install the panel as an app), the store **Active / Inactive** switch, **Change password** and **Logout**. |
+
+The **Active / Inactive** switch in the profile menu opens or closes the store for customers (for example when the kitchen closes early).
+
+![Command palette](/img/detailed-documentation/seller/command-palette.webp)
+
+### Tutorial: Jump to a page with Ctrl + K
+1. Press **Ctrl + K** (⌘K on a Mac) or click **Search**.
+2. Type `order`. The palette lists **Orders**, **Orders Report**, **Order-wise Tax Report** and **Self Pickup Orders**.
+3. Use ↑/↓ and press **Enter**.
+
+**Result:** the chosen page opens without using the sidebar.
+
+---
+
+## 4. Dashboard (`/seller`)
+
+![Seller dashboard](/img/detailed-documentation/seller/dashboard.webp)
+
+### Overview
+The first page after login: "Welcome, RealPizza", a greeting with today's date, and a summary of the store.
+
+### Screen layout
+
+| Card / panel | What it shows | Click opens |
+| --- | --- | --- |
+| **Orders** — Total Orders | All orders of the store (27 in the demo). | [Orders](./orders.mdx#1-orders-sellerorders) |
+| **Products** — Total Products | Number of products (7). | [Manage Products](./catalog.mdx#2-manage-products-sellermanage_products) |
+| **Category** — Total Categories | Categories the store can sell in (1). | [Categories](./catalog.mdx#1-categories-sellercategories) |
+| **Balance** — Total Balance | Wallet balance the seller can withdraw (₹ 3,630.40). | — (see [Withdrawal Requests](./finance.mdx#1-withdrawal-requests-sellerwithdrawal_requests)) |
+| **Product(S) Sold Out!** | Variants with stock 0 (1). | Sold Out Products list |
+| **Product(S) In Low Stock!** | Variants at or below the low stock limit (16). | Low Stock Products list |
+| **Weekly Sales** | Bar chart "Total Sale In Last Week (Month: …)" of sale amounts per day. | — |
+| **Order Out Lines** | Count per status: Payment Pending, Received, Processed, Shipped, Out for Delivery, Delivered, Pending, with a progress bar each. | — |
+| **Categorywise Product Count** | Donut chart of products per category (Pizza 7). | — |
+| **Latest Orders** | O.ID, User, Mobile, Total, D.Charges, Tax, Disc., Promo Disc., Wallet Used, F.Total, P.Method, D.Time, Status, Actions. **View Orders** opens the order list. | Order ID opens [Order Details](./orders.mdx#3-order-details-sellerordersviewid) |
+
+The **Sold Out** and **Low Stock** cards open a product list (`/seller/seller/product_info/sold_out`, `/…/low_stock`) with **Refresh** and **Add Product**.
+
+### Tutorial: Morning check of the store
+Scenario: RealPizza opens at 11:00.
+
+1. Look at **Order Out Lines**: 22 orders are still **Received**. Open **Orders** and process them.
+2. Click **Product(S) In Low Stock!** (16) and refill the stock in [Stock Management](./catalog.mdx#11-stock-management-sellermanage_stock).
+3. Check **Balance**; if it is high enough, send a [withdrawal request](./finance.mdx#1-withdrawal-requests-sellerwithdrawal_requests).
+
+**Result:** open orders, stock problems and payouts are handled before the lunch rush.
+
+---
+
+## 5. Sidebar Map
+
+| Sidebar entry | Route | Documented in |
+| --- | --- | --- |
+| Dashboard | `/seller` | [this page](#4-dashboard-seller) |
+| Orders | `/seller/orders` | [Orders](./orders.mdx#1-orders-sellerorders) |
+| Self Pickup Orders | `/seller/self_pickup_orders` | [Orders](./orders.mdx#2-self-pickup-orders-sellerself_pickup_orders) |
+| Delivery Boy Requests | `/seller/delivery_boy_requests` | [Delivery](./delivery.mdx#1-delivery-boy-requests-sellerdelivery_boy_requests) |
+| My Delivery Boys | `/seller/my_delivery_fleet` | [Delivery](./delivery.mdx#2-my-delivery-boys-sellermy_delivery_fleet) |
+| Delivery Boy Salary | `/seller/delivery_boy_salary` | [Delivery](./delivery.mdx#3-delivery-boy-salary-sellerdelivery_boy_salary) |
+| Categories | `/seller/categories` | [Catalog](./catalog.mdx#1-categories-sellercategories) |
+| Products → Add Product, Manage Products, Media, Bulk Upload, Bulk Update, Taxes, Brands, Addons, Attributes | `/seller/manage_products/create`, `/seller/manage_products`, `/seller/media`, `/seller/bulk_upload`, `/seller/bulk_update`, `/seller/taxes`, `/seller/brands`, `/seller/addons`, `/seller/attributes` | [Catalog](./catalog.mdx) |
+| Custom Fields | `/seller/custom_fields` | [Catalog](./catalog.mdx#10-custom-fields-sellercustom_fields) |
+| Stock Management | `/seller/manage_stock` | [Catalog](./catalog.mdx#11-stock-management-sellermanage_stock) |
+| Abandoned Carts | `/seller/carts` | [Orders](./orders.mdx#5-abandoned-carts-sellercarts) |
+| Return Requests | `/seller/return_requests` | [Orders](./orders.mdx#4-return-requests-sellerreturn_requests) |
+| Point of Sale | `/seller/point_of_sale` | [POS](./pos.mdx#1-point-of-sale-sellerpoint_of_sale) |
+| Cash registers | `/seller/pos_registers` | [POS](./pos.mdx#2-cash-registers-sellerpos_registers) |
+| Withdrawal Requests | `/seller/withdrawal_requests` | [Finance](./finance.mdx#1-withdrawal-requests-sellerwithdrawal_requests) |
+| Wallet Transactions | `/seller/seller_wallet_transactions` | [Finance](./finance.mdx#2-wallet-transactions-sellerseller_wallet_transactions) |
+| Reports → 12 report pages, Product Sales Report, Sales Reports, POS Reports, POS returns report, POS sales by user | `/seller/reports/*` and others | [Reports](./reports.mdx) |
+| Settings | `/seller/invoice_settings` | [Settings](./settings.mdx#1-invoice--receipt-settings-sellerinvoice_settings) |
+| Seller users → Seller users, Seller roles | `/seller/users`, `/seller/roles` | [Staff](./staff.mdx) |
+| Profile menu → My Profile, Settings | `/seller/profile`, `/seller/settings` | [Settings](./settings.mdx#2-my-profile-sellerprofile) |
+
+:::info Seller users see less
+A [seller user](./staff.mdx) only sees the sidebar entries their Seller role allows with **View**.
+:::

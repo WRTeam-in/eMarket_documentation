@@ -73,6 +73,26 @@
   color: var(--ifm-color-emphasis-700);
 }
 
+.groupHead {
+  margin: 2rem 0 0.9rem;
+}
+
+.groupTitle {
+  font-size: 1.15rem;
+  font-weight: 650;
+  margin: 0 0 0.2rem;
+}
+
+.groupLead {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 @media screen and (max-width: 1100px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

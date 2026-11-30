@@ -1,0 +1,188 @@
+---
+sidebar_position: 0
+slug: /detailed-documentation/delivery-boy
+title: Delivery Boy Panel Overview & Dashboard
+description: How delivery boys sign in, register and reset their password in the eMarket Delivery Boy Panel, the difference between the admin's delivery boys and a seller's own delivery boys, the header menu, the dashboard and a map of every page.
+---
+
+# eMarket Delivery Boy Panel — Detailed Documentation
+
+The **Delivery Boy Panel** is the web panel for riders. A rider uses it to see the orders assigned to him, accept or reject orders offered to him, follow return pickups, check his balance and cash in hand, ask for a payout and keep his profile up to date. It is the browser version of the delivery boy side of the partner app, and it uses the same login.
+
+The panel lives at `/delivery_boy` on the same domain as the admin panel (for example `https://your-domain.com/delivery_boy`). The admin side of delivery (adding riders, approving them, bonuses, auto-assign, cash collection and payouts) is described in [Delivery Operations & Fleet](../delivery.mdx).
+
+**Money words used in this section**
+- **Balance**: what you have earned (order bonuses, return-pickup bonuses) and can ask to be paid out.
+- **Cash In Hand**: cash-on-delivery (COD) money you collected from customers and have not handed over yet.
+- **Salary**: a fixed payment recorded for salaried riders. It is a record only and does not change your Balance.
+
+---
+
+## 1. Login (`/delivery_boy/login`)
+
+![Delivery boy login](/img/detailed-documentation/delivery-boy/login.webp)
+
+### Overview
+The shared eMarket login page with three tabs: **Admin**, **Seller** and **Delivery**. On `/delivery_boy/login` the **Delivery** tab is selected and the card says "Welcome Back! Please login to your delivery boy account".
+
+### Screen layout
+
+| Field / link | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Email Address | Yes | The email the rider was registered with. | rider@example.com |
+| Password | Yes | The rider's password. The eye icon shows or hides it. | |
+| Forgot Password? | — | Opens `/forgot-password` (see below). | |
+| Login | — | Signs in and opens the dashboard (`/delivery_boy`). | |
+| Don't have an account? Register | — | Opens the registration page `/delivery_boy/register`. | |
+
+Only riders who can sign in reach the panel. A rider who registered himself must first be approved (by the admin in [Delivery Boy Requests](../delivery.mdx#4-delivery-boy-requests-registered_delivery_boys), or by the seller for a seller's rider). A rider whose status is Not-Approved, Deactive or Blocked cannot work.
+
+### Forgot password (`/forgot-password`)
+The page **Reset Your Password Here** has one field, **Email Address**, a **Reset Password** button and a **Login** link back. Enter the rider's email and click **Reset Password** to receive the reset instructions by email (the store's email settings must be set up).
+
+---
+
+## 2. Register (`/delivery_boy/register`)
+
+![Delivery boy registration form](/img/detailed-documentation/delivery-boy/register.webp)
+
+### Overview
+The **Complete Delivery Boy Profile** page ("Please complete the form to complete your registration"), opened with **Register** on the login page. **Back to login** and the **Login** breadcrumb go back. The form has two cards: **Delivery Boy Information** and **Custom Fields**, and ends with the **Complete** button.
+
+### Field reference
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Name | Yes | Rider's full name. | Ravi Patel |
+| Date of Birth | Yes | Picked from a calendar. | 15 Sep 1995 |
+| Mobile | Yes | Phone number. | 9876543210 |
+| Email | Yes | Login email for the panel and the app. | ravi.rider@example.com |
+| Password / Confirm Password | Yes | Must match. Eye icons show the text. | |
+| Select or Search City | Yes | One or more cities the rider will serve. Orders are only offered from these cities. | Bhuj |
+| Register To | Yes | **Admin** (join the store's own fleet) or **Seller** (join one seller's own fleet). | Admin |
+| Select Seller | Yes when Register To is Seller | The seller whose fleet to join. Shows "Select city first" until a city is chosen; sellers of the chosen cities are listed. | RealPizza |
+| Bonus Type | Yes | **Commission** or **Salaried**. The owner of the fleet sets the actual bonus amounts after approval. | Commission |
+| Custom Fields | As set by the admin | By default: **Driving License** and **National ID Card** (drop, paste or click to upload), **Bank Name**, **Bank A/C No.**, **Bank IFSC Code**, **A/C Name**, **Address**, **Other Payment Info**. | |
+
+![Register To set to Seller shows Select Seller](/img/detailed-documentation/delivery-boy/register-seller.webp)
+
+### Tutorial: Register as a rider for one seller
+Scenario: **Ravi Patel** wants to deliver only for the restaurant **RealPizza** in Bhuj.
+
+1. Open `/delivery_boy/login` and click **Register**.
+2. Fill in **Name**, **Date of Birth**, **Mobile**, **Email**, **Password** and **Confirm Password**.
+3. In **Select or Search City**, pick `Bhuj`.
+4. Set **Register To** to `Seller`. The **Select Seller** field appears; choose `RealPizza`.
+5. Choose the **Bonus Type** you agreed with the seller.
+6. Upload the **Driving License** and **National ID Card**, and enter the bank details so payouts can be made.
+7. Click **Complete**.
+
+**Result:** the request waits for approval. RealPizza sees it in the seller panel (**Delivery Boy Requests**); after approval Ravi can sign in and is offered RealPizza's orders only.
+
+:::caution Tips & common mistakes
+- Choose **Register To** carefully: it decides whose orders you receive and who manages your account. It is not shown on **My Profile** later.
+- Pick the city first; the seller list stays empty until a city is selected.
+- Upload clear documents. Requests are approved or rejected after the documents are checked.
+:::
+
+---
+
+## 3. Two kinds of delivery boys
+
+eMarket has two rider pools. A rider belongs to exactly one of them, chosen with **Register To** on the registration page, or by who created him (the admin in **Add Delivery Boy**, or a seller in **My Delivery Boys**).
+
+| | Admin's delivery boy | Seller's own delivery boy |
+| --- | --- | --- |
+| Created / approved by | Admin panel: **Add Delivery Boy** and **Delivery Boy Requests** | Seller panel: **My Delivery Boys** and **Delivery Boy Requests** |
+| Orders he receives | Orders of any seller in his cities that use the admin's fleet | Only that seller's orders (when the seller uses its own delivery boys) |
+| Manual assignment | By the admin on the order page (**Assign Delivery Partner**) | By the seller in the seller panel |
+| Salary records | Admin panel **Salary** | Seller panel **Delivery Boy Salary** |
+| Panel he uses | The same Delivery Boy Panel: same menu, pages and columns | The same Delivery Boy Panel: same menu, pages and columns |
+
+Inside the panel the two accounts look the same. In our comparison of an admin rider (**WRTeam IT PVT LTD**) and a seller's rider (**Jennifer French**, fleet of **RealPizza**), the sidebar, dashboard cards, order list columns, profile fields and settings were identical. The only visible difference is the data: the seller's rider sees only orders of his seller (the order page shows **Seller: RealPizza**), and his cash in hand comes only from that seller's COD orders.
+
+![Dashboard of a seller's own delivery boy](/img/detailed-documentation/delivery-boy/dashboard-seller-fleet.webp)
+
+:::note
+The admin's **Delivery Boy Assignment** setting **Allow Sellers' Own Drivers** decides whether sellers' own riders are used at all. When it is off, every order goes to the admin's fleet and a seller's riders receive no new orders. See [Delivery Boy Assignment](../delivery.mdx#6-delivery-boy-assignment-auto-assign-settings).
+:::
+
+---
+
+## 4. Header
+
+![Header profile menu](/img/detailed-documentation/delivery-boy/header-profile-menu.webp)
+
+The top bar is the same on every page:
+
+| Control | What it does |
+| --- | --- |
+| Menu (☰) | Collapses or expands the sidebar. |
+| Search (⌘K) | Quick search to jump to a panel page. |
+| Moon icon | Switches between light and dark theme. |
+| Globe icon | Opens the store website in a new tab. |
+| Bell | Notifications, with the unread count; **Read all notifications** and **See all notifications**. |
+| Translate icon | Changes the panel language (for example English, Arabic, Hindi). |
+| Name and "Delivery Boy" | Opens the profile menu. |
+
+The **profile menu** shows "Hello, *name*!" and:
+- **My Profile** and **Settings** (see [Account](./account.mdx)).
+- **Install eMarket**: installs the panel as an app on the device.
+- **Active** / **Off Duty** switches: your working status. Keep **Active** on during your shift and switch to **Off Duty** when you stop working, so the store knows you are not available for new orders.
+- **Logout**.
+
+---
+
+## 5. Dashboard (`/delivery_boy`)
+
+![Delivery boy dashboard](/img/detailed-documentation/delivery-boy/dashboard.webp)
+
+### Overview
+The first page after login: "Welcome, *name*" with a greeting and today's date. It summarises your work and money at a glance.
+
+### Screen layout
+- **Top cards**: **Orders** (all orders assigned to you; click to open the order list), **Return Requests** (return pickups assigned to you; click to open them) and **Balance**.
+- **Order Status** card: **Pending** (assigned but not yet delivered), **Delivered** and **Return Requests** counts.
+- **Balance** card: **Balance** and **Cash In Hand**.
+- **Latest Orders** table with **View Orders**: the most recent assigned orders.
+
+| Latest Orders column | Meaning |
+| --- | --- |
+| Order ID | Order number. |
+| User / Mobile | Customer name and phone. |
+| Total (₹) | Order amount. |
+| D.Charges (₹) | Delivery charge. |
+| F.Total (₹) | Final total. |
+| P.Method | Payment method (for example COD). |
+| D.Time | Delivery date and slot (for example "25-11-2026 30 Minutes"). |
+| Actions | Eye icon to open the order. |
+
+### Tutorial: Start a shift
+Scenario: it is 9 am and **Jennifer French** starts work.
+
+1. Sign in at `/delivery_boy/login`.
+2. Open the profile menu and make sure **Active** is switched on (not **Off Duty**).
+3. On the dashboard, check **Pending** in the Order Status card: these orders still have to be delivered.
+4. Open **Requested Orders** in the sidebar to accept new offers.
+5. Check **Cash In Hand**: if cash from yesterday is still there, hand it over before you start (see [Earnings & Cash](./earnings.mdx)).
+
+**Result:** you know how many orders are waiting, you can receive new offers, and your cash is settled.
+
+---
+
+## 6. Map of the panel
+
+| Sidebar item | Route | Described in |
+| --- | --- | --- |
+| Dashboard | `/delivery_boy` | This page |
+| Orders | `/delivery_boy/orders`, `/delivery_boy/orders/view/:id` | [Orders](./orders.mdx) |
+| Requested Orders | `/delivery_boy/requested_orders` | [Orders](./orders.mdx) |
+| Return Requests | `/delivery_boy/return_requests` | [Return Requests](./returns.mdx) |
+| Withdrawal Requests | `/delivery_boy/withdrawal_requests` | [Earnings & Cash](./earnings.mdx) |
+| Fund Transfers | `/delivery_boy/fund_transfers` | [Earnings & Cash](./earnings.mdx) |
+| Delivery Boy Cash | `/delivery_boy/cash_collection` | [Earnings & Cash](./earnings.mdx) |
+| Delivery Boy Salary | `/delivery_boy/salary` | [Earnings & Cash](./earnings.mdx) |
+| My Profile (profile menu) | `/delivery_boy/profile` | [Account](./account.mdx) |
+| Settings (profile menu) | `/delivery_boy/settings` | [Account](./account.mdx) |
+
+All lists share the same tools: a search box, **Filters** (where available), **Refresh**, sortable column headers ("click to sort"), **Per page** and page buttons. The panel is read-mostly: the rider changes order and return statuses, sends withdrawal requests and edits his own profile; everything else is set by the admin or the seller.

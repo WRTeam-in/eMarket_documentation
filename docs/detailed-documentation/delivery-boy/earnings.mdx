@@ -1,0 +1,165 @@
+---
+sidebar_position: 3
+title: Earnings, Cash & Payouts
+description: How a delivery boy asks for a payout with Withdrawal Requests, reads the Fund Transfers wallet ledger, tracks COD cash in Delivery Boy Cash and sees salary entries in the eMarket Delivery Boy Panel.
+---
+
+# Earnings, Cash & Payouts
+
+Four read-mostly pages show a rider's money. The only thing a rider creates here is a **withdrawal request**; all other entries are made by the system or by the store.
+
+| Page | Shows | Who adds the entries |
+| --- | --- | --- |
+| Withdrawal Requests | Your payout requests and their result. | You (the store approves or rejects). |
+| Fund Transfers | Every change to your **Balance**. | The system (bonuses, approved withdrawals) and the store (payouts). |
+| Delivery Boy Cash | COD cash you collected and cash you handed over. | The system (COD deliveries) and the store (cash received from you). |
+| Delivery Boy Salary | Salary paid to you. | The admin, or the seller for a seller's own rider. |
+
+The store's side of each page is described in [Withdrawal Requests](../customer-finance.mdx#9-withdrawal-requests-withdrawal_requests), [Delivery Boy Cash](../delivery.mdx#7-delivery-boy-cash-cash_collection), [Fund Transfers](../delivery.mdx#8-fund-transfers-fund_transfers) and [Salary](../delivery.mdx#9-salary-salary).
+
+---
+
+## 1. Withdrawal Requests (`/delivery_boy/withdrawal_requests`)
+
+![Manage Withdraw Request](/img/detailed-documentation/delivery-boy/withdrawal-requests.webp)
+
+### Overview
+The **Manage Withdraw Request** page: ask the store to pay out part or all of your **Balance**, and follow each request. Sidebar: **Withdrawal Requests**.
+
+### Screen layout
+- Search, **Filters** (**Filter by Status**: Pending, Approved, Rejected), **Refresh** and **Create Withdraw Request**.
+
+| Column | Meaning |
+| --- | --- |
+| ID | Request number. It appears in the ledger as "Approve Withdraw Request ID : …". |
+| Type / Name | Delivery Boy, and your name. |
+| Amount (₹) | Amount asked for. |
+| Message | Your note. |
+| Status | Pending, Approved or Rejected. |
+| Remark | The store's remark, for example the reason for a rejection. |
+| Receipt Image | Payment proof uploaded by the store when it approved the request. |
+| Date | Request date. |
+
+### Field reference: Add Withdraw Request
+
+![Add Withdraw Request form](/img/detailed-documentation/delivery-boy/withdrawal-request-add.webp)
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Balance | — | Read-only: your current balance. | 615 |
+| Amount | Yes | Amount to withdraw ("Transfer Amount"). Must not be more than the balance. | 500 |
+| Message | Yes | Note for the store, for example how you want to be paid. | Weekly payout to my bank account |
+
+**Cancel** closes the form; **Save** sends the request.
+
+### Tutorial: Ask for your weekly payout
+Scenario: **Subhajit Roy** has a balance of ₹615 and wants ₹500 paid to his bank account.
+
+1. Make sure your bank details are filled in on **My Profile** (Custom Fields).
+2. Open **Withdrawal Requests** and click **Create Withdraw Request**.
+3. Check **Balance** (615), enter **Amount** `500` and **Message** `Weekly payout to my bank account`.
+4. Click **Save**.
+
+**Result:** a **Pending** row appears. When the store pays you and approves it, the status becomes **Approved** with a **Receipt Image**, and a Debit of 500 appears in **Fund Transfers** (balance 615 → 115). If it is **Rejected**, read the **Remark**.
+
+:::caution Tips & common mistakes
+- A request higher than your balance cannot be approved.
+- The Balance does not include cash in hand. COD cash belongs to the store and is settled in **Delivery Boy Cash**; stores may reject payouts while cash is still unpaid.
+- Send one request at a time and wait for the answer.
+:::
+
+---
+
+## 2. Fund Transfers (`/delivery_boy/fund_transfers`)
+
+![Fund Transfers](/img/detailed-documentation/delivery-boy/fund-transfers.webp)
+
+### Overview
+Your wallet ledger: each change to your **Balance** with the balance before and after it. Order bonuses and return-pickup bonuses are **Credit**; payouts and approved withdrawal requests are **Debit**. Sidebar: **Fund Transfers**. **Refresh** reloads it.
+
+| Column | Meaning |
+| --- | --- |
+| ID | Entry number. |
+| Opening Balance (₹) | Balance before the entry. |
+| Closing Balance (₹) | Balance after the entry. |
+| Amount (₹) | Amount of the entry. |
+| Type | Credit or Debit. |
+| Message | Reason, for example an order bonus or "Approve Withdraw Request ID : 35". |
+| Status | Entry status. |
+| Date | When it was made. |
+
+### Tutorial: Check a payout
+Scenario: the store says it paid you ₹350 yesterday.
+
+1. Open **Fund Transfers** and sort by **Date**.
+2. Find the **Debit** row of 350 and read its **Message** (for example the payment reference).
+3. Compare **Opening Balance** and **Closing Balance** with the **Balance** card on the dashboard.
+
+**Result:** you can match every payout to your bank statement.
+
+:::tip Tips
+- Salaried riders (Bonus Type Fixed/Salaried) earn no per-order bonus, so their ledger mostly shows return-pickup bonuses and payouts.
+- An entry you do not recognise: note its **ID** and ask the store.
+:::
+
+---
+
+## 3. Delivery Boy Cash (`/delivery_boy/cash_collection`)
+
+![Cash Collection](/img/detailed-documentation/delivery-boy/cash-collection.webp)
+
+### Overview
+The **Cash Collection** page: cash-on-delivery money you collected from customers and the cash you handed over to the store. Sidebar: **Delivery Boy Cash**.
+
+### Screen layout
+- Cards: **Cash In Hand** (collected, not yet handed over) and **Cash Collected** (handed over to the store).
+- Search, **Filters** (**From & To Date**) and **Refresh**. The footer shows **Total Amount** of the listed rows.
+
+| Column | Meaning |
+| --- | --- |
+| ID | Entry number. |
+| Order ID | The COD order (for COD rows). |
+| Message | For example "Delivery boy Delivered this order. Order payment method was COD". |
+| Amount (₹) | Cash collected on the order, or handed over. |
+| Status | For example success. |
+| Date & Time | When it happened. |
+
+### Tutorial: Hand over the day's cash
+Scenario: **WRTeam IT PVT LTD** delivered COD order **#12577** and has ₹66.75 **Cash In Hand**.
+
+1. Open **Delivery Boy Cash**, set **Filters → From & To Date** to today and add up the COD rows (**Total Amount**).
+2. Count the cash and hand it to the store's cashier.
+3. The cashier records it in the admin panel (**Add Cash Collection**).
+4. Click **Refresh**.
+
+**Result:** **Cash In Hand** goes down by the amount handed over and **Cash Collected** goes up.
+
+:::caution Tips & common mistakes
+- Hand over cash every day; stores may hold your payouts while **Cash In Hand** is not settled.
+- The amount per order is the order's payable total, not the item subtotal.
+:::
+
+---
+
+## 4. Delivery Boy Salary (`/delivery_boy/salary`)
+
+![Delivery Boy Salary](/img/detailed-documentation/delivery-boy/salary.webp)
+
+### Overview
+Salary payments recorded for you. The admin records them for the admin's riders, and the seller (**Delivery Boy Salary** in the seller panel) for a seller's own riders. Sidebar: **Delivery Boy Salary**. Search, **Filters** (**From & To Date**) and **Refresh**.
+
+| Column | Meaning |
+| --- | --- |
+| ID | Entry number. |
+| Salary (₹) | Amount paid. |
+| Message | Note, for example "October salary". |
+| Date | Date paid. |
+
+Salary is paid outside eMarket and only recorded here: it does **not** change your **Balance** and cannot be withdrawn again.
+
+### Tutorial: Check that this month's salary is recorded
+1. Open **Delivery Boy Salary** and click **Filters**.
+2. Set **From & To Date** to the first and last day of the month.
+3. Check the **Salary (₹)** and **Message** of the entry.
+
+**Result:** you see the recorded salary for the month; if it is missing, ask the admin (or your seller).

@@ -149,8 +149,10 @@ Sidebar: **Abandoned Carts** (below Self Pickup Orders, permission `order_list`)
 
 ### Screen layout
 - **Filters**: seller (**All Sellers** or one store), **Select date range**, search (customer name, email, mobile, store or product) and refresh.
-- **View items** (eye icon) opens the cart: product image, name, variant, unit price × quantity, line total and the cart total; items **Saved for later** are marked.
-- The table footer shows totals for the filtered list: **Carts**, **Items** and **Cart value**.
+- **View items** (eye icon) opens the cart in a pop-up titled with the customer and store (for example "rajendrashinh wrteam · Mega Mart Online"): for each product the image, name, variant, unit price × quantity (for example "1 GM · ₹ 1283.69 × 2"), the date and time it was added and the line total, then the cart **Total**. Items **Saved for later** are marked.
+
+![Abandoned cart items](/img/detailed-documentation/abandoned-cart-view.webp)
+- The table footer shows totals for the filtered list, for example "Carts 6, Items 6, Cart value ₹ 10236.69".
 
 | Column | Meaning |
 | --- | --- |
@@ -158,7 +160,7 @@ Sidebar: **Abandoned Carts** (below Self Pickup Orders, permission `order_list`)
 | Store | Store the items are from (for example Patel Fresh Mart). |
 | Items | Number of products and total quantity, for example 2 (Qty 5). |
 | Cart value | Value of the items in this store's cart. |
-| Last activity | When the cart last changed. |
+| Last activity | When the cart last changed (can be blank when no activity time was recorded). |
 | Action | **View items**. |
 
 Click a column header to sort.

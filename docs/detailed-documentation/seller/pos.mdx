@@ -1,0 +1,210 @@
+---
+sidebar_position: 4
+title: Point of Sale & Cash Registers
+description: Complete guide to the eMarket seller Point of Sale - opening a register, scanning and adding products, variants, customers, discounts, extra charges, held bills, returns, keyboard shortcuts and checkout - and to the cash register (shift) history.
+---
+
+# Point of Sale & Cash Registers
+
+The Point of Sale (POS) sells at the counter: walk-in customers, phone orders collected in the shop, or takeaway. A POS sale takes stock from the same products as the online store and appears in the POS reports, not in the online [Orders](./orders.mdx) list.
+
+| Where | Route |
+| --- | --- |
+| Sidebar **Point of Sale**, or the red **POS** button in the header | `/seller/point_of_sale` |
+| Sidebar **Cash registers** | `/seller/pos_registers` |
+| POS reports | [Reports](./reports.mdx#3-pos-reports-sellerpos_reports) |
+| POS receipt layout and the open/close register switch | [Invoice settings → POS Invoice](./settings.mdx#pos-invoice-tab) |
+
+---
+
+## 1. Point of Sale (`/seller/point_of_sale`)
+
+![POS with one item in the cart](/img/detailed-documentation/seller/pos-cart.webp)
+
+### Overview
+A full-screen sales screen: products on the left, the cart on the right, bill actions at the bottom. It can be used with a mouse, a touch screen, a barcode scanner and the keyboard.
+
+### 1.1 Open register (start of shift)
+
+![Open register](/img/detailed-documentation/seller/pos-open-register.webp)
+
+When **Use open / close register** is on (in [Invoice settings → POS Invoice](./settings.mdx#pos-invoice-tab)), the POS first shows **Open register** — "Start a new shift to begin taking sales."
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Starting cash amount (₹) | Yes | "This amount is the opening balance of today's sales session" — the cash in the drawer now. | 2000 |
+| Note | No | Optional note for the shift. | Morning shift, Ravi |
+
+**Open register** starts the shift; **Exit POS** leaves the POS. The shift appears in [Cash registers](#2-cash-registers-sellerpos_registers).
+
+### 1.2 Screen layout
+
+**Top bar**
+
+| Control | What it does |
+| --- | --- |
+| ☰ | Shows / hides the panel sidebar. |
+| **Scan or type a barcode / product name** (F2) + **Add** | Search by name or scan a barcode. A scanner works at any time, without clicking the box. |
+| **Walk-in customer** (F3) | Customer picker: **Search Customer** or keep **Walk-in customer** (a cash sale without a name). |
+| **New** | **Register New Customer**: **Name** (required) and **Mobile**, then **Register**. |
+| Full screen, Sound, Dark mode, **EN** (language), store name | Screen options. |
+
+**Product area**
+- Category chips: **All** and one per category with a count (**Pizza 7**).
+- Stock tabs: **All**, **In stock**, **Low Stock**, **Out of Stock**.
+- Sort: **Newest first**, Name (A - Z), Name (Z - A), Price: low to high, Price: high to low; **Grid view** / **List view**.
+- **Product card**: discount badge (**-3%**), image, **i** (details), name, unit or barcode, stock ("193 in stock"), price (old price struck through). A one-variant product has **− 1 +** on the card; a product with several variants shows **3 Options**. A badge "**1 in cart**" shows what is already in the bill.
+
+**Cart (right)**
+- **Cart** with the item count and the bill name (**Bill 1**), keyboard icon, **Clear All**.
+- One line per item: image, name, variant and unit price ("1 size · ₹1,200.00"), **− qty +**, line total, **×** (remove).
+- **Total payable** (taxes included; for example ₹1,200 + 5% food tax = **₹1,260.00**) and **Place Order** (F9).
+
+**Bottom bar**
+
+| Button | Shortcut | What it does |
+| --- | --- | --- |
+| **Bill 1**, **Bill 2** … | Alt+1…5 | Switch between open bills. |
+| **Hold** | F8 | Park the current bill and start a new one (for a customer who went back to pick more). |
+| **Discount** | F4 | **Add Discount** dialog. |
+| **Charges** | F7 | **Add Additional Charges** dialog. |
+| **Return** | Alt+R | Return / refund an earlier POS bill. |
+| **Previous bills** | — | Opens earlier POS bills. |
+| **Cancel sale** | — | Drops the current bill. |
+| **Online** | — | Connection status. |
+| Cart on the right / Cart on the left / Wide cart | — | Layout of the screen. |
+| Calculator | F6 | On-screen calculator. |
+| Keyboard | F1 or ? | Shows the shortcuts. |
+
+### 1.3 Adding products
+
+![Variant picker](/img/detailed-documentation/seller/pos-variant-picker.webp)
+
+- **One variant**: click the card or use **+**; it goes straight into the cart.
+- **Several variants**: click **3 Options**. The dialog shows the product, **Quantity** (− 1 +) and **Variant · Tap a size to add it**: one tile per variant with price and stock. Tapping a tile adds it.
+- **Barcode**: scan the barcode (for example `8902000000892`); the item is added at once. Type `5*` before a scan to add 5 at a time.
+- **Search**: press F2, type part of the name and press **Add**.
+
+### 1.4 Customer
+
+![Customer picker](/img/detailed-documentation/seller/pos-customer.webp)
+
+Leave **Walk-in customer** for anonymous sales (receipts print "Cash Sale"). For a regular customer press F3 and search by name or mobile. A new customer: **New** → **Register New Customer**.
+
+![Register new customer](/img/detailed-documentation/seller/pos-new-customer.webp)
+
+### 1.5 Discount and extra charges
+
+![Add Discount](/img/detailed-documentation/seller/pos-discount.webp)
+
+| Field (Add Discount) | What it does | Example |
+| --- | --- | --- |
+| Discount Percentage (%) | Percentage of the subtotal (the dialog shows "Subtotal: ₹ 1200.00"). | 10 |
+| Discount Amount (₹) | Or a fixed amount. "Discount amount not exceed total". | 120 |
+| Buttons | **Cancel**, **Clear Discount**, **Apply Discount**. "Discount amount will be applied on total amount". | |
+
+![Add Additional Charges](/img/detailed-documentation/seller/pos-charges.webp)
+
+| Field (Add Additional Charges) | Required | Example |
+| --- | --- | --- |
+| Charge #1 → Charge Name | Yes | Packing |
+| Amount (₹) | Yes | 20 |
+| **Add Another Charge** | — | adds Charge #2 … |
+| Buttons | — | **Cancel**, **Clear All Charges**, **Apply Charges** |
+
+### 1.6 Keyboard shortcuts
+
+![Keyboard shortcuts](/img/detailed-documentation/seller/pos-shortcuts.webp)
+
+| Key | Action |
+| --- | --- |
+| F1 or ? | Show / hide shortcuts |
+| F2 or / | Search products |
+| F3 | Search customer |
+| F4 | Add Discount |
+| F6 | Calculator |
+| Alt+R | Return / refund |
+| F7 | Add Additional Charges |
+| F8 | Hold bill and start a new one |
+| Alt+1…5 | Switch bill |
+| F9 | Place Order |
+| F10 or Ctrl+Enter | Save & Print Bill |
+| ↑ ↓ | Select a cart line |
+| + − | Change quantity of the selected line |
+| Del | Remove the selected line |
+| Shift+Del | Clear Cart |
+| 5* | Next scan or add uses quantity 5 |
+| Esc | Close / cancel |
+
+### 1.7 Checkout
+
+1. Check the cart lines and **Total payable**.
+2. Press **Place Order** (F9) to take payment and complete the bill, or **F10 / Ctrl+Enter** to save and print the bill at once.
+3. Take the money by the chosen method. POS payments are counted as **Cash**, **Card** or **UPI** in [POS sales by user](./reports.mdx#5-pos-sales-by-user-sellerpos_user_reports).
+4. The receipt prints with the [POS Invoice](./settings.mdx#pos-invoice-tab) layout (80 mm thermal roll by default).
+
+After the sale the cart is empty and the stock of the sold variants goes down.
+
+### Tutorial: A counter sale with discount and packing charge
+Scenario: a walk-in customer buys one *sadsadas* (₹1,200) and a medium pizza, gets 10% off and pays ₹20 for packing.
+
+1. Open the POS. If **Open register** appears, enter **Starting cash amount** `2000` and click **Open register**.
+2. Click the *sadsadas* card: it is added (1 × ₹1,200).
+3. Click **3 Options** on the pizza and tap the M tile.
+4. Keep **Walk-in customer**.
+5. Press **F4**, enter **Discount Percentage** `10`, click **Apply Discount**.
+6. Press **F7**, **Charge Name** `Packing`, **Amount** `20`, click **Apply Charges**.
+7. Press **F9 (Place Order)**, take the cash, print the receipt.
+
+**Result:** the sale is saved, the receipt shows the discount and the packing charge, stock goes down, and the cash is counted in the shift's **Cash Sales**.
+
+### Tutorial: Serve two customers at once with Hold
+1. Customer A's items are in **Bill 1**, but A goes back to get a drink.
+2. Press **F8 (Hold)**. **Bill 1** is parked and a new bill opens.
+3. Ring up customer B and place the order.
+4. Click **Bill 1** (or Alt+1) when A returns, add the drink and place the order.
+
+**Result:** no customer waits for another and no items are mixed.
+
+:::caution Tips & common mistakes
+- Stock limits apply: **Out of Stock** items cannot be sold; refill them in [Stock Management](./catalog.mdx#11-stock-management-sellermanage_stock).
+- The discount cannot be more than the total.
+- Use **Return** (Alt+R) for refunds instead of a negative sale; returns appear in the [POS returns report](./reports.mdx#4-pos-returns-report-sellerpos_returns_report).
+- Close the register at the end of the shift so that the expected and counted cash can be compared.
+:::
+
+---
+
+## 2. Cash registers (`/seller/pos_registers`)
+
+![Cash registers](/img/detailed-documentation/seller/cash-registers.webp)
+
+### Overview
+The history of POS shifts (registers). Each row is one shift from **Open register** until it was closed with the counted cash.
+
+### Screen layout
+- **Date Range** (this month by default), **Opened by** (user filter), search and **Refresh**. Empty period: "No cash registers in this period".
+
+| Column | Meaning |
+| --- | --- |
+| Opened At / Opened By | When and by whom the shift was opened. |
+| Opening Cash | Starting cash amount. |
+| Cash Sales | Cash taken from POS sales in the shift. |
+| Refunds | Cash paid back for POS returns. |
+| Cash In / Out | Cash put in or taken out during the shift. |
+| Expected | Opening Cash + Cash Sales − Refunds ± Cash In / Out. |
+| Counted | Cash counted when the shift was closed. |
+| Difference | Counted − Expected (a minus means cash is missing). |
+| Closed At | When the shift was closed (empty while open). |
+| Notes | Notes from opening / closing. |
+
+### Tutorial: Check the end-of-day cash
+1. Open **Cash registers**, keep today's date.
+2. Find the shift of the cashier (**Opened by**).
+3. Compare **Expected** and **Counted**. A **Difference** of 0 means the drawer is correct.
+
+**Result:** any missing or extra cash is visible per shift and per cashier; [POS sales by user](./reports.mdx#5-pos-sales-by-user-sellerpos_user_reports) shows the same per user.
+
+:::tip Tip
+Turn **Use open / close register** off in the POS Invoice settings if you do not count cash per shift; the POS then sells without asking for opening cash.
+:::

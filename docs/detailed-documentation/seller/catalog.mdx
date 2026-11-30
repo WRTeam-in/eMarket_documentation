@@ -1,0 +1,269 @@
+---
+sidebar_position: 2
+title: Catalog — Products, Media & Stock
+description: How a seller sees categories, adds and manages products with variants, addons and attributes, uploads media, bulk uploads and updates products, sees taxes and brands, adds custom fields and updates stock in the eMarket seller panel.
+---
+
+# Catalog — Products, Media & Stock
+
+The catalog pages are under **Categories**, the **Products** group (Add Product, Manage Products, Media, Bulk Upload, Bulk Update, Taxes, Brands, Addons, Attributes), **Custom Fields** and **Stock Management**.
+
+Some lists belong to the admin and are read-only for the seller: **Categories** (the categories the admin gave this store), **Taxes**, **Brands** and global **Attributes**. The seller creates products, addon groups, own attributes and own custom fields.
+
+:::info Product approval
+If the admin set **Require Product's Approval** = Yes for the store (see [My Profile](./settings.mdx#2-my-profile-sellerprofile)), new products wait for admin approval before customers see them. The product card shows the status (for example **Approved**).
+:::
+
+---
+
+## 1. Categories (`/seller/categories`)
+
+![Categories](/img/detailed-documentation/seller/categories.webp)
+
+### Overview
+The categories this store may sell in, set by the admin (all categories of the module, or the selected ones). Grid or list view, search and **Refresh**; no add button.
+
+Each card shows the category name, slug (`pizza`), ID (`#505`), **Commission: 20%** (the admin commission taken on sales in this category) and the status (**Active**).
+
+:::tip Tip
+Need another category? Ask the admin to add it to your **Category access**; you cannot create categories yourself.
+:::
+
+---
+
+## 2. Manage Products (`/seller/manage_products`)
+
+![Manage Products](/img/detailed-documentation/seller/manage-products.webp)
+
+### Overview
+All products of the store, one card per **variant** ("ID: #2876 · Product ID: #908": variant ID and product ID). Use it to find, edit, clone or delete products.
+
+### Screen layout
+- **Search**, **Filters** (Category, Status), **Bulk Delete** (deletes the ticked cards), **Select All**, grid / list view, **Refresh**, **Add Product**.
+- **Card**: tick box, status badge (Approved), image, name, IDs, price (with the old price struck through when there is a discounted price).
+- **Card icons**: **View**, **Edit**, **View Ratings**, **Clone Product** (copies the product into a new one) and **Delete**.
+
+![Product filters](/img/detailed-documentation/seller/manage-products-filters.webp)
+
+:::caution Delete with care
+Deleting a product removes all its variants and images. Use **Edit** → status Inactive (in the variant **Status**) to hide a product for a while instead.
+:::
+
+---
+
+## 3. Add Product (`/seller/manage_products/create`)
+
+![Add Product](/img/detailed-documentation/seller/product-add.webp)
+
+### Overview
+The product form. The buttons **Single page** and **Stepper** at the top switch between one long page and a 5-step wizard (**Category → Basics → Product settings → Variants & pricing → SEO Settings**, with **Back** / **Next** and "Step 1 of 5 · Next: Basics").
+
+![Add Product stepper](/img/detailed-documentation/seller/product-add-stepper.webp)
+
+### Field reference
+
+**Category**
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Category | Yes | "The category decides which attributes you can use for variants." | Pizza |
+| Attribute | No | Attributes used to build variants (for example Size). | Size |
+
+**Basics** (per language: English, Arabic, Hindi, with **Translate Empty Fields** / **Translate & Overwrite**)
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Product Name | Yes | Name shown to customers. | Margherita Pizza |
+| Slug | Yes | URL part of the product page. | margherita-pizza |
+| Tax Category | No | One of the admin's taxes (see [Taxes](#6-taxes-sellertaxes)). | FOOD TAX (5%) |
+| Brands | No | Brand from the admin's brand list. | |
+| Addons | No | Your [addon groups](#8-addons-selleraddons) customers can add (toppings, extras). | Extra cheese |
+| Tags | No | "These tags help you in search result". | veg, cheese |
+| Description | Yes | Rich-text description. **Generate Description with AI** writes one; **Use Custom Prompt** lets you give the AI your own instruction. | |
+
+**Product settings**
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Manufacturer | No | Maker of the product. | RealPizza Kitchen |
+| Made In | No | Country of origin. | India |
+| Barcode | No | Used by the POS scanner. | 8902000000892 |
+| Total allowed quantity | No | Maximum per order ("Keep blank if no such limit"). | 5 |
+| Is Returnable? | Yes/No | Customers may send a [return request](./orders.mdx#4-return-requests-sellerreturn_requests). | No |
+| Is cancel-able? | Yes/No | Customers may cancel the order. | Yes |
+| Is COD allowed? | Yes/No | Cash on delivery allowed for this product. | Yes |
+
+**Variants & pricing**
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Stock Limit | Yes | **Limited** (stock is counted) or **Unlimited**. | Limited |
+| Images | — | **Global Images** (same images for all variants) or **Variant-wise Images**. | Global Images |
+| Main Image | Yes | Square image, larger than 350×350 px and smaller than 550×550 px. | |
+| Other Images of the Product | No | Extra photos, same size rule. | |
+| Variant Matrix | — | "Select one or more values for each attribute. Every combination becomes a variant." Shows **Total variants to be generated** and the button **Generate Selected Variants**. | S, M, L |
+| Price (₹) | Yes, per variant | Selling price. | 300 |
+| Purchase Price (₹) | No | Your cost; used for profit in [reports](./reports.mdx). | 150 |
+| Discounted Price (₹) | No | Lower price shown with the old price struck through. | 279 |
+| Stock | Yes (Limited) | Units in stock. | 50 |
+| Status | Yes | Variant status. | Active |
+
+**SEO Settings** (per language): Meta Title, Meta Keywords, Schema Markup, Meta Description.
+
+**Clear** empties the form; **Save** creates the product.
+
+### Tutorial: Add a pizza in three sizes
+Scenario: RealPizza adds "Margherita Pizza" in S, M and L.
+
+1. Open **Products → Add Product** (or click **Stepper** for the wizard).
+2. **Category** `Pizza`; **Attribute** `Size`.
+3. Enter **Product Name** `Margherita Pizza`, **Slug** `margherita-pizza`, **Tax Category** `FOOD TAX`, **Addons** your topping group, and a **Description** (or click **Generate Description with AI**).
+4. In **Product settings**, set **Is Returnable?** No, **Is cancel-able?** Yes, **Is COD allowed?** Yes.
+5. In **Variants & pricing**, keep **Stock Limit** `Limited`, upload the **Main Image**.
+6. In **Variant Matrix**, tick `S (size)`, `M (size)` and `L (size)`: "Total variants to be generated: 3". Click **Generate Selected Variants**.
+7. For each variant (#1 — S, #2 — M, #3 — L) enter **Price**, **Purchase Price**, **Stock** and **Status**.
+8. Fill **SEO Settings** if you like and click **Save**.
+
+**Result:** the product appears in **Manage Products** as three cards (one per size), and in the POS and the customer app once approved.
+
+:::caution Tips & common mistakes
+- Pick the category first; until then the variant area says "Please select a category first".
+- Images outside 350–550 px square are refused.
+- Fill **Purchase Price**, otherwise reports show 100% margin.
+:::
+
+---
+
+## 4. Media (`/seller/media`)
+
+![Media](/img/detailed-documentation/seller/media.webp)
+
+### Overview
+Your image library. **Media Upload Form**: drop, paste or click to upload JPG, PNG, GIF or WebP, up to 2 MB each, 100 images at a time, then **Upload**. **Media List** below has **Delete Selected Media**, **Select All**, grid / list view and **Refresh**.
+
+---
+
+## 5. Bulk Upload and Bulk Update (`/seller/bulk_upload`, `/seller/bulk_update`)
+
+![Bulk Upload](/img/detailed-documentation/seller/bulk-upload.webp)
+
+### Bulk Upload
+**Product Bulk Upload Form** adds many products from an Excel file.
+
+| Part | What it does |
+| --- | --- |
+| Upload File Excel File | XLSX or XLS file (required). |
+| Download Sample File | The current template. "Always download and use new sample file if you did updated admin panel version." |
+| Download Instructions | Column explanations. |
+| Clear / Upload | Empty the form / import. |
+| Variant Combo Generator | "Pick a category, choose attribute values, generate every combo, then copy the Attribute Value IDs column straight into your sheet." |
+
+![Bulk Update](/img/detailed-documentation/seller/bulk-update.webp)
+
+### Bulk Update
+**Product Bulk Update Form** changes existing products: **Download Product Data File** (Excel of your products), change name, price or stock in the file, upload it in **Upload File Excel File** and click **Update**.
+
+### Tutorial: Raise all prices with Bulk Update
+1. Open **Products → Bulk Update** and click **Download Product Data File**.
+2. In Excel, change the price columns (keep the ID columns unchanged).
+3. Upload the file and click **Update**.
+
+**Result:** the new prices show in **Manage Products** and the POS.
+
+:::tip Tip
+Do not reuse an old sample or data file after a panel update; download a fresh one.
+:::
+
+---
+
+## 6. Taxes (`/seller/taxes`)
+
+![Taxes](/img/detailed-documentation/seller/taxes.webp)
+
+The taxes the admin created, read-only: **ID**, **Title**, **Percentage**, **Status** (for example `5 · FOOD TAX · 5 · Active`). Pick them as **Tax Category** on a product.
+
+## 7. Brands (`/seller/brands`)
+
+The admin's brand list (search and **Refresh**, no add button). Brands are picked on the product form.
+
+---
+
+## 8. Addons (`/seller/addons`)
+
+![Addons](/img/detailed-documentation/seller/addons.webp)
+
+### Overview
+Addon groups are extras a customer can add to a product (toppings, dips, extra cheese). Columns: **ID**, **Name** (with "Used in 7 Products" / "In carts or orders" when in use), **Selection Type**, **Options** (count), **Owner** (Mine), **Status**, **Actions** (Edit, Delete).
+
+![Add Addon Group](/img/detailed-documentation/seller/addon-add.webp)
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Name | Yes | Group name (per language). | Extra Toppings |
+| Sub title | No | Short help text. | Choose up to 3 |
+| Type | Yes | **Free** or **Paid**. | Paid |
+| Selection Type | — | **Single** (one option) or **Multiple**. | Multiple |
+| Options | — | **Add Option** adds a row per option. | Olives ₹30 |
+
+### Tutorial: Add a toppings group
+1. Click **Add Addon Group**.
+2. **Name** `Extra Toppings`, **Type** `Paid`, **Selection Type** `Multiple`.
+3. Click **Add Option** for each topping and fill it in.
+4. Click **Save**, then pick the group in **Addons** on your pizza products.
+
+**Result:** customers can add toppings; the order shows them under the product ("Addons: … (₹264.00)").
+
+---
+
+## 9. Attributes (`/seller/attributes`)
+
+![Attributes](/img/detailed-documentation/seller/attributes.webp)
+
+### Overview
+Attributes (Size, Colour …) build product variants. Global attributes are **Managed by admin** (for example **Size** with S, M, L, "Used in 1 Category"). **Add Attribute** creates your own.
+
+![Add Attribute](/img/detailed-documentation/seller/attribute-add.webp)
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Name | Yes | Attribute name (per language). | Crust |
+| Type | Yes | **Text**, **Colour** or **Image**. "Applies to the whole attribute, not per individual value." | Text |
+| Values | Yes | **Value** and **Short Code** per row; **Add Value** adds rows. | Thin / TH |
+| Categories | No | "Assign this attribute to your own categories". | Pizza |
+
+---
+
+## 10. Custom Fields (`/seller/custom_fields`)
+
+![Custom Fields](/img/detailed-documentation/seller/custom-fields.webp)
+
+### Overview
+Extra fields on your product form (**Products** tab) or delivery boy form (**Delivery Boys** tab). Columns: ID, Field Name, Field Type, Required, Owner, Status, Actions.
+
+![Add Field](/img/detailed-documentation/seller/custom-field-add.webp)
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Field Name | Yes | Label (per language). | Spice level |
+| Field Type | Yes | Text, Number, Dropdown, File, Textarea or Date. | Dropdown |
+| Required | — | Field must be filled. | Off |
+| Active | — | Field is shown. | On |
+
+---
+
+## 11. Stock Management (`/seller/manage_stock`)
+
+![Stock Management](/img/detailed-documentation/seller/stock-management.webp)
+
+### Overview
+One row per variant: **ID**, **Image**, **Name** (with the variant, for example S), **Stock**, **Status** (Available or Sold Out) and **Actions**. The pencil (**Edit**) makes the stock cell editable in the row.
+
+### Tutorial: Refill a sold-out size
+1. Find the row with status **Sold Out** (for example *asadsda L*, stock 0).
+2. Click the pencil, type the new stock (for example `20`) and save the row.
+
+**Result:** the status changes to **Available** and the size can be ordered again, also in the POS.
+
+:::tip Tip
+The dashboard cards **Product(S) Sold Out!** and **Product(S) In Low Stock!** list the variants that need stock; the [Inventory Report](./reports.mdx#inventory-report) shows stock value too.
+:::

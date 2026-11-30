@@ -115,61 +115,24 @@ The **Link** field only accepts a complete URL — `instagram.com/emarket` witho
 
 ### Overview
 
-**Custom Pages** are "landing pages that banners and links can open (sales, campaigns, collections)". Each module has its own pages. The page is under **Home Builder → Page Builder** in the sidebar. Needs `page_builder_list`; creating, editing, deleting and publishing need `page_builder_create`, `page_builder_update`, `page_builder_delete` and `page_builder_publish`. A published, active page can be opened from Home Builder banners in the customer app and website (redirect type **Page Builder**).
+**Custom Pages** are "landing pages that banners and links can open (sales, campaigns, collections)". Each module has its own pages. The page is under **Home Builder → Page Builder** in the sidebar. Needs `page_builder_list`; creating, editing, deleting and publishing need `page_builder_create`, `page_builder_update`, `page_builder_delete` and `page_builder_publish`. A published, active page opens from Home Builder banners, images and texts (redirect type **Page Builder**) and on the website at `/page/<slug>`.
+
+The editor, the **Page Settings** and every section type are described on **[Home Builder & Page Builder](./home-page-builder.mdx#6-page-builder-page_builder)**.
 
 ### Key Components (page list)
 
-- **Search**, **Refresh** and **Create Page**.
+- **Search**, **Refresh** and **Create Page** (only a **Name** is asked; the editor opens next).
 
 | Column | Meaning |
 | :--- | :--- |
-| **Name** | Page name; click it to open the editor (e.g. Weekend Fresh Deals). |
-| **Slug** | Web address part, e.g. `weekend-fresh-deals`. |
+| **Name** | Page name; click it to open the editor (e.g. sale). |
+| **Slug** | Web address part, e.g. `sale`. |
 | **Status** | **Published** or **Draft**. |
-| **Published at** | When the live version was last published (e.g. 11/3/2026, 11:39:35 AM). |
+| **Published at** | When the live version was last published, or "—". |
 | **Active** | Switch. Only a published page can be activated. |
 | **Actions** | **Edit**, **Clone**, **Delete**. |
 
-- **Create Page** modal: only a **Name** *(required)*, e.g. "Summer Sale". The editor opens after creating.
 - **Delete** warns when the page is still used as a redirect ("Page is in use… those redirects will stop working. Delete anyway?") and deletes images uploaded for it in the builder (images still used elsewhere are kept).
-
-### The Page Editor (`/page_builder/edit/:id`)
-
-![Page Builder editor](/img/detailed-documentation/page-builder-editor.webp)
-
-- **Top bar**: back arrow, page name, **Draft** / **Published** state, **Edit Draft** / **Edit Published** switch, **Save Draft**, and **Publish** (or **Publish Changes** when editing the published version). A note under it says which version you are editing ("Editing the published page.").
-- **Left column**: **Page Settings** entry, the **Sections** list (drag handle, active switch, a ⋮ menu to **Clone** or **Delete**), and **Add** to insert a new section.
-- **Section types**: Banner Slider, Category Section, Product Slider, Tabbed Products, Top Brands, Grid Banner, Title Image, Heading / Text, Nearby Stores, Shop by Country.
-- **Centre — live preview** with **Phone**, **Tablet** and **Web** tabs ("This preview is an approximate view — the actual layout may vary").
-- **Right column — settings** of the selected section, with toggles to show it on **App**, **Tablet** and/or **Web**, and **Save as template** to reuse it later.
-
-### Field Reference: Page Settings
-
-| Field | Required | What it does | Example |
-| :--- | :--- | :--- | :--- |
-| **Name** | Yes | "Shown only in the admin panel and the redirect picker." | Weekend Fresh Deals |
-| **Slug** | No | "Used in the web URL, e.g. /page/diwali-sale. Leave blank to generate from the name." The refresh button regenerates it from the name. | weekend-fresh-deals |
-| **Page Title** | No (per language) | Title customers see at the top of the page. | Weekend Fresh Deals |
-| **Header Colour** | No | Background of the page's top bar in the app (white unless changed). | `#FFFFFF` |
-| **Title Text Colour** | No | Colour of the title and back arrow; empty uses the app's own colour. | `#111111` |
-| **Header color (dark theme)**, **Title color (dark theme)** | No | Same for the dark theme; blank lets the app choose. | — |
-| **Active** | No | Same as the list's **Active** switch. | On |
-
-### Tutorial: Build a Landing Page and Link It from a Banner
-
-*Scenario:* the Grocery module runs "Weekend Fresh Deals" and a home banner should open a page with the discounted products.
-
-1. Make sure the header shows **Grocery**. Open **Home Builder → Page Builder** and click **Create Page**; enter the name `Weekend Fresh Deals` and confirm.
-2. In the editor, click **Page Settings** and fill **Page Title** (e.g. "Weekend Fresh Deals"). Leave **Slug** empty to generate `weekend-fresh-deals`.
-3. Click **Add** and choose **Banner Slider**; upload the campaign banner in its settings on the right.
-4. Click **Add** again and choose **Tabbed Products** or **Product Slider**, then pick the discounted products. Check the **Phone** and **Web** previews.
-5. Click **Save Draft**, then **Publish** and confirm ("This will make the page live…").
-6. Back on the page list, make sure the **Active** switch is on.
-7. Open **Home Builder → Home Builder**, edit the home layout, select the banner, set **Redirect Type** to **Page Builder** and pick `Weekend Fresh Deals` in **Redirect Target**. Save and publish the home layout.
-
-![Banner redirecting to a custom page](/img/detailed-documentation/banner-redirect-page.webp)
-
-**Result:** customers tapping the home banner in the app or website open the Weekend Fresh Deals page. In the redirect picker, unpublished pages are marked "(Draft)" and inactive ones "(Inactive)", so you can see when a link would not work. See the [Promotions Guide](./promotions.mdx) for the Home Builder itself.
 
 ### Tutorial: Change a Live Page Safely
 
@@ -177,14 +140,7 @@ The **Link** field only accepts a complete URL — `instagram.com/emarket` witho
 2. Make your changes and click **Save Draft** as often as you like — customers still see the published version.
 3. When ready, click **Publish** to replace the live version.
 
-**Result:** the live page changes only at the moment you publish. Editing in **Edit Published** mode and clicking **Publish Changes** instead updates the live layout directly and leaves the draft untouched.
-
-:::caution Tips & common mistakes
-- A page must be **published** before its **Active** switch can be turned on.
-- Pages belong to the module that was selected when they were created; switch the header module to find them.
-- Deleting a page breaks banners that still redirect to it — the delete dialog lists them.
-- Sections switched off for **App** or **Web** do not appear on that platform even though they show in the editor.
-:::
+**Result:** the live page changes only at the moment you publish. A full tutorial for building a page and linking it from a banner is in [Home Builder & Page Builder → Tutorials](./home-page-builder.mdx#7-tutorials).
 
 ---
 

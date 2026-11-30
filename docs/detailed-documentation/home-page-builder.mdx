@@ -1,0 +1,491 @@
+---
+sidebar_position: 4.5
+title: Home Builder & Page Builder
+description: Complete reference for the eMarket Home Builder and Page Builder - home page list, create wizard, scheduling, the editor (draft and published, previews, header settings, category tabs, templates) and every section type with all of its settings, redirect options and data sources, with tutorials.
+---
+
+# Home Builder & Page Builder
+
+The **Home Builder** designs the home screen that customers see in the app and on the website. The **Page Builder** uses the same editor to build extra landing pages (sales, campaigns, collections) that banners and links can open. Both are in the sidebar under **Home Builder**.
+
+Everything on a home page or custom page is made of **sections** (banner sliders, product rows, categories, brands, text and so on). You add sections, set them up in the panel on the right, check the live preview and publish.
+
+| | Home Builder (`/home_builder`) | Page Builder (`/page_builder`) |
+| --- | --- | --- |
+| What it builds | The home screen of a module (one live at a time) | Any number of custom pages per module |
+| Shown to customers | Automatically, on the home screen | Only when a banner, image or text links to it (**Redirect Type: Page Builder**) or through its web address `/page/<slug>` |
+| Page types | **Module based** or **Category wise** (category tabs) | One scrolling page |
+| Extra editor parts | **Header Settings**, category tab bar, **Schedule**, **Schedule Publish**, **Edit setup** | **Page Settings** (name, slug, page title, header colours) |
+| Section types | The same ten section types | The same ten section types |
+| Permissions | `home_builder_list`, `_create`, `_update`, `_publish`, `_delete` | `page_builder_list`, `_create`, `_update`, `_publish`, `_delete` |
+
+Both builders work per module: switch the module in the panel header (for example **Ecommerce** or **Grocery**) to see that module's pages. In demo mode only the Super Admin can save, publish or delete; see [Demo mode](./intro.mdx#6-demo-mode-read-only-panels).
+
+:::info Where the old screens went
+The old **Home Sliders**, **Offer Images** and **Featured Sections** screens are gone. Their content lives here as sections: **Banner Slider** and **Grid Banner** replace sliders and offer images, **Product Slider** and **Tabbed Products** replace featured sections.
+:::
+
+---
+
+## 1. Home Pages List (`/home_builder`)
+
+![Home Builder list](/img/detailed-documentation/home-builder.webp)
+
+The page title reads "Home pages of **Ecommerce**" (the selected module). The strip at the top says which home page customers see right now ("Customers currently see **Ecommerce Home**") and, on the right, the next scheduled switch.
+
+| Column | Meaning | Example |
+| --- | --- | --- |
+| **Name** | Click it to open the editor. The default page has a **Default** badge; the last update time is below the name. | Ecommerce Home · Default · Updated 30 Nov, 10:46 |
+| **Type** | **Module based** or **Category wise**. | Category wise |
+| **Status** | **Published** or **Draft**, plus a pending scheduled publish (with a cancel button). | Published |
+| **Schedule** | Go-live and closing times, or **Always on (default)**. | Live 03 Nov, 06:05 → Closes 01 Dec, 06:05 |
+| **State** | **Live**, **Scheduled**, **Closed** or **Inactive**. | live |
+| **Active** | Switch a published page on or off. The default page is always active. | On |
+| **Action** | **Edit**, **Home Page Schedule** (calendar), **Make default** (star), **Clone**, **Delete** (not for the default page). | — |
+
+Above the table: **Search**, **Refresh** and **Create Home Page**. **Make default** works on published pages only; a draft must be published before it can be activated; **Clone** asks for a name for the copy. Deleting a page also deletes the builder images only it uses, so switch **Active** off if you may need the page again. See also [Marketing & Promotions → Home Builder](./promotions.mdx#1-home-builder-home_builder).
+
+### Create wizard
+**Create Home Page** opens a pop-up with three steps:
+1. **Home page type**: **Module based home page** (one scrolling page) or **Category wise home page** (customers switch between category tabs, each with its own design).
+2. **Category tabs** (category wise only): tick categories (**Select All** / **Clear All**) and optionally **Add custom tab** with a **Category Name** per language and a **Category icon**.
+3. **Name**: the admin-only name of the page.
+
+**Create** opens the editor on a new **Draft**.
+
+![Create Home Page wizard](/img/detailed-documentation/home-builder-create.webp)
+
+![Choosing the category tabs](/img/detailed-documentation/home-builder-wizard-tabs.webp)
+
+### Scheduling
+**Home Page Schedule** (calendar icon in the list, or **Schedule** in the editor) decides when a home page is shown.
+
+![Home Page Schedule](/img/detailed-documentation/home-builder-schedule.webp)
+
+| Field | What it does | Example |
+| --- | --- | --- |
+| **Go live from** | When this page is shown. Empty: "go live as soon as it is published and active". | 01 Dec 2026, 06:00 |
+| **Set closing time** → **Close at** | Optional end of the period; must be after the go-live time. | 15 Dec 2026, 23:59 |
+| **Switch to this home page after closing** | Page that takes over. Empty: the module's default home page. | Ecommerce Home |
+
+The summary at the bottom explains the result, for example "Live from immediately, with no closing time." Scheduling needs the Laravel scheduler (`home-layout:run-schedule` runs every minute).
+
+---
+
+## 2. The Editor (`/home_builder/edit/:id`)
+
+![Home Builder editor](/img/detailed-documentation/home-builder-editor.webp)
+
+The editor has a top bar, the category tab bar (category wise pages only) and three columns: the **Sections** list, the live preview and the settings panel of the selected item.
+
+### Top bar
+| Item | What it does |
+| --- | --- |
+| **Back** arrow | Returns to the list. Unsaved changes are lost (the browser asks first). |
+| Name box | The page name; you can rename it here. |
+| Chips | State (**Published** / **Draft**), "Ecommerce · Category wise home" and **Default**. |
+| **Edit Draft** / **Edit Published** | Choose which version you edit. A blue note in the left column repeats it: "Editing the draft layout." or "Editing the live (published) layout. Publish Changes to update it live." |
+| **Edit setup** (gear) | Reopens the wizard to change the type or the category tabs. Changing the type starts from an empty canvas. |
+| **Save Draft** | Draft only. Saves without publishing. |
+| **Schedule** | Opens **Home Page Schedule** (see above). |
+| **Schedule Publish** (calendar) | Draft only. Publishes the current draft automatically at a set **Publish date & time** (your local time). "The layout's current draft (saved now) will go live at the scheduled time. Any edits made after this will only apply if you re-save before then." |
+| **Publish** / **Publish Changes** | Makes the draft live (**Publish**), or updates the live version directly when editing the published version (**Publish Changes**). |
+
+![Schedule Publish](/img/detailed-documentation/hb-schedule-publish.webp)
+
+### Draft and published versions
+Every page has a **draft** and a **published** version. Customers only ever see the published one.
+- **Edit Draft**: design freely and **Save Draft** as often as you like, then **Publish**.
+- **Edit Published**: change the live version directly with **Publish Changes**. The draft is not touched.
+
+The draft and the published version can hold different sections (for example a published page with seven sections and an empty draft tab).
+
+### Category tab bar (category wise pages)
+The pills (**Electronics**, **Fashion**, **Home & Living** …) choose which tab you are editing. Each tab has its own header settings and sections.
+
+| Button | What it does |
+| --- | --- |
+| **Clone category from layout** | "Copy another layout's category design into the tab you are editing. It replaces everything in this tab." The pop-up shows "Importing into: Electronics" and lists the other home pages' tabs; pick one and click **Clone**. |
+| **Custom Categories** | Drag the tabs into a new order and untick tabs to hide them; **Apply**. |
+| **Add Category** | **System Category** (pick a category: "Shows that category's products automatically.") or **Custom Category** (your own name and icon). |
+
+![Clone category from layout](/img/detailed-documentation/hb-clone-category.webp)
+
+![Add Category](/img/detailed-documentation/hb-add-category.webp)
+
+![Custom Categories](/img/detailed-documentation/hb-custom-categories.webp)
+
+### Sections list (left column)
+- **Header Settings** row (home pages) or **Page Settings** row (custom pages) at the top.
+- **Sections** heading with **Add**.
+- One row per section: drag handle (⠿) to reorder, type icon, name with its number (for example **Product Slider #4**), an **Active** switch to hide the section without deleting it, and a **⋮** menu with **Clone** and **Delete**.
+
+### Live preview (middle column)
+- **Phone**, **Tablet** and **Web** buttons switch the preview device; **Light** and **Dark** switch the app theme.
+- The preview follows every change immediately, including unsaved ones. Automatic sections show a hint such as "Filled automatically for the customer's location".
+- "This preview is an approximate view — the actual layout may vary."
+
+![Web preview](/img/detailed-documentation/hb-preview-web.webp)
+
+### Settings panel (right column)
+The panel header shows the section type, three platform chips **App**, **Tablet** and **Web** ("Show on platforms": click a chip to hide the section on that platform) and a bookmark button, **Save as Template**. Sections with texts have language tabs (**English**, **Arabic**, **Hindi** …) at the top: switch the tab to type the texts for that language.
+
+### Add Section and templates
+**Add** opens the **Add Section** picker: "Pick what this part of the home page should show." Click a card to add that section at the end of the list. **Use Template** opens **Section Templates** instead.
+
+![Add Section picker](/img/detailed-documentation/home-builder-add-section.webp)
+
+| Section | Picker description |
+| --- | --- |
+| **Banner Slider** | Full-width banners that auto-slide. Each banner can open a product, category or link. |
+| **Category Section** | A row or grid of categories with their icons — the main way to browse. |
+| **Product Slider** | Products from a category, brand, manual pick or a rule like top selling. |
+| **Tabbed Products** | Menu tabs above a product row; each tab shows its own products. |
+| **Top Brands** | Brand logos in a row or grid, tapping through to that brand's products. |
+| **Grid Banner** | Several banners tiled in a grid — good for offers shown side by side. |
+| **Title Image** | One image across the width. Use it for a single promo or a divider. |
+| **Heading / Text** | A heading with optional text. No products — just words on the page. |
+| **Nearby Stores** | Stores that deliver to the customer, nearest first. |
+| **Shop by Country** | Countries of origin of the products customers can order. |
+
+**Section Templates** ("Click a template to add it to your layout") has two tabs:
+- **Built-in**: ready-made sections: Hero Banner Slider, Category Showcase, Flash Sale Grid (2×2 grid banner), Featured Products, Tabbed Products, New Arrivals Grid, Best Sellers Carousel, Promo Banner Strip (title image), Products with Background, Top Picks Grid (3-col), Top Brands Strip, Nearby Stores and Shop by Country. The grey label under each one is its section type.
+- **My Templates**: sections you saved with **Save as Template** (the bookmark in the panel header). Saving asks for a **Template Name**.
+
+![Section Templates](/img/detailed-documentation/hb-section-templates.webp)
+
+---
+
+## 3. Header Settings
+
+![Header Settings](/img/detailed-documentation/hb-header-settings.webp)
+
+Click **Header Settings** in the left column. On category wise pages these settings belong to the selected tab ("Header background for Electronics").
+
+| Field | What it does | Example |
+| --- | --- | --- |
+| **Header background for …** | "Background shown behind the header (address and search bar) on the home screen." Three choices: **Solid color**, **Gradient**, **Image**. | Gradient |
+| Solid color → **Background color** | One colour, with a **Dark theme** colour. | `#FFE94B` |
+| Gradient | Type **Linear**, **Radial**, **Angular** or **Diamond**; angle (0–359°, drag the dial); colour stops with **Position** (%) and **Opacity** (%). **Flip gradient**, **Rotate gradient**, **Add stop** and **Remove stop**. Click the bar to add a colour, drag a handle to move it. | Linear 180°, `#FF7A00` 0 % → `#FFE94B` 100 % |
+| Image | Separate images for **App**, **Tablet** and **Web**. | header-diwali.webp |
+| **Text color** / **Dark theme** | "Colour of the header title and address." | `#000000` / `#FFFFFF` |
+| **Module buttons** → **Custom module button colours** | "Colours of the module buttons in the header." When on, set for the **Light theme** the **Selected button** Background, Icon and Text and the **Other buttons** Background, Icon and Text (all required). | Selected: `#00FFFF` / `#FF0000` / `#2F4CFF` |
+| **Dark theme: same as light** | On: the dark theme uses the light colours. Off: set the same six colours for the dark theme. | Off |
+| **Category icon** | Category wise pages. "Icon shown in the Home category tab. If not set, the category logo will be used." JPG, PNG, WEBP or SVG, up to 10 MB. | electronics.png |
+| **Search Suggestions** | "Names that rotate as hints inside the app search bar." Type a name and press Enter; the counter shows how many there are. Leave empty to keep showing random product names. | Milk, Bread, Eggs |
+
+---
+
+## 4. Settings Shared by Many Sections
+
+These groups look the same in every section that has them. The section tables below only list what is special.
+
+### Title & background
+**Display Variant** ("How each product card is shown — plain, with a title, or over a background."):
+
+| Variant | Adds these fields |
+| --- | --- |
+| **Default** | Nothing: the section is shown plain. |
+| **With Title** | **Section Title** per language (Product Slider also has **Subtitle**), **Text color** for the light and dark theme. |
+| **With Background Image** | Title fields plus **Background Image** uploads for **App**, **Tablet** and **Web** and a **Background Ratio** per device. |
+| **With Background Color** | Title fields plus **Background color** for the light and dark theme ("The colour shown behind this section."). |
+
+**Nearby Stores** and **Shop by Country** have no background image variant; **Title Image** and **Heading / Text** have no Display Variant.
+
+### Image Ratio
+"Aspect ratio (width:height) per device. Height scales with screen width, so it looks the same in the preview and the real app/web." One drop-down each for **App**, **Tablet** and **Web**: 21:9 (Ultra-wide), 4:1 (Strip), 3:1 (Slim banner), 2:1 (Banner), 16:9 (Wide), 3:2 (Photo), 4:3 (Standard), 1:1 (Square), 3:4 (Tall), 2:3 (Tall photo), 4:5 (Portrait), 9:16 (Full portrait) or **Custom** (type width : height). **Use same for all** copies the App value to Tablet and Web. Upload images in the same ratio so nothing is cropped.
+
+### Spacing & shape
+| Field | Range | What it does |
+| --- | --- | --- |
+| **Corner radius** | 0–50 px | Rounds the corners of the whole section. |
+| **Custom corners** (link) | — | Replaces the single radius with **Same for all corners**, **Top left**, **Top right**, **Bottom left** and **Bottom right**. |
+| **Margin Top** / **Margin Bottom** | 0–100 px | Space above and below the section. |
+
+### Images
+Every image box takes JPG, PNG, WEBP or SVG up to 10 MB. Click **Upload image**, drop a file, or hover the box and press ⌘V / Ctrl+V to paste. A filled box shows the file name with **Change** and **Remove**. Upload at least the **App** image; Tablet and Web fall back to it.
+
+### Redirect Type and Redirect Target
+Banners, Title Image and Heading / Text can open something when tapped. **Redirect Type**:
+
+| Redirect Type | Redirect Target | Example |
+| --- | --- | --- |
+| **No redirect** | — (the row shows "No link") | — |
+| **Product** | **Select Product** (searchable list of the module's products) | HP USB 3.0 Pen Drive 64GB |
+| **Category** | **Select category** | Mobile Devices |
+| **Brand** | **— Select brand —** | Bata |
+| **Seller** | **Select Seller** (store) | Trendy Cart |
+| **Page Builder** | **Select page**; drafts are marked "(Draft)" and inactive pages "(Inactive)" | sale (Draft) |
+| **Product list with filters** | A filtered product list, see below | Up to 50% Off |
+| **URL** | A web address (`https://…`) | https://example.com/diwali |
+
+**Product list with filters** opens a product listing built from these **Listing filters**:
+
+| Field | What it does | Example |
+| --- | --- | --- |
+| **Listing heading** (per language) | Title of the list screen. | Up to 50% Off |
+| **Category** | Only products of these categories. | Audio & Video |
+| **Brands** | Only these brands. | Bata |
+| **Attributes** | Only products with these attribute values. | Fabric: Cotton |
+| **Min price** / **Max price** | Price range ("No limit" when empty). | 0 / 999 |
+| **Min discount %** / **Max discount %** | Discount range. | 50 / — |
+| **Sort products by** | **App default**, **Newest first**, **Most popular**, **Price: Low to High**, **Price: High to Low**, **Biggest discount**. | Biggest discount |
+
+![Product list with filters redirect](/img/detailed-documentation/hb-redirect-product-list-filters.webp)
+
+### Data Source (product sections)
+Product Slider and each tab of Tabbed Products choose their products with **Data Source** ("Where items come from — pick manually or pull an automatic list."):
+
+| Data Source | Extra fields |
+| --- | --- |
+| **Manual selection** | **Select Products** (pick and order the products yourself). |
+| **All Products**, **New Arrivals**, **Discounted products**, **Top Selling**, **Best Rated**, **Recently Visited** | **Filter Products** (optional): **No Filter**, **By Category** or **By Brand**, then **Filter Mode** (**Only These** / **Everything Except These**) and the categories or brands. "Leave it off and the list is drawn from the whole catalogue." |
+| **By Category** | **Categories** (one or more). |
+| **By Brand** | **Brands** (one or more). |
+
+**Limit** ("How many items to show at most") and **Shuffle Products** ("Return the products in a random order on every request. Off keeps the data source's own order.") apply to all sources. **Recently Visited** is personal: each customer sees the products they viewed.
+
+---
+
+## 5. Section Types
+
+### 5.1 Banner Slider
+
+![Banner Slider settings](/img/detailed-documentation/hb-section-banner-slider.webp)
+
+Full-width banners that slide automatically.
+
+| Group | Field | Values / range | What it does |
+| --- | --- | --- | --- |
+| **Banners** | Banner list | Counter, **Drag to reorder** | Each row shows a thumbnail, **Banner 1**, **Banner 2** …, and its link (for example "→ Seller · Trendy Cart", or "Image missing · No link"). **Edit** (pencil) opens the banner, **Delete** (bin) removes it. |
+| | Banner → image | **App**, **Tablet**, **Web** | One image per device. |
+| | Banner → **Redirect Type** / **Redirect Target** | See [Redirect Type](#redirect-type-and-redirect-target) | What the banner opens. |
+| | **Add Banner** | — | Adds an empty banner. "No banners added yet." shows while the list is empty. |
+| **Slider** | **Carousel Style** | **Full Width**, **Peek**, **Card**, **Story**, **Spotlight** | "How the banner slider looks." Peek shows the edges of the next and previous banner, Card shows two cards, Story three narrow cards, Spotlight a large centre banner. |
+| | **Indicator** | **Dots**, **None** | "The little dots under the slider that show which slide you're on." |
+| | **Infinite Loop** | Loop back to first (on/off) | After the last banner, start again at the first. |
+| | **Auto Scroll** | On/off, 1–8 sec (default 3) | Slide automatically every n seconds. |
+| **Image Ratio** | App / Tablet / Web | Default 16:9 / 16:9 / 3:1 | See [Image Ratio](#image-ratio). |
+| **Spacing & shape** | Corner radius, margins, custom corners | — | See [Spacing & shape](#spacing--shape). |
+
+### 5.2 Grid Banner
+
+![Grid Banner settings](/img/detailed-documentation/hb-section-grid-banner.webp)
+
+Several banners side by side, for offers.
+
+| Group | Field | Values / range | What it does |
+| --- | --- | --- | --- |
+| **Banners** | Banner list, **Add Banner** | — | Same as Banner Slider: each tile has App / Tablet / Web images and a Redirect. |
+| **Layout** | **Layout type** | **Grid**, **Horizontal scroll** | "Grid wraps banners by columns. Horizontal scroll keeps fixed rows and scrolls sideways." Horizontal scroll adds **Rows**. |
+| | **Columns** | App 2, Tablet 3, Web 4 (1–8) | "How many items sit side by side in one row." |
+| | **Gap** | 0–60 px per device (default 8) | Space between tiles. |
+| | **Image Ratio** | per device | Ratio of each tile. |
+| | **Tile Radius** | 0–50 px (default 6) | Rounds each tile. |
+| | **Inner Padding** | 0–100 px | Space between the section edge and the tiles. |
+| **Title & background** | Display Variant | Default / With Title / With Background Image / With Background Color | See [Title & background](#title--background). |
+| **Spacing & shape** | — | — | See above. |
+
+### 5.3 Category Section
+
+![Category Section settings](/img/detailed-documentation/hb-section-category-section.webp)
+
+| Group | Field | Values / range | What it does |
+| --- | --- | --- | --- |
+| **Categories** | **Select Categories** | Multi-select | Categories to show, in this order. "Leave empty to show automatically." On a category tab the list offers that category's sub-categories. |
+| | **Limit** | 1–30 (default 10) | Maximum number of categories. |
+| **Layout** | Layout | **Horizontal**, **Grid**, **Circular** | Grid adds **Columns** per device; Circular shows round icons (no Radius). |
+| | **Gap** | 0–60 px per device | "The space between items, in pixels." |
+| | **Radius** | 0–50 px per device (default 12) | "How round the corners are. 0 = square." |
+| | **Name text color** / Dark theme | colour | Colour of the category names. |
+| **Title & background** | Display Variant | four variants | See above. |
+| **Spacing & shape** | — | — | See above. |
+
+### 5.4 Product Slider
+
+![Product Slider settings](/img/detailed-documentation/hb-section-product-slider.webp)
+
+| Group | Field | Values / range | What it does |
+| --- | --- | --- | --- |
+| **Products** | **Data Source** | 9 sources | See [Data Source](#data-source-product-sections). |
+| | **Limit** | 1–50 | Maximum products. |
+| | **Filter Products** | No Filter / By Category / By Brand | Automatic sources only. |
+| | **Shuffle Products** | on/off | Random order on every request. |
+| **Layout** | Layout | **Horizontal**, **Grid**, **List** | Horizontal: one scrolling row. Grid: rows of cards (adds **Columns**). List: one product per line. |
+| | **Columns** | App 4, Tablet 6, Web 8 (1–8) | Grid only. |
+| | **Card Gap** | 0–60 px per device | "The space between product cards." |
+| | **Card Radius** | 0–50 px | Rounds the product cards. |
+| | **Inner Padding** | 0–100 px | Space inside the section. |
+| **Title & background** | Display Variant | four variants | With Title adds **Section Title** and **Subtitle** per language. |
+| **Spacing & shape** | — | — | See above. |
+
+### 5.5 Tabbed Products
+
+![Tabbed Products settings](/img/detailed-documentation/hb-section-tabbed-products.webp)
+
+Menu tabs above a product row; each tab has its own products.
+
+| Group | Field | Values / range | What it does |
+| --- | --- | --- | --- |
+| **Tabs** | Tab list | up to 8 ("0 / 8") | "No tabs added yet. Add at least one tab." **Add Tab** adds **Tab 1**, **Tab 2** … |
+| | Tab → **Tab Title** | per language | Text of the tab. |
+| | Tab → **Tab Icon** | App / Tablet / Web image | Icon above the tab title (Icon with label style). |
+| | Tab → **Data Source**, **Limit**, **Select Products** / filters, **Shuffle Products** | as Product Slider | The tab's products. Limit: "Leave blank to use the block's Products per Tab." |
+| **Products** | **Products per Tab** | 1–20 (default 10) | "Default for every tab; a tab can set its own limit." |
+| | Layout | Horizontal, Grid (adds Columns), List | Card layout. |
+| | **Card Gap**, **Card Radius**, **Inner Padding** | as Product Slider | — |
+| **Tab Style** | **Tab Style** | **Icon with label**, **Text only** | "Icon with label is the menu look; text-only suits tighter headers." |
+| | **Tab Animation** | **None**, **Fade**, **Slide** | "How the products change when another tab is tapped." |
+| | **Active Tab Style** | **Underline**, **Filled background**, **Outlined tab**, **Text color only** | How the selected tab is marked. Filled background adds **Active Background** (Solid, Gradient or Image) and **Active Tab Text Color**; Outlined tab adds **Active Background** (None, Solid, Gradient or Image) and **Outline Color**. |
+| | **Active Tab Color** / Dark theme | colour | Colour of the selected tab. |
+| | **Tab Text Color** / Dark theme | colour | Colour of the other tabs. |
+| | **Tab Icon Ratio** | per device, default 1:1 | "Shape of the tab icons per device." Icon with label only. |
+| **Title & background** | Display Variant | four variants | See above. |
+| **Spacing & shape** | — | — | See above. |
+
+### 5.6 Top Brands
+
+![Top Brands settings](/img/detailed-documentation/hb-section-top-brands.webp)
+
+| Group | Field | Values / range | What it does |
+| --- | --- | --- | --- |
+| **Brands** | **Select brands** | Multi-select | "Leave empty to show automatically." |
+| | **Limit** | 1–30 (default 10) | Maximum brands. |
+| **Layout** | Layout | Horizontal, Grid (adds Columns), Circular | Shape of the brand tiles. |
+| | **Gap** | 0–60 px per device | Space between logos. |
+| | **Radius** | 0–50 px per device (default 8) | Corner rounding (not for Circular). |
+| | **Show brand name** | on/off | "Show the brand's name under its logo." |
+| | **Name text color** / Dark theme | colour | Colour of the names. |
+| **Title & background** | Display Variant | four variants | See above. |
+| **Spacing & shape** | — | — | See above. |
+
+Tapping a brand opens that brand's products.
+
+### 5.7 Title Image
+
+![Title Image settings](/img/detailed-documentation/hb-section-title-image.webp)
+
+| Group | Field | What it does |
+| --- | --- | --- |
+| **Image** | **App**, **Tablet**, **Web** | One image across the width, per device (**Change** / **Remove**). |
+| **Image Ratio** | App / Tablet / Web | Preset or **Custom** (for example 9 : 1 for a thin divider). |
+| **Link** | **Redirect Type** / **Redirect Target** | What the image opens. |
+| **Spacing & shape** | Corner radius, margins | See above. |
+
+### 5.8 Heading / Text
+
+![Heading / Text settings](/img/detailed-documentation/hb-section-heading-text.webp)
+
+| Group | Field | What it does | Example |
+| --- | --- | --- | --- |
+| **Text** | **Heading** (per language) | The heading. | Festive Specials |
+| | **Subtitle** (per language) | Optional text below it. | Handpicked deals for Diwali |
+| | **Text align** | **Left**, **Center** or **Right**. | Center |
+| | **Text color** / Dark theme | Colour of the text. | `#111111` |
+| | **Background color** / Dark theme | Colour behind the block. | `#FFF3E0` |
+| **Link** | **Redirect Type** / **Redirect Target** | Makes the whole block tappable. | Page Builder → sale |
+| **Spacing & shape** | — | See above. | — |
+
+### 5.9 Nearby Stores
+
+![Nearby Stores settings](/img/detailed-documentation/hb-section-nearby-stores.webp)
+
+"Shows the stores that deliver to the customer, nearest first. The list is filled automatically."
+
+| Group | Field | Values / range | What it does |
+| --- | --- | --- | --- |
+| **Stores** | **Limit** | 1–30 (default 30) | Maximum stores. |
+| | **Show distance** | on/off | Shows the distance (for example 1.2 km). |
+| **Layout** | Layout | **Horizontal**, **Grid** (adds Columns) | Row or grid of store cards. |
+| | **Name text color** / Dark theme | colour | Colour of the store names. |
+| **Title & background** | Display Variant | Default, With Title, With Background Color | See above. |
+| **Spacing & shape** | — | — | See above. |
+
+### 5.10 Shop by Country
+
+![Shop by Country settings](/img/detailed-documentation/hb-section-shop-by-country.webp)
+
+"Shows the countries of origin of products the customer can order. The list is filled automatically."
+
+| Group | Field | Values / range | What it does |
+| --- | --- | --- | --- |
+| **Countries** | **Limit** | 1–30 | Maximum countries. |
+| **Layout** | Layout | **Horizontal**, **Grid**, **Circular** | Grid shows **Columns** per device (1–8). |
+| | **Name text color** / Dark theme | colour | Colour of the country names. |
+| **Title & background** | Display Variant | Default, With Title, With Background Color | See above. |
+| **Spacing & shape** | — | — | See above. |
+
+---
+
+## 6. Page Builder (`/page_builder`)
+
+![Page Builder list](/img/detailed-documentation/page-builder.webp)
+
+**Custom Pages**: "Landing pages that banners and links can open (sales, campaigns, collections)." The list has **Search**, **Refresh** and **Create Page**, and the columns **Name**, **Slug**, **Status** (Draft / Published), **Published At**, **Active** and **Actions** (Edit, Clone, Delete). **Create Page** only asks for a **Name**; the editor opens next. More on the list: [Web Content → Page Builder](./content-blogs.mdx#3-page-builder-page_builder).
+
+### Page editor (`/page_builder/edit/:id`)
+
+![Page Builder editor](/img/detailed-documentation/page-builder-editor.webp)
+
+The editor is the home page editor without the home-only parts:
+- **Top bar**: back arrow, name, Draft / Published, **Edit Draft** / **Edit Published**, **Save Draft**, **Publish** (or **Publish Changes**). No Schedule, Schedule Publish or Edit setup.
+- **No category tabs and no Header Settings**. The first row in the left column is **Page Settings**.
+- **Sections**: the same **Add** picker, the same ten section types with exactly the same settings as above, the same templates.
+
+### Page Settings
+
+![Page Settings](/img/detailed-documentation/page-builder-settings.webp)
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| **Name** | Yes | "Shown only in the admin panel and the redirect picker." | Diwali Sale |
+| **Slug** | No | "Used in the web URL, e.g. /page/diwali-sale. Leave blank to generate from the name." **Generate from name** button. | diwali-sale |
+| **Page Title** (per language) | No | "Shown to customers at the top of the page." | Diwali Sale |
+| **Header Colour** | No | "Background of the page's top bar in the app. White unless you change it." | `#FFFFFF` |
+| **Header color (dark theme)** | No | "Leave blank to let the app use its own dark-theme color." | — |
+| **Title Text Colour** | No | "Colour of the page title and the back arrow on that bar." Empty uses the app's own colour. | `#111111` |
+| **Title color (dark theme)** | No | Same for the dark theme. | — |
+| **Active** | — | "Only a published page can be activated." | On |
+
+---
+
+## 7. Tutorials
+
+### Tutorial: Design a festive tab with a banner slider, offers grid and tabbed products
+*Scenario: on the category wise **Ecommerce Home**, the **Electronics** tab needs a Diwali look.*
+1. Open **Home Builder**, click **Ecommerce Home** and choose **Edit Draft**.
+2. Click the **Electronics** pill. Click **Header Settings**, choose **Gradient**, set the stops to `#FF7A00` and `#FFE94B`, and add the **Search Suggestions** "Earbuds", "Power bank", "Smart TV".
+3. Click **Add** → **Banner Slider**. Click **Add Banner**, upload the **App** (16:9), **Tablet** (16:9) and **Web** (3:1) images, and set **Redirect Type** to **Product list with filters** with **Category** *Audio & Video*, **Min discount %** `20`, **Sort products by** *Biggest discount* and **Listing heading** "Diwali Audio Deals". Add two more banners. Choose **Carousel Style** *Peek* and **Auto Scroll** 4 sec.
+4. Click **Add** → **Grid Banner**. Add four banners, keep **Layout type** *Grid* with **Columns** App 2 / Tablet 3 / Web 4, and link each banner to a **Category**.
+5. Click **Add** → **Tabbed Products**. Click **Add Tab** three times: "Mobiles" (**Data Source** *By Category* → Mobile Devices), "Audio" (*Discounted products*, **Filter Products** *By Category* → Audio & Video) and "Top rated" (*Best Rated*). Set **Active Tab Style** *Filled background*.
+6. Drag the rows so the banner slider is first. Check **Phone**, **Tablet** and **Web**, in **Light** and **Dark**.
+7. Click **Save Draft**, then **Publish** and confirm.
+
+**Result:** the Electronics tab shows the festive header, the sliding banners, the offer grid and three product tabs. The other tabs are unchanged.
+
+### Tutorial: Reuse a section with templates
+1. Select a finished section, for example the **Tabbed Products** from the tutorial above.
+2. Click the bookmark (**Save as Template**) in the panel header, type the **Template Name** "Diwali tabs" and click **Save**.
+3. Open another tab or another home page, click **Add** → **Use Template** → **My Templates** and click "Diwali tabs".
+
+**Result:** a copy of the section with all its settings is added. Change the products or texts as needed; the template itself stays as it was. Built-in templates (for example **Flash Sale Grid**) work the same way from the **Built-in** tab.
+
+### Tutorial: Build a campaign page and link it from the home page
+1. Open **Home Builder → Page Builder** and click **Create Page**; name it "Diwali Sale".
+2. In **Page Settings**, leave **Slug** empty (it becomes `diwali-sale`), set **Page Title** "Diwali Sale" in every language and **Header Colour** `#FF7A00` with **Title Text Colour** `#FFFFFF`.
+3. Add a **Title Image** (Custom ratio 3 : 1), a **Heading / Text** ("Up to 60% off", **Text align** *Center*) and a **Product Slider** with **Data Source** *Discounted products*, **Layout** *Grid*.
+4. **Save Draft**, **Publish**, then switch **Active** on in the list.
+5. Open **Home Builder**, edit the home page, select a banner, set **Redirect Type** **Page Builder** and pick **Diwali Sale** in **Redirect Target**. Publish the home page.
+
+![Banner redirecting to a custom page](/img/detailed-documentation/banner-redirect-page.webp)
+
+**Result:** customers tapping the banner open the Diwali Sale page; on the website it also opens at `/page/diwali-sale`.
+
+:::caution Common mistakes
+- **Edit Published** changes go live only with **Publish Changes**, and **Edit Draft** changes only with **Publish**. Leaving the editor without saving loses the changes.
+- A section switched off with its **Active** switch, or with a platform chip (App / Tablet / Web) turned off, is not shown there even though it is in the list.
+- Category wise pages: each tab has its own header and sections. Use **Clone category from layout** or **Copy layout from** to reuse a tab's design.
+- A banner without an image shows "Image missing" in its row. Upload at least the App image.
+- A **Page Builder** redirect to a page marked "(Draft)" or "(Inactive)" does not open for customers. Publish and activate the page first.
+- Uploaded builder images are deleted with the page unless another page or template still uses them.
+:::
