@@ -19,6 +19,8 @@ eMarket supports these 10 payment methods:
 - PayTabs
 - DPO Pay
 
+Customers can also pay from their **Wallet** balance at checkout. The wallet is not a gateway and is not set up on this screen.
+
 ![Payment Methods](/img/detailed-documentation/payment-methods.webp)
 
 ## How the Payment Methods screen works
@@ -105,13 +107,43 @@ Follow the steps below to get the credentials from each gateway's dashboard.
 4. Copy the **Notification URL (IPN)** and enter it as the IPN URL in your PayPal account settings.
 5. Click **Update**.
 
-## Midtrans, PhonePe, Cashfree and PayTabs
+## Cashfree
+
+1. Go to the Cashfree merchant dashboard and sign in with your Cashfree account. Use the **Test Environment** for sandbox testing.
+2. Click **Developers** at the top right, then under **Payment Gateway** click **API Keys**.
+   ![Cashfree Developers](/img/admin-panel/cashfree-demo-dashboard.webp)
+3. Copy your **App ID** (x-client-id) and **Secret Key** (x-secret-key). If no keys exist, click **Generate API Keys**.
+   ![Cashfree API Keys](/img/admin-panel/cashfree-copy-keys.webp)
+4. In your admin panel, go to **Settings → Payment Methods** and find **Cashfree Payments**.
+5. Turn on **Cashfree Payments**, select the **Cashfree Payment Mode** (sandbox or live), and paste the **App ID** and **Secret Key**.
+   ![Cashfree Payments Settings](/img/admin-panel/cashfree-payment-settings.webp)
+   ![Cashfree Paste Credentials](/img/admin-panel/cashfree-paste-server-key.webp)
+6. Copy the **Notification URL** shown in the Cashfree Payments card (for example `https://your-domain.com/cashfree/callback`). Set it as the webhook URL in your Cashfree account in the next steps.
+   ![Cashfree Notification URL](/img/admin-panel/cashfree-callback-url-copy.webp)
+7. In the Cashfree dashboard, click **Developers**, then under **Payment Gateway** click **Webhooks**.
+   ![Cashfree Webhooks](/img/admin-panel/cashfree-callback-url-set-1.webp)
+8. Click **Add Webhook Endpoint**. Paste the Notification URL in **Endpoint URL**, click **Test**, keep the webhook version as `2022-09-01`, and click **Continue**.
+   ![Cashfree Endpoint Details](/img/admin-panel/cashfree-callback-url-set-2.webp)
+9. In **Add Policy**, keep the **Default** retry policy, click **Select all** under **Select Events**, and click **Continue**.
+   ![Cashfree Add Policy](/img/admin-panel/cashfree-callback-url-set-3.webp)
+10. Check the **Summary** and click **Save**.
+    ![Cashfree Summary](/img/admin-panel/cashfree-callback-url-set-4.webp)
+11. Back in the admin panel, click **Update** to save the Cashfree settings.
+
+**Going live**
+
+1. In the Cashfree dashboard, first click **Switch to Prod** to switch to production mode.
+2. Then go to **Developers → API Keys** and copy the live **App ID** and **Secret Key**.
+   ![Cashfree Live Dashboard](/img/admin-panel/cashfree-live-dashboard.webp)
+3. In the admin panel, set **Cashfree Payment Mode** to live, paste the live credentials and click **Update**.
+4. Add the webhook endpoint again in the production dashboard (steps 7 to 10).
+
+## Midtrans, PhonePe and PayTabs
 
 1. Sign in to the gateway's merchant dashboard and open its API keys / developer section (use the sandbox or test environment first).
 2. Copy the credentials the panel asks for:
    - **Midtrans**: Server Key.
    - **PhonePe**: Merchant ID, Client ID, Client Version and Client Secret.
-   - **Cashfree**: App ID and Secret Key.
    - **PayTabs**: Profile ID and Secret Key (server key).
 3. In the panel open **Settings → Payment Methods**, select the gateway, turn it **Enabled**, pick **Sandbox** or **Live** to match the keys, and paste the credentials.
 4. Copy the URLs under **Webhook & callback URLs** into the gateway dashboard's notification / webhook settings.

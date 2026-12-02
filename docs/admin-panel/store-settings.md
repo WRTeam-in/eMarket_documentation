@@ -53,10 +53,12 @@ Store name, support contacts, logos and copyright text.
 **Logos & images**:
 
 - **Logo**: logo for the light theme.
-- **Dark Logo**: logo for the dark theme.
+- **Dark Logo**: logo for the dark theme. Use a light-coloured logo so it stays visible on a dark background.
 - **Invoice Logo**: logo printed on invoices.
 - **Panel Login Background Image**: background of the panel login page.
 - **Placeholder Image**: shown wherever an image is missing.
+
+![Store Setting - Logos & Images](/img/admin-panel/store-logos-images.webp)
 
 Click **Update**.
 
