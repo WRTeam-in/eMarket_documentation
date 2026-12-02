@@ -4,38 +4,47 @@ sidebar_position: 10
 
 # Firebase Settings
 
-Set here Firebase settings.
-![Firebase Settings](/img/admin-panel/firebase_settings.webp)
+Firebase is used to send push notifications (to customers, sellers, delivery boys and logged-in admin browsers) and for Firebase phone login. The keys are entered in the admin panel under **Settings → Firebase Settings** (card in the **Communication** group of the Settings hub, route `/firebase-settings`, permission `manage_Notification_settings`). For the app side of the setup, see the Flutter app documentation.
 
-## Firebase Integration
+![Firebase Settings](/img/detailed-documentation/firebase-settings.webp)
 
-Configure Firebase for your eMarket store to enable features like authentication, cloud messaging, and more.
+## Fields
 
-### Prerequisites
+The page has one card, **Firebase Setup & Keys**, with two parts.
 
-1. **Firebase Account**
-   - Google account
-   - Firebase project
+**Firebase Setup & Keys Form** (all required):
 
-### Configuration Steps
+| Field | What to enter | Example |
+| :--- | :--- | :--- |
+| apiKey | Web API key of the Firebase project. | `AIzaSy…` |
+| authDomain | Auth domain. | `your-project.firebaseapp.com` |
+| projectId | Project ID. | `your-project` |
+| storageBucket | Storage bucket. | `your-project.appspot.com` |
+| messagingSenderId | Sender ID for Cloud Messaging. | `104857600123` |
+| appId | Web app ID. | `1:104857600123:web:…` |
+| measurementId | Analytics measurement ID. | `G-XXXXXXXXXX` |
 
-1. **Create Firebase Project**
+**Firebase Json file upload**: the service-account file of the project (**Supported formats: JSON**). Once a file is saved, the label shows **File exists**. Leave the upload box empty to keep the saved file.
 
-   - Go to Firebase Console
-   - Create new project
-   - Set up app
+## Configuration steps
 
-2. **Set up Services**
-   - Authentication
-   - Cloud Messaging
-   - Analytics
-   - Crashlytics
+1. **Create a Firebase project**
+   - Go to the [Firebase Console](https://console.firebase.google.com/) and create a project (or open the one your apps use).
+   - Under **Project settings → General**, add a **Web app** if you have none.
+2. **Copy the web config**
+   - In **Project settings → General → Your apps**, open the web app and copy the values of its `firebaseConfig`.
+   - In the panel open **Settings → Firebase Settings** and paste them into **apiKey**, **authDomain**, **projectId**, **storageBucket**, **messagingSenderId**, **appId** and **measurementId**.
+3. **Upload the service-account file**
+   - In Firebase open **Project settings → Service accounts** and click **Generate new private key**. A JSON file is downloaded.
+   - Drop that file on the upload box ("Drop, paste or click to upload").
+4. Click **Update**. The label now shows **File exists**.
+5. **Test**: open **Settings → Notification Templates** and use **Send test to me** to check that notifications arrive.
 
-### Firebase Setup & Keys Fields
+## Where to find each value
 
 All fields marked with `*` are required. Get the values from the Firebase Console.
 
-**Get the web config values**
+### Web config values
 
 1. Go to [Firebase Console](https://console.firebase.google.com/) and open your project (or create one).
 2. Click the **gear icon** → **Project settings** → **General** tab.
@@ -70,7 +79,7 @@ const firebaseConfig = {
 Enable Google Analytics: Project settings → Integrations → Google Analytics, then check the config block again.
 :::
 
-**Firebase Json file**
+### Firebase Json file
 
 The JSON file is a service account private key used by the server for Firebase services such as push notifications.
 
@@ -85,24 +94,16 @@ This file gives server access to your Firebase project. Do not share it, post it
 
 For API key restrictions, see the [Google Maps & Firebase API Integration Guide](./map-api-key-settings.md).
 
-### Authentication Setup
+## Phone login with Firebase
 
-1. **Enable Auth Methods**
-   - Email/Password
-   - Phone
-   - Google
-   - Facebook
+To let customers sign in with a phone number through Firebase:
 
-### Cloud Messaging
+1. In the Firebase Console open **Authentication → Sign-in method** and enable **Phone** (and **Google** / **Apple** if you offer those logins).
+2. In the panel open **Settings → Login Setting** (Store Settings, `/store_settings?section=login_setting`) and turn on **Firebase Authentication** under *Phone authentication*. See [Login Setting](../detailed-documentation/settings.mdx#login-setting-and-the-demo-mode-toggle).
 
-1. **Configure FCM**
-   - Get server key
-   - Set up Android
-   - Set up iOS
+## Important notes
 
-### Important Notes
-
-- Keep credentials secure
-- Follow Firebase best practices
-- Regular monitoring
-- Stay updated with Firebase changes
+- The keys must belong to the **same Firebase project** as the one built into your mobile apps; otherwise notifications do not reach the apps.
+- Without these settings, **Send Notification** and the template tests cannot deliver anything.
+- Upload a new JSON file only when you change the service account. Keep the file private: it gives full access to your Firebase project.
+- More details: [Firebase Settings](../detailed-documentation/settings.mdx#6-firebase-settings-firebase-settings) in the detailed documentation.

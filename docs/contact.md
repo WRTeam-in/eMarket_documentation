@@ -26,21 +26,23 @@ Contact WRTeam for any queries, support, or business inquiries.
 
 ### Contact Information
 
-1. **Email**
+1. **Contact Person**
 
-   - General: info@wrteam.in
-   - Support: support@wrteam.in
-   - Sales: sales@wrteam.in
-   - Business: business@wrteam.in
+   - Vimal Gondariya, Sales Specialist
 
-2. **Phone**
+2. **Email**
 
-   - Support: +91-63547 62034
-   - Hours: Monday to Friday, 9:00 AM to 6:00 PM IST
+   - [support@wrteam.in](mailto:support@wrteam.in)
 
-3. **Address**
+3. **Phone**
+
+   - Phone: [+91 63593 02924](tel:+916359302924)
+   - WhatsApp: [Chat on WhatsApp](https://wa.me/916359302924)
+   - Working Hours: Monday to Friday, 9:00 AM to 6:00 PM IST
+
+4. **Address**
    ```
-   #262-263, Time Square Empire, SH 42 Mirjapar Highway, Bhuj - Kutch 370001 Gujarat India
+   #262-263, Time Square Empire, SH 42 Mirjapar Highway, Bhuj - Kutch 370001 Gujarat India.
    ```
 
 ## Contact Methods
