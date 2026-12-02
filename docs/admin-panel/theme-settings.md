@@ -6,7 +6,9 @@ sidebar_position: 10
 
 Set the brand colours of the website, the customer app and the admin panel. Open **Theme Settings** in the sidebar (module section, below Withdrawal Requests), route `/theme-settings`, permission `theme_settings`.
 
-The website and the customer app download the palette from the server, so changing a colour here does not require rebuilding or resubmitting the app.
+These colours apply to the **website** and the **customer app**. Both download the palette from the server, so changing a colour here does not require rebuilding or resubmitting the app. The admin panel can also use these colours, depending on the **Admin panel colours** option below.
+
+The partner app is not affected by these settings.
 
 ![Theme Settings](/img/detailed-documentation/theme-settings.webp)
 
@@ -61,9 +63,13 @@ More details and examples: [Theme Settings in the detailed documentation](../det
 ## Important Notes
 
 - Changes apply to the website and customer app after save. The customer app picks up the new palette on its next launch and keeps the last palette for offline use.
-- Light and dark mode share the same palette; they are not set separately.
+- The admin panel follows the module colours only when **Admin panel colours** is set to **Yes, module colours**.
+- The partner app keeps its own colours and is not changed here.
+- Primary and Neutral colours are per module; Status colours are global, shown and edited only on the default module, and apply to all modules.
 - You enter one seed colour per card; the system generates the whole shade range from it.
+- Light and dark mode share the same palette; they are not set separately.
 - Use colours with enough contrast for readable text.
+- **Reset to Default** restores the original colour for that section only.
 
 ## Support
 

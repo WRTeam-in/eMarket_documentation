@@ -60,45 +60,37 @@ Required APIs:
 - Create a new project or select existing one
 - Enable billing for the project
 
-Required APIs:
-1. Directions API
-2. Distance Matrix API
-3. Geocoding API
-4. Geolocation API
-5. Maps JavaScript API
-6. Places API
-7. Places API (New)
+**Required APIs**
 
-**Key Generation & Restriction:**
-- Create **two API Keys** from Google Cloud Console → "Create Credentials" → API Key.
+Map API key (browser):
+1. Maps JavaScript API
+2. Geocoding API
+
+Place API key (server):
+1. Places API (New): address autocomplete and place details
+2. Geocoding API
+3. Routes API: delivery distance and ETA
 
 ### 2.1 Place API Key
+- Used by the Laravel backend only (server key).
 - Restrict by:
   - **IP Address**: `XXX.XXX.XXX.XXX` (Server IP)
-- Enable Libraries:
-  - Directions API
-  - Distance Matrix API
+- API restrictions:
+  - Places API (New): address autocomplete and place details
   - Geocoding API
-  - Geolocation API
-  - Maps JavaScript API
-  - Places API
-  - Places API (New)
+  - Routes API: delivery distance and ETA
 
-![Penal API Key Restriction Screenshot](/img/admin-panel/map-key-penal-place-suggestion.webp)
+![Panel API Key Restriction Screenshot](/img/admin-panel/map-key-penal-place-suggestion.webp)
 
 ### 2.2 Map API Key
+- Used by the browser (map rendering and delivery zone drawing).
 - Restrict by:
-  - **Domain**: `admin.example.com` and subdomains
-- Enable Libraries:
-  - Directions API
-  - Distance Matrix API
-  - Geocoding API
-  - Geolocation API
+  - **HTTP referrer**: `admin.example.com` and subdomains
+- API restrictions:
   - Maps JavaScript API
-  - Places API
-  - Places API (New)
+  - Geocoding API
 
-![Penal API Key Restriction Screenshot](/img/admin-panel/map-key-penal-map-render.webp)
+![Panel API Key Restriction Screenshot](/img/admin-panel/map-key-penal-map-render.webp)
 
 ### 2.3 Enter the keys in the admin panel
 
@@ -158,13 +150,20 @@ const deliveryZone = new google.maps.Circle({
 
 **Address Autocomplete**
 
-```javascript
-// Example autocomplete implementation
-const autocomplete = new google.maps.places.Autocomplete(
-  document.getElementById("address-input"),
-  { types: ["address"] }
-);
+The address search box calls the server, which uses Places API (New) with the Place API key.
+
 ```
+GET /map/places_autocomplete?input=...&source=web
+GET /map/places_details?place_id=...&source=web
+```
+
+Params:
+- `input`: search text (minimum 2 characters)
+- `source`: `app` or `web`
+- `language` (optional): 2 letters
+- `types` (optional)
+- `components` (optional): e.g. `country:in|country:us`
+- `sessiontoken` (optional)
 
 ### Best Practices
 
@@ -236,9 +235,10 @@ const autocomplete = new google.maps.places.Autocomplete(
   - Requests per day
 - Recommended quota limits:
     - **Maps JavaScript API**: 1000 requests/day  
-    - **For Places API**: set limit to 225 requests/day.
+    - **For Places API (New)**: set limit to 225 requests/day. This quota applies to the autocomplete and details calls.
     - **For other APIs (Maps, Distance, etc.)**: set limit to 1000, if not setting based on actual usage.
     - **Do not exceed 1000 for any API unless necessary.**
+    - The Routes API is called for every delivery distance and ETA calculation, so a very low daily quota can block orders on busy days. Set it based on real usage.
 
 ### **Alert Setup**
 - Go to **Google Cloud Console → Billing → Budgets & alerts**.
