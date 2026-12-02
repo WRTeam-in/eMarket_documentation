@@ -1,0 +1,176 @@
+---
+sidebar_position: 6
+title: Seller Reports
+description: The eMarket seller panel reports - the 12 report pages (sales, orders, payment, products, category, inventory, customers, delivery boys, returns, promo codes, tax, order-wise tax), Product Sales and Sales Reports, and the POS reports, returns report and POS sales by user.
+---
+
+# Seller Reports
+
+All reports are in the sidebar **Reports** group and show only this store's data (the scope pill **Your store only**).
+
+| Group | Reports | Route |
+| --- | --- | --- |
+| Sales | Sales Report, Orders Report, Payment Report | `/seller/reports/sales`, `/orders`, `/payment` |
+| Catalog | Product Performance, Category Report, Inventory Report | `/seller/reports/products`, `/category`, `/inventory` |
+| People | Customer Report, Delivery Boy Report, Returns & Refunds | `/seller/reports/customers`, `/delivery`, `/returns` |
+| Marketing | Promo / Coupons Report | `/seller/reports/promo` |
+| Tax | Tax Report, Order-wise Tax Report | `/seller/reports/tax`, `/tax_orders` |
+| Older lists | Product Sales Report, Sales Reports | `/seller/product_sales_reports`, `/seller/sales_reports` |
+| POS | POS Reports, POS returns report, POS sales by user | `/seller/pos_reports`, `/seller/pos_returns_report`, `/seller/pos_user_reports` |
+
+The admin sees the same report pages for all sellers; see the admin [Reports](../reports.mdx) page for how revenue, profit and "vs previous period" are counted.
+
+---
+
+## 1. Report pages (`/seller/reports/:type`)
+
+![Sales Report](/img/detailed-documentation/seller/report-sales.webp)
+
+### Overview
+The twelve report pages share one layout; only the figures, chart and columns change.
+
+### Screen layout
+- Title and one-line description (for example "Revenue, orders and average order value over time.").
+- **Period chips**: Today, Yesterday, Last 7 days, **Last 30 days** (default), This Month, Last Month, This Year, All time, **Custom range**.
+- **Order type** (Sales, Orders, Payment, Delivery Boy, Returns, Promo, Tax and Order-wise Tax reports): All order types or one type.
+- Scope pills: **Your store only** and the date range (for example *1 Nov 2026 – 30 Nov 2026*); **Refresh** and **Export**.
+- **KPI tiles**, a **chart**, and a **Details** table (with search and **Per page**).
+
+### Sales Report
+"Revenue, orders and average order value over time." KPIs: Revenue (incl. tax) and Completed orders (both with **% vs previous period**), Average order value, Units sold, Tax collected, Net revenue (excl. tax), Gross profit, Margin, Refunds. Cards per order type: **Home Delivery**, **Quick Delivery**, **Self Pickup** (amount and orders). Chart: **Revenue over time**. Table: Period, Orders, Revenue, Average order value.
+
+### Orders Report
+"How many orders and items are in each status." KPIs: Total orders (vs previous period), Total items, Delivered items, In progress, Cancelled, Returned, Fulfilment rate. Chart: Order items by status. Table: Status, Orders, Items, Share.
+
+### Payment Report
+"Orders and revenue by payment method, COD versus online." KPIs: Total orders, Total collected, COD orders, COD value, Online value, Wallet used. Table: Payment method, Orders, Revenue, Share.
+
+### Product Performance
+"Best-selling products with units, revenue, cost and profit." KPIs: Products sold, Units sold, Revenue (incl. tax), Tax, Net revenue (excl. tax), Gross profit, Margin. Chart: Top products by revenue. Table: Product, Units sold, Orders, Revenue (incl. tax), Tax, Net revenue (excl. tax), Cost, Profit, Margin.
+
+### Category Report
+"Revenue, units and profit by product category." KPIs: Categories sold, Revenue (incl. tax), Units sold, Top category. Table: Category, Orders, Units sold, Products, Revenue (incl. tax), Net revenue (excl. tax), Profit, Margin, Share.
+
+### Inventory Report
+
+![Inventory Report](/img/detailed-documentation/seller/report-inventory.webp)
+
+"Live stock levels with low and out-of-stock alerts." No period: "Live stock — shows stock as it is right now". **Stock status** filter: All, In stock, Low Stock, Out of Stock, Unlimited (with counts). KPIs: Total stock items, In stock, Low stock, Out of stock, Stock value (at cost). Table: Product, Stock, Low stock limit, Status, Selling price, Cost price, Stock value (at cost).
+
+### Customer Report
+"Top customers by spend, orders and last order." KPIs: Customers, Total spent, Average order value, Orders per customer, New customers. Table: Customer, Mobile, Orders, Total spent, Average order value, Last order.
+
+### Delivery Boy Report
+"Deliveries, success rate, earnings and cash per delivery boy." KPIs: Delivery staff, Orders assigned, Orders delivered, Success rate, Total earnings, Cash collected. Table: Delivery boy, Mobile, Assigned, Delivered, Success rate, Returns, Earnings, Cash collected, **Cash in hand** (COD cash the rider still holds).
+
+### Returns & Refunds
+"Return requests, their status and refunded amounts." KPIs: Total returns, Pending, Pickup in progress, Approved, Rejected, Refund amount, Return rate. Table: ID, Order ID, Customer, Product, Quantity, Reason, Status, Refund amount, Date.
+
+### Promo / Coupons Report
+"Coupon redemptions, customers and discount given." KPIs: Coupons used, Total redemptions, Total discount, Average discount, Orders with coupon. Table: Promo code, Title, Discount type, Redemptions, Customers, Total discount, Average discount, Order value, Status (for example *WELCOME15 · Welcome offer - 15% off · percentage*).
+
+### Tax Report
+"Tax collected by tax head and rate, for accounting." KPIs: Taxable value, Tax collected, Tax reversed, Net tax payable, Orders with tax, Effective tax rate. Chart: Tax collected over time. Table: Tax head, Rate, Taxable value, Tax collected, Tax reversed, Net tax payable, Orders (for example CGST 2.5% and a second 2.5% head).
+
+### Order-wise Tax Report
+"Taxable value and tax for every order." KPIs: Orders with tax, Taxable value, Tax collected, Tax reversed, Net tax payable. Table: Order ID, Date, Customer, Order type, Tax components, Taxable value, Tax collected, Tax reversed, Total, Status.
+
+### Tutorial: Monthly tax figures for your accountant
+1. Open **Reports → Tax Report** and click **Last Month**.
+2. Note **Net tax payable** and the per-head lines (CGST, SGST …).
+3. Open **Order-wise Tax Report** with the same period and **Export** it.
+
+**Result:** the accountant gets the totals per tax head and the order list behind them.
+
+### Tutorial: Which pizzas earn the most?
+1. Open **Product Performance**, choose **This Month**.
+2. Sort the table by **Profit**.
+3. Compare **Margin**: a 100% margin means the **Purchase Price** is missing on the product.
+
+**Result:** you know your best earners and which products still need a purchase price ([Add Product](./catalog.mdx#3-add-product-sellermanage_productscreate)).
+
+:::tip Tips
+- Revenue counts completed (delivered or picked-up) order lines only; open orders show in the Orders Report.
+- Export is empty when the table has no rows for the period.
+:::
+
+---
+
+## 2. Product Sales Report and Sales Reports (`/seller/product_sales_reports`, `/seller/sales_reports`)
+
+![Sales Reports](/img/detailed-documentation/seller/sales-reports.webp)
+
+Two simple list reports with **Filters** and **Refresh**:
+
+| Report | Columns |
+| --- | --- |
+| **Sales Reports** (with **Total Amount** above the table) | Order Item ID, User, Product, Mobile, Total(₹), Date |
+| **Product Sales Report** | Product Name, Product Variant ID, Unit Of Measure, Total Units Sold, Total Sales |
+
+![Product Sales Reports](/img/detailed-documentation/seller/product-sales-reports.webp)
+
+---
+
+## 3. POS Reports (`/seller/pos_reports`)
+
+![POS Orders Report](/img/detailed-documentation/seller/pos-reports.webp)
+
+The **POS Orders Report**: all [Point of Sale](./pos.mdx) bills. **Total Amount** at the top, **Filters**, **Refresh**, **Export**.
+
+| Column | Meaning |
+| --- | --- |
+| Order ID | POS bill number (for example #14). |
+| Customer / Mobile | "Cash Sale" for walk-in customers. |
+| Date | Bill date. |
+| Total Amount | Bill total. |
+| Payment Method | cash, card or UPI. |
+| Invoice | Open / print the POS invoice. |
+
+A **Total** row sums the listed bills.
+
+---
+
+## 4. POS returns report (`/seller/pos_returns_report`)
+
+![POS returns report](/img/detailed-documentation/seller/pos-returns-report.webp)
+
+Returns made with **Return** (Alt+R) in the POS.
+
+- KPI tiles: **Returns**, **Items returned**, **Total refunded** (split Cash · Card · UPI), **Restocked** (items put back in stock / items returned).
+- Filters: **Date Range**, **Refund method** (All, Cash, Card, UPI), search, **Refresh**, **Export**.
+
+| Column | Meaning |
+| --- | --- |
+| Return No. / Date | Return number and date. |
+| Bill No. | The original POS bill. |
+| Items | Items returned. |
+| Refund Method | Cash, Card or UPI. |
+| Restocked | Whether the items went back into stock. |
+| Processed By | User who made the return. |
+| Reason / Refund | Reason and amount refunded. |
+| Actions | Open / print the return receipt. |
+
+---
+
+## 5. POS sales by user (`/seller/pos_user_reports`)
+
+![POS sales by user](/img/detailed-documentation/seller/pos-sales-by-user.webp)
+
+POS totals per cashier (the seller and each [seller user](./staff.mdx)) for the **Date Range** (today by default).
+
+| Column | Meaning |
+| --- | --- |
+| User | Cashier name and role (for example RealPizza · Seller). |
+| Orders | POS bills. |
+| Gross Sales | Total sold. |
+| Cash / Card / UPI | Split by payment method. |
+| Returns / Returns Amount | POS returns. |
+| Net Sales | Gross sales − returns. |
+| Registers Opened | Shifts opened ([Cash registers](./pos.mdx#2-cash-registers-sellerpos_registers)). |
+| Cash Difference | Sum of counted − expected cash of the user's shifts. |
+
+A **Total** row sums all users.
+
+:::tip Tip
+A negative **Cash Difference** means cash was missing at the end of a shift; open **Cash registers** for the same day to find the shift.
+:::

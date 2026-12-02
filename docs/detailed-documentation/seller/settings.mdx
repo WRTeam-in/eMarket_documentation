@@ -1,0 +1,180 @@
+---
+sidebar_position: 8
+title: Invoice Settings, Profile & Account Settings
+description: Every field of the eMarket seller Invoice & Receipt Settings (invoice, delivery receipt, POS invoice, POS return invoice), the seller profile and store settings, order mail/SMS settings, username and password, and deleting the seller account.
+---
+
+# Invoice Settings, Profile & Account Settings
+
+| Page | How to open | Route |
+| --- | --- | --- |
+| Invoice & Receipt Settings | Sidebar **Settings** | `/seller/invoice_settings` |
+| My Profile | Profile menu → **My Profile** | `/seller/profile` |
+| Settings (mail/SMS, login, delete account) | Profile menu → **Settings** | `/seller/settings` |
+
+---
+
+## 1. Invoice & Receipt Settings (`/seller/invoice_settings`)
+
+![Invoice & Receipt Settings](/img/detailed-documentation/seller/invoice-settings.webp)
+
+### Overview
+"Your invoices, the delivery receipts of your own delivery boys, your POS receipts and POS return receipts use these settings. They started as a copy of the store defaults; "Reset to defaults" copies the current store defaults again."
+
+The card **Invoice & Delivery Receipt** has four tabs. Each tab has its own fields, **Reset to defaults**, **Save Changes**, and a **Live preview** on the right ("Sample order, unsaved changes included"): **Preview PDF** for the Invoice and Delivery Receipt ("The PDF is exactly what prints"), **Open print view** for the POS tabs.
+
+| Tab | Used for |
+| --- | --- |
+| **Invoice** | "Used for this seller's invoices in the seller panel" (**Print Order** on the order details page). |
+| **Delivery Receipt** | "Used for orders delivered by this seller's own delivery boys. Admin delivery boys use the admin receipt settings." |
+| **POS Invoice** | "The receipt printed for this seller's Point of Sale orders (thermal print and POS invoice)." |
+| **POS Return Invoice** | "The receipt printed when one of this seller's Point of Sale bills is returned. Until saved here it follows the POS Invoice settings." |
+
+### Invoice tab
+
+| Field | What it does | Example / default |
+| --- | --- | --- |
+| **Paper & text** → Paper size | A4 (210 x 297 mm), A5 (148 x 210 mm), Letter (8.5 x 11 in), 80 mm thermal roll, 58 mm thermal roll, Custom size. "A4 / A5 / Letter print the full layout. Thermal rolls print a one-column receipt-style invoice whose length fits the order." | A4 |
+| Font size (px) | 6 – 20. | 11 |
+| Bold text | "Prints all text in bold. Helps faint thermal printers." | Off |
+| **Branding** → Colours | **Colour** or **Black & white** ("best for thermal and mono laser printers. Also used by the delivery receipt"). | Colour |
+| Accent colour | Colour of headings; "Follows the store's primary colour (Theme settings)". | #219202 |
+| Show logo | Off: "the store name is printed instead". On: upload (PNG, JPG, WEBP or GIF, up to 2 MB; "A wide logo on a transparent background prints best") and **Logo height (px)**. Without an upload: "No invoice logo uploaded: the store logo is used." | On, 40 |
+| **Content** → Invoice title | "e.g. Retail Invoice, Tax Invoice, Bill of Supply." | Retail Invoice |
+| Header note | "Printed under the title: tax number, licence number or a short tagline." | GSTIN 27ABCDE1234F1Z5 |
+| Footer note | Small print at the bottom (max 300 characters). Empty prints nothing. | This is a computer-generated invoice and does not require a signature. |
+| Tax Number | Prints "title: value" with the seller details; switch on to see **Tax title** and **Tax value**. "Empty title: the seller's tax name, else GSTIN. Empty value: the seller's own tax number." | Off |
+| Tax summary | "A table of tax per component and rate (e.g. CGST 2.5%, SGST 2.5%). Printed only when the order has tax." | |
+| Thank-you note | "A highlighted line at the very end of the invoice." | |
+| Signature | "An authorised signature (uploaded image or a blank line) with a label": upload (PNG with transparent background, up to 2 MB, optional) and **Signature label**. | Authorised Signatory |
+
+### Delivery Receipt tab
+
+| Field | What it does |
+| --- | --- |
+| Paper size | "Default paper for the receipt. 4 x 6 in fits shipping label printers." |
+| Font size (px), Bold text | As on the Invoice tab. |
+| Logo → Show logo | "Off: the store name is printed instead. Without a receipt logo the invoice logo is used." Upload is optional ("A simple black logo prints best on thermal paper"). |
+| Show prices | **Automatic**, **Always** or **Never**. "Automatic: line prices only on cash-on-delivery orders printed on wide paper (the rider collects money). The amount to collect is always shown for cash orders." |
+| Footer note | Small print at the bottom. |
+| Tax Number | As on the Invoice tab. |
+| Product list | "Off: only the total quantity is printed (parcel label style)." |
+| Signature line | "A line for the customer to sign on delivery." |
+
+### POS Invoice tab
+
+![POS Invoice settings](/img/detailed-documentation/seller/invoice-settings-pos.webp)
+
+| Field | What it does | Default |
+| --- | --- | --- |
+| **Cash register** → Use open / close register | "On: the POS asks for the opening cash before the first sale of a shift, and the shift is closed with the counted cash. Off: sales are taken without a cash register." See [Cash registers](./pos.mdx#2-cash-registers-sellerpos_registers). | |
+| Paper size | 58 mm, 80 mm, 112 mm or 152 mm thermal roll, A4, A5, Letter, Custom size. "Thermal rolls print a receipt whose length fits the sale." | 80 mm thermal roll |
+| Font size (px) | 8 – 20. | |
+| Bold text | Bold for faint thermal printers. | |
+| Logo | Thermal invoice logo (optional); "Without one, the store logo is used." | |
+| **Store details** → Store Name, Store Address, Store phone, Store email | Switches for each line under the logo (name, address from the seller profile, mobile, email). | |
+| Tax Number | As above. | |
+| **Content** → Item details | **Detailed** ("unit, add-ons and rate per line") or **Compact** ("name, quantity and amount only"). | |
+| Header note / Footer note | Text above / below the items. | |
+| Customer Details | "Customer name and mobile (Cash Sale for walk-in customers)." | |
+| Thank-you note | Highlighted last line. | |
+| Order barcode | "A barcode of the invoice number at the bottom, for quick look-up at the counter." | |
+
+### POS Return Invoice tab
+The same fields as the POS Invoice (without the cash register switch and Item details), plus:
+
+| Field | What it does |
+| --- | --- |
+| Logo | "Without a return receipt logo, the POS invoice logo (else the store logo) is used." |
+| Receipt title | "e.g. Return / Refund, Credit Note. The default title prints in the receipt language." |
+| Customer Details | "Name and mobile of the bill's customer (Cash Sale for walk-in customers)." |
+| Return number barcode | "A barcode of the return number at the bottom." |
+
+### Tutorial: Set up an 80 mm counter receipt
+Scenario: RealPizza prints POS receipts on an 80 mm thermal printer and wants its GST number and a thank-you line.
+
+1. Open sidebar **Settings** and click the **POS Invoice** tab.
+2. Keep **Paper size** `80 mm thermal roll`; switch **Bold text** on (the printer is faint).
+3. Upload a simple black logo.
+4. Switch on **Store Name**, **Store Address** and **Store phone**.
+5. Switch **Tax Number** on and leave title and value empty (your own tax name and number are used).
+6. Choose **Item details** `Compact`, switch on **Thank-you note** and **Order barcode**.
+7. Click **Open print view** to check the receipt, then **Save Changes**.
+
+**Result:** every POS bill prints in this layout; the POS Return Invoice follows it until you save that tab separately.
+
+:::caution Tips & common mistakes
+- Each tab is saved separately with **Save Changes**.
+- **Reset to defaults** replaces your settings with the current store defaults set by the admin.
+- Use **Black & white** for thermal and mono laser printers; colours print grey.
+:::
+
+---
+
+## 2. My Profile (`/seller/profile`)
+
+![My Profile](/img/detailed-documentation/seller/profile.webp)
+
+### Overview
+The store and owner details. Language tabs (English, Arabic, Hindi) with **Translate Empty Fields / Translate & Overwrite** for the translatable texts. **Update** saves.
+
+### Field reference
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| **Seller Information** → Name / Email / Mobile | Yes | Owner details; the email is the login. | |
+| **Store Information** → Store Name | Yes | Name customers see. | RealPizza |
+| Select Module | — | The module of the store; locked. | Food Delivery |
+| Category access | — | **All Categories** or **Selected categories** ("Only the categories chosen here, with all their sub-categories"), with **Category IDs**. | Pizza |
+| Product Status | — | **Active** / **Inactive**. | Active |
+| Store Description | No | Rich text. | |
+| **Store Location Information** → Select or Search City | Yes | City of the store. | Bhuj-World |
+| State, Street | — | Filled from the location. | |
+| Search Location | — | "Search your seller name and you will get the location points (Latitude & Longitude) below." Only search when the location must change. | |
+| Latitude / Longitude | Yes | Filled from the search or by dragging the marker on the map. "This will affect into delivery charge calculation." | |
+| **Other Setting** → Require Product's Approval | — | Yes: new products wait for admin approval. | No |
+| Show customer details to this seller | — | Yes: customer email and phone show on the order details page. | Yes |
+| Door Step Mode | — | Home delivery of orders. | Yes |
+| Self Pickup Mode | — | Customers may collect orders at the store ([Self Pickup Orders](./orders.mdx#2-self-pickup-orders-sellerself_pickup_orders)). | Yes |
+| Who Delivers Their Orders | — | "Only an admin can change this - sellers can't switch it themselves." | |
+| **Self Pickup Configuration** → Search Location | — | Find the pickup point on the map. | |
+| Pickup Store Address | Yes | Address shown to customers who collect. | Shop 4, Station Road, Bhuj |
+| Latitude / Longitude | Yes | Pickup point (from the map). | |
+| Store Timings → Opening time / Closing time | Yes | When customers can collect. | 11:00 / 23:00 |
+
+### Tutorial: Move the shop pin to the right place
+1. Open **My Profile** and scroll to **Store Location Information**.
+2. Type the shop name in **Search Location** and pick the result.
+3. Drag the marker exactly onto the shop; **Latitude** and **Longitude** update.
+4. Click **Update**.
+
+**Result:** delivery distance and charges are calculated from the correct place.
+
+---
+
+## 3. Settings (`/seller/settings`)
+
+![Settings](/img/detailed-documentation/seller/settings.webp)
+
+### Order Mail Settings
+"Choose which order status updates send an email or SMS." A table of **Order Status** rows with **Mail** and **SMS** tick boxes: All Statuses, Payment Pending, Received, Processed, Shipped, Out For Delivery, Delivered, Cancelled, Returned, Pending, Ready for Pickup, Picked Up. **Back** / **Save**.
+
+### Change Username & Password
+
+| Field | Required | Example |
+| --- | --- | --- |
+| Username | Yes | RealPizza |
+| Current Password | Yes | |
+| New Password / Confirm New Password | Yes to change | |
+
+"After saving you will be taken back to the dashboard. Use your new password the next time you log in." (The profile menu also has **Change password**: Current Password, New Password — at least 8 characters — and Confirm Password; "You stay signed in here; your other sessions are signed out.")
+
+### Delete Account
+
+![Delete account dialog](/img/detailed-documentation/seller/settings-delete-account.webp)
+
+**Delete Account** at the top opens **Delete this seller?**. It lists what will be deleted permanently (for example 7 Products, 19 Variants, 7 Images), warns that any wallet amount is lost and cannot be withdrawn, and explains that orders, payouts and commissions are kept and the seller moves to "Deleted sellers". Tick **I agree to delete this seller and all their products, with every variant and image.** to enable **Delete**.
+
+:::caution Before deleting
+Withdraw your wallet balance first ([Withdrawal Requests](./finance.mdx#1-withdrawal-requests-sellerwithdrawal_requests)); it is lost after the delete. There is no undo.
+:::

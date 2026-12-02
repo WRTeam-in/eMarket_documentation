@@ -1,0 +1,87 @@
+---
+sidebar_position: 4
+title: My Profile & Settings
+description: How a delivery boy updates his profile, cities, documents and bank details, chooses order email and SMS notifications, changes his username and password, and deletes his account in the eMarket Delivery Boy Panel.
+---
+
+# My Profile & Settings
+
+Both pages open from the **profile menu** (click your name in the header).
+
+---
+
+## 1. My Profile (`/delivery_boy/profile`)
+
+![My Profile](/img/detailed-documentation/delivery-boy/my-profile.webp)
+
+### Overview
+Your personal details, the cities you serve, your bonus type and the documents and bank details the store uses to pay you. The page is the same for the admin's riders and a seller's own riders. With more than one active language there is a tab per language (for example **English**, **Arabic**, **Hindi**) for the name, plus **Translate Empty Fields** and **Translate & Overwrite**.
+
+### Field reference
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Name | Yes | Your name, per language. | Jennifer French |
+| Date Of Birth | Yes | From a calendar. | 06 Nov 2026 |
+| Mobile | Yes | Phone number shown to the store and customers. | 98765432101 |
+| Email | Yes | Login email. Read-only here. | wrteam.vimal@gmail.com |
+| Select or Search City | Yes | Cities you serve. Orders are only offered from these cities. | Bhuj |
+| Bonus Type (Delivery Boy Bonus Details) | — | Shows **Commission** or **Fixed/Salaried**, as set by the admin or seller. It cannot be changed here. | Fixed/Salaried |
+| Custom Fields | As set by the admin | **Driving License** and **National ID Card** (drop, paste or click to upload; hover and press ⌘V / Ctrl+V to paste), **Bank Name**, **Bank A/C No.**, **Bank IFSC Code**, **A/C Name**, **Address**, **Other Payment Info**. | HDFC Bank |
+
+![Bonus details and custom fields](/img/detailed-documentation/delivery-boy/my-profile-custom-fields.webp)
+
+Click **Update** to save.
+
+### Tutorial: Add a second city and your bank details
+Scenario: **Jennifer French** now also delivers in a neighbouring city and wants payouts to her new bank account.
+
+1. Open the profile menu and click **My Profile**.
+2. In **Select or Search City**, keep `Bhuj` and add the second city.
+3. In **Custom Fields**, fill **Bank Name**, **Bank A/C No.**, **Bank IFSC Code** and **A/C Name**.
+4. Upload a new **Driving License** if the old one expired.
+5. Click **Update**.
+
+**Result:** you are offered orders from both cities, and the store sees your new bank details on your rider page when it pays you.
+
+:::caution Tips & common mistakes
+- The email cannot be changed here; ask the admin (or your seller).
+- Removing a city stops offers from that city at once.
+- Wrong bank details delay payouts. Check the IFSC code and account number before saving.
+:::
+
+---
+
+## 2. Settings (`/delivery_boy/settings`)
+
+![Settings](/img/detailed-documentation/delivery-boy/settings.webp)
+
+### Overview
+Two cards, **Order Mail Settings** and **Change Username & Password**, each with its own **Back** and **Save** buttons, and the **Delete Account** button at the top right.
+
+### Order Mail Settings
+"Choose which order status updates send an email or SMS." A table with a **Mail** and an **SMS** switch per status: **All Statuses** (switches every row), Payment Pending, Received, Processed, Shipped, Out For Delivery, Delivered, Cancelled, Returned, and the self-pickup statuses Pending, Ready for Pickup and Picked Up. Click **Save** in the card to keep the choice.
+
+### Change Username & Password
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Username | — | Your username, filled in with the current one. | WRTeam IT PVT LTD |
+| Current Password | Yes to change the password | Your present password. | |
+| New Password / Confirm New Password | Yes to change the password | Must match. | |
+
+"After saving you will be taken back to the dashboard. Use your new password the next time you log in."
+
+### Tutorial: Get an SMS only when an order is out for delivery or delivered
+1. Open the profile menu and click **Settings**.
+2. In **Order Mail Settings**, switch **SMS** on for **Out For Delivery** and **Delivered** and leave the rest off.
+3. Click **Save** in that card.
+
+**Result:** you get an SMS for those two statuses only (when the store has SMS set up).
+
+### Delete Account
+**Delete Account** asks for confirmation and then closes your rider account. Settle your **Cash In Hand** and withdraw your **Balance** first: the admin side warns that any amount left in the wallet is lost (see [Manage Delivery Boys](../delivery.mdx#1-manage-delivery-boys-delivery_boys)).
+
+:::warning
+Deleting the account cannot be undone from the panel. To take a break, switch to **Off Duty** in the profile menu instead.
+:::

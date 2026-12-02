@@ -1,0 +1,112 @@
+---
+sidebar_position: 7
+title: Seller Users & Roles
+description: How a seller creates staff accounts (seller users) and Seller roles with a View / Add / Edit / Delete permission matrix in the eMarket seller panel, for example a cashier who may only use the POS.
+---
+
+# Seller Users & Roles
+
+A store can give its staff their own logins. The sidebar group **Seller users** has two pages:
+
+| Page | Route | Purpose |
+| --- | --- | --- |
+| Seller users | `/seller/users` | The staff accounts. |
+| Seller roles | `/seller/roles` | What each kind of staff may see and do. |
+
+Create the role first, then the user. Each page has a shortcut button to the other (**Seller Roles** / **Seller Users**).
+
+---
+
+## 1. Seller Users (`/seller/users`)
+
+![Seller users](/img/detailed-documentation/seller/seller-users.webp)
+
+### Overview
+"Seller users sign in on the normal seller login (seller panel and seller app) with their email and password. They see only the menus and actions their Seller role allows."
+
+| Column | Meaning |
+| --- | --- |
+| Name / Email / Mobile | The staff member. |
+| Seller Role | Role that decides the permissions. |
+| Status | Active or disabled. |
+| Last Login | Last sign-in time. |
+| Actions | Edit / delete. |
+
+With no users the table says "No users yet. Add a Seller role first, then add a user with that role."
+
+![Add user](/img/detailed-documentation/seller/seller-user-add.webp)
+
+### Field reference: Add user
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Name | Yes | Staff name. | Ravi Patel |
+| Email | Yes | Login email. | ravi@realpizza.com |
+| Mobile | No | Phone number. | 9876500011 |
+| Password | Yes | "At least 8 characters." | |
+| Seller role | Yes | A role from **Seller roles**. Without roles the box says "No Seller roles yet. Add role". | Cashier |
+| Active | — | "A disabled user cannot sign in and is signed out at once." | On |
+
+---
+
+## 2. Seller Roles (`/seller/roles`)
+
+![Seller roles](/img/detailed-documentation/seller/seller-roles.webp)
+
+### Overview
+"A Seller role decides what your users see and do: one row per menu item, with View, Add, Edit and Delete. Without View the menu item is hidden; without Add, Edit or Delete those actions are refused." Columns: **Name**, **Permissions**, **Seller Users** (how many users have it), **Actions**.
+
+![Add role](/img/detailed-documentation/seller/seller-role-add.webp)
+
+### Add role form
+- **Role name** (required, for example `Cashier`).
+- **Permission Access** with a **Selected** counter, **Select All**, column switches **All View**, **All Add**, **All Edit**, **All Delete**, and **Expand All / Collapse All**.
+- One box per group with its own tick box and a counter (for example *Orders 0/10*). The note at the bottom: "Add, Edit and Delete usually also need View, so the page can be opened."
+
+### Permission matrix
+
+| Group | Menu item | Permissions available |
+| --- | --- | --- |
+| Dashboard (1) | Dashboard | View |
+| Orders (10) | Orders | View, Edit, Delete |
+| | Self Pickup Orders | View, Edit |
+| | Abandoned Carts | View, Delete |
+| | Return Requests | View, Edit, Delete |
+| Delivery boys (10) | Delivery Boy Requests | View, Edit |
+| | My Delivery Boys | View, Add, Edit, Delete |
+| | Delivery Boy Salary | View, Add, Edit, Delete |
+| Catalogue (30) | Categories | View |
+| | Products | View, Add, Edit, Delete |
+| | Media | View, Add, Delete |
+| | Bulk Upload | Add |
+| | Bulk Update | Edit |
+| | Taxes, Brands, Addons, Attributes | View, Add, Edit, Delete (each) |
+| | Custom Fields | View |
+| | Stock Management | View, Edit |
+| | Product Ratings | View |
+| Point of Sale (6) | Point of Sale | View, Add, Edit |
+| | Cash registers | View, Add |
+| | POS Reports | View |
+| Finance (3) | Withdrawal Requests | View, Add |
+| | Wallet Transactions | View |
+| Reports (2) | Reports | View |
+| | Product Sales Report | View |
+| Settings (2) | Invoice & Receipt Settings | View, Edit |
+
+### Tutorial: A cashier who can only sell at the counter
+Scenario: Ravi works the counter. He must use the POS and print receipts but not see payouts or edit products.
+
+1. Open **Seller roles** and click **Add Role**.
+2. **Role name** `Cashier`.
+3. In **Point of Sale**, tick **Point of Sale** View and Add, and **Cash registers** View and Add.
+4. In **Catalogue**, tick **Stock Management** View (to check stock).
+5. Leave **Finance**, **Settings** and everything else unticked. Click **Save**.
+6. Open **Seller users** → **Add User**: Name `Ravi Patel`, Email, Password (8+ characters), **Seller role** `Cashier`, **Active** on. Click **Save**.
+
+**Result:** Ravi signs in on the seller login and sees only **Point of Sale**, **Cash registers** and **Stock Management**; his sales appear under his name in [POS sales by user](./reports.mdx#5-pos-sales-by-user-sellerpos_user_reports).
+
+:::caution Tips & common mistakes
+- Always tick **View** together with Add / Edit / Delete, or the user cannot open the page.
+- To stop a user at once, switch **Active** off; he is signed out immediately.
+- Changing a role changes the access of every user with that role.
+:::

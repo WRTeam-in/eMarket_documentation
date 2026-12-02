@@ -1,0 +1,143 @@
+---
+sidebar_position: 1
+title: Orders & Requested Orders
+description: The delivery boy's order list with filters and totals, the order details page with order progress, billing, address and the status update card, and Requested Orders for accepting or rejecting offered orders.
+---
+
+# Orders & Requested Orders
+
+Three screens cover a rider's deliveries:
+- **Orders**: every order assigned to you.
+- **Order Details**: one order, where you follow its progress and update its status.
+- **Requested Orders**: orders offered to you by auto-assign that you can accept or reject.
+
+How orders reach a rider (manual assignment by the admin or seller, or the automatic offer rounds) is explained in [Delivery Boy Assignment](../delivery.mdx#6-delivery-boy-assignment-auto-assign-settings). The order statuses themselves are listed in [Order statuses](../orders.mdx#order-statuses).
+
+---
+
+## 1. Orders (`/delivery_boy/orders`)
+
+![Order List with filters open](/img/detailed-documentation/delivery-boy/orders.webp)
+
+### Overview
+The **Order List** page: all orders assigned to you, newest first. Sidebar: **Orders** (also **View Orders** on the dashboard).
+
+### Screen layout
+- **Search** box, **Filters** and **Columns** (show or hide any column).
+- **Filters** panel: **From & To Date** (order date), **From & To Delivery Date**, **Status** (All Orders, Payment Pending, Received, Processed, Shipped, Out For Delivery, Delivered, Cancelled, Returned) and **Clear filters**.
+- The arrow at the start of a row expands it to show more details.
+- Footer: **Per page**, "Showing x–y of z Items", and the totals of the listed orders: **Total Amount**, **Total D.Chrg** and **Total Final Amount**.
+
+| Column | Meaning |
+| --- | --- |
+| Order ID | Order number (for example #12726). Opens the order. |
+| User | Customer name and mobile. |
+| Mobile | Customer phone. |
+| Total (₹) | Item total, with the payment method under it. |
+| D.Charges (₹) | Delivery charge. |
+| Wallet Used(₹) | Part paid from the customer's wallet. |
+| F.Total (₹) | Final total. |
+| P.Method | Payment method (COD, or an online gateway). |
+| D.Time | Delivery date and slot (for example "22 Oct 2026, Morning, 11:15 AM"). |
+| Status | Current order status (for example Delivered). |
+| Actions | Eye icon to open **Order Details**. |
+
+### Tutorial: Find today's undelivered COD orders
+Scenario: before leaving the hub, **Jennifer French** wants the list of orders still to deliver today.
+
+1. Open **Orders** and click **Filters**.
+2. In **From & To Delivery Date**, pick today as both start and end.
+3. Set **Status** to `Out For Delivery` (or `Shipped` for orders not yet picked up).
+4. Look at **P.Method** and **F.Total**: COD orders show the amount to collect at the door.
+
+**Result:** only today's open orders are listed, and the footer totals show how much is due on them.
+
+:::tip Tips
+- Use **Columns** to hide **Wallet Used(₹)** and **D.Charges (₹)** on a small screen.
+- **Clear filters** brings back the full list.
+:::
+
+---
+
+## 2. Order Details (`/delivery_boy/orders/view/:id`)
+
+![Order Details](/img/detailed-documentation/delivery-boy/order-view.webp)
+
+### Overview
+Opened with the order number or the eye icon. Everything a rider needs for one delivery: what to carry, how much to collect, where to go and who the customer is.
+
+### Screen layout
+- **Header**: **Order #**, status badge (for example **Delivered**), payment badge (for example **Paid via Wallet** when part is paid from the wallet), **Print Order** and **Delivery Receipt**. Below: **Date**, **Seller**, **Payment Method** and **Delivery Type** (for example Doorstep Delivery or Quick Delivery).
+- **Order Progress**: Received → Processed → Shipped → Out For Delivery → Delivered, with the date of each step reached.
+- **Figure cards**: **Items** (with total quantity), **Payment Method** (with **Wallet Used**), **Delivery Time & Date** and **Payable Total**.
+- **Items Ordered**: product name and image, variant, add-ons, price, quantity and total.
+- **Billing Summary**: Subtotal, Addons, Delivery Charges, Additional Charges, Wallet Used and **Payable Total**.
+- **Shipping Address** with **Open in Maps** and the delivery time; **Delivery Partner Details** (you).
+- **Actions → Order Status** and **Customer Details** (name, joined date, email, phone).
+
+![Items, Actions and Customer Details](/img/detailed-documentation/delivery-boy/order-view-actions.webp)
+
+| Field | What it tells the rider | Example |
+| --- | --- | --- |
+| Seller | Where to pick the order up. | RealPizza |
+| Payment Method | COD means you collect cash. | COD |
+| Wallet Used | Already paid by the customer's wallet; not collected. | ₹1,162.95 |
+| Payable Total | Amount to collect from the customer for a COD order. | ₹3885.05 |
+| Delivery Time & Date | When the customer expects the order. | 25-11-2026 30 Minutes |
+
+### Status update flow
+The **Actions → Order Status** card shows the **Current status** and lets the assigned rider move the order forward through the delivery steps: **Out For Delivery** when you leave with the parcel, then **Delivered** when you hand it over. The earlier steps (Received, Processed, Shipped) are set by the seller or admin.
+
+When the order is **Delivered** (or otherwise finished), the card is locked with the message "This order is completed; its status can no longer be changed."
+
+What happens on **Delivered**:
+- For a COD order, the payable total is added to your **Cash In Hand** and a row "Delivery boy Delivered this order. Order payment method was COD" appears in [Delivery Boy Cash](./earnings.mdx).
+- For a rider with a **Commission** bonus, the order bonus is credited to your **Balance** and logged in [Fund Transfers](./earnings.mdx).
+
+### Tutorial: Deliver a COD order
+Scenario: order **#12726** from **RealPizza**, Quick Delivery, payable total ₹3885.05 by COD (₹1,162.95 already paid from the customer's wallet).
+
+1. Open the order from **Orders**.
+2. Check **Items Ordered** against the bag you receive at **RealPizza**.
+3. In **Actions → Order Status**, set the status to **Out For Delivery** and save it.
+4. Click **Open in Maps** in **Shipping Address** to navigate; call the customer on the number in **Customer Details** if needed.
+5. Collect ₹3885.05 in cash (the **Payable Total**, not the subtotal).
+6. Set the status to **Delivered**.
+
+**Result:** the order shows **Delivered** and is locked, the dashboard **Delivered** count goes up, and **Cash In Hand** rises by ₹3885.05 until you hand the cash over.
+
+:::caution Tips & common mistakes
+- Collect the **Payable Total**. The subtotal ignores wallet payments, add-ons and extra charges.
+- Mark **Delivered** only after the hand-over; it cannot be undone from the panel.
+- **Delivery Receipt** and **Print Order** print the order papers for the customer or the store.
+:::
+
+---
+
+## 3. Requested Orders (`/delivery_boy/requested_orders`)
+
+![Requested Orders](/img/detailed-documentation/delivery-boy/requested-orders.webp)
+
+### Overview
+"Orders offered to you. Accept the ones you want to deliver, or reject the rest." When auto-assign is on, new orders are offered to several nearby riders at once; they appear here and in the delivery boy app. **Refresh** reloads the list; with no offers it shows "No requested orders right now."
+
+### How offers work
+1. An order reaches the offer point (Shipped, or Received for Quick Delivery orders).
+2. It is offered to eligible riders of the right pool (the admin's fleet, or the seller's own riders) who serve the seller's city.
+3. The **first rider to accept** gets the order; it then moves to your **Orders** list.
+4. An offer you do not answer expires after the admin's **Response Timeout**, and the order is offered to other riders.
+
+### Tutorial: Accept an offered order
+Scenario: an offer for a Bhuj order pops up while **WRTeam IT PVT LTD** is at the hub.
+
+1. Open **Requested Orders** (or click **Refresh** if it is already open).
+2. Check the store, delivery area and amount of the offer.
+3. Click **Accept** to take it, or **Reject** if you cannot deliver it.
+
+**Result:** an accepted order appears in **Orders** with you as delivery partner; a rejected order is offered to the next riders.
+
+:::tip Tips & common mistakes
+- Answer quickly: another rider may accept first, and unanswered offers expire.
+- If you never see offers, check your cities on **My Profile**, that your account is **Active**, and ask the admin whether auto-assign is enabled.
+- Riders who already have the admin's **Max Concurrent Orders / Driver** open orders get no new offers until they deliver one.
+:::

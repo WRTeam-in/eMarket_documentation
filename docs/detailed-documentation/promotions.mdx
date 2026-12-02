@@ -24,167 +24,33 @@ In demo mode only the Super Admin can save, publish or delete here; see [Demo mo
 ![Home Builder](/img/detailed-documentation/home-builder.webp)
 
 ### Overview
-Lists the home pages of the module selected in the panel header ("Home pages of **Grocery**"). Open it from **Home Builder → Home Builder**. Viewing needs `home_builder_list`; creating, editing, publishing and deleting need `home_builder_create`, `home_builder_update`, `home_builder_publish` and `home_builder_delete`. Each module has its own home pages, and exactly one of them is what customers see on the home screen of the app and website at any moment. **Page Builder**, in the same menu, builds other custom pages (see [Page Builder](./content-blogs.mdx#3-page-builder-page_builder)).
+Lists the home pages of the module selected in the panel header ("Home pages of **Ecommerce**"). Each module has its own home pages, and exactly one of them is what customers see on the home screen of the app and website at any moment; the strip at the top says which one ("Customers currently see **Ecommerce Home**"). Open it from **Home Builder → Home Builder**. Permissions: `home_builder_list`, `home_builder_create`, `home_builder_update`, `home_builder_publish` and `home_builder_delete`.
 
-### Screen layout
-- **Status strip** at the top: **Customers currently see** the home page that is live now (for example **Grocery Default Home (Copy)**), or **No home page is live right now.**, and on the right the next scheduled change (for example "Switches to "Module default home page" at 01 Dec, 06:05").
-- **Home Pages** table with **Search**, **Refresh** and **Create Home Page**.
-- **Action** icons on each row: **Edit**, **Home Page Schedule** (calendar), **Make default** (star; published, non-default pages only), **Clone** (asks for a name for the copy) and **Delete** (not for the default page).
+The complete guide (list columns, create wizard, scheduling, the editor, header settings, category tabs, templates and every section type with all of its settings) is on its own page: **[Home Builder & Page Builder](./home-page-builder.mdx)**.
 
-### Column reference
-| Column | Meaning |
-| --- | --- |
-| **Name** | Click it to open the editor. The default home page has a **Default** badge; the last update time is shown below the name (for example "Updated 16 Nov, 12:25"). |
-| **Type** | **Module based** or **Category wise**. |
-| **Status** | **Published** or **Draft**, plus the scheduled publish time if one is set (with a button to cancel it). |
-| **Schedule** | Go-live and closing times, for example "Live 03 Nov, 06:05 → Closes 01 Dec, 06:05 → then Module default home page", or "Always on (default)". |
-| **State** | Whether customers see it now: **Live**, **Scheduled**, **Closed** or **Inactive**. The default page shows **Inactive** while a scheduled campaign page is live in its place. |
-| **Active** | Switch a published home page on or off. A draft must be published before it can be activated ("Publish this home page before activating it."), and the default home page is always active. |
+### Key rules
+- **Make default** (star) works on published pages only. The default page is always active and cannot be deleted.
+- A draft must be published before its **Active** switch can be turned on.
+- To stop showing a page without losing it, switch **Active** off instead of deleting it.
+
+:::warning
+Deleting a home page also deletes the images uploaded for it in the builder, from this server, external storage and the Media library. Images that another page or template still uses are kept.
+:::
 
 ### Tutorial: Make a campaign home page the new default
-Scenario: after Diwali you want **Grocery Default Home (Copy)** to become the permanent home page.
 1. Check that the page is **Published** (publish it from the editor if it is a draft).
 2. Click **Make default** (star) on its row and confirm.
 
 **Result:** the row gets the **Default** badge and is always active. The previous default page loses the badge and can now be scheduled, switched off or deleted.
 
-:::warning
-Deleting a home page also deletes the images uploaded for it in the builder, from this server, external storage and the Media library. Images that another page or template still uses are kept. To stop showing a page without losing it, switch **Active** off instead.
-:::
-
----
-
 ### 1.1 Create a Home Page (`/home_builder/create`)
-
-![Create Home Page](/img/detailed-documentation/home-builder-create.webp)
-
-#### Overview
-**Create Home Page** opens a short wizard in a pop-up (`/home_builder/create` opens it directly). The steps are **Home page type**, then **Category tabs** (category wise pages only), then **Name**. After **Create**, the editor opens on the new page.
-
-#### Field reference
-| Step | Field | Required | What it does | Example |
-| --- | --- | --- | --- | --- |
-| Home page type | **Module based home page** / **Category wise home page** | Yes | Module based: one scrolling page for the whole module. Category wise: customers switch between category tabs at the top, and each tab gets its own design. | Category wise home page |
-| Category tabs | Category list (**Select All** / **Clear All**) | Yes (at least one tab) | Each ticked category becomes a tab. | Fruits, Vegetables, Dairy & Eggs |
-| Category tabs | **Add custom tab** → **Category Name** (per language) and **Category icon** | No | A tab that is not a category, for example "Offers" or "Festive". | Diwali |
-| Name | **Name your home page** | Yes | Only admins see this name. | Diwali Sale Home |
-
-The new home page starts as a **Draft**. Publish it from the editor when it is ready.
-
-#### Tutorial: Build a category wise home page for a Diwali sale
-Scenario: during Diwali you want a home page with a festive "Diwali" tab plus the Fruits, Vegetables and Dairy & Eggs tabs.
-1. On **Home Builder**, click **Create Home Page**.
-2. Choose **Category wise home page** and click **Next**.
-3. Under **Choose the category tabs**, tick **Fruits**, **Vegetables** and **Dairy & Eggs**.
-4. Click **Add custom tab**, type the **Category Name** "Diwali" and upload a **Category icon**.
-
-   ![Choosing the category tabs](/img/detailed-documentation/home-builder-wizard-tabs.webp)
-
-5. Click **Next**, type the name "Diwali Sale Home" and check the summary.
-6. Click **Create**. The editor opens on the new draft; continue with the tutorial in [1.2 Home Page Editor](#12-home-page-editor-home_buildereditid).
-
-**Result:** **Diwali Sale Home** is listed as a **Draft** of type **Category wise**. Customers don't see it until it is published and active.
-
-:::tip
-Changing the type later (gear icon **Edit setup** in the editor) starts the design from an empty canvas, so pick the type carefully.
-:::
-
----
+**Create Home Page** opens a wizard: **Home page type** (Module based or Category wise), **Category tabs** (category wise only) and **Name**. The new page starts as a **Draft**. See [Create wizard](./home-page-builder.mdx#create-wizard).
 
 ### 1.2 Home Page Editor (`/home_builder/edit/:id`)
-
-![Home Page Editor](/img/detailed-documentation/home-builder-editor.webp)
-
-#### Overview
-The editor has three columns: the **Sections** list on the left, a live preview in the middle (**Phone**, **Tablet**, **Web**), and the settings of the selected item on the right. Every home page has a **draft** and a **published** version: you design in the draft and publish it when it is ready, so customers never see half-finished work.
-
-#### Top bar
-- **Back** arrow, the home page name (editable), its **Draft** / **Published** state and a **Default** badge.
-- **Edit Draft** / **Edit Published**: work on the draft, or change the live version directly. A blue note on the left reminds you which one you are editing.
-- **Edit setup** (gear): reopens the wizard (type and category tabs). Changing the home page type starts the design from an empty canvas.
-- **Save Draft** (draft only), **Schedule** (opens the Home Page Schedule), **Schedule Publish** (calendar icon, draft only) and **Publish** (or **Publish Changes** when editing the published version).
-
-#### Category tab bar (category wise pages)
-The pills (for example **Diwali** `CUSTOM`, **Fruits**, **Vegetables** …) select the tab you are editing. **Clone category from layout** copies a tab's design from another home page, **Custom Categories** reorders the tabs, and **Add Category** adds a system category or a custom tab. **Copy layout from** copies another tab's design from this same page into the current tab (it replaces everything in that tab).
-
-#### Header Settings
-| Field | What it does | Example |
-| --- | --- | --- |
-| **Header background for** (tab) | **Color** or **Image** behind the address and search bar. With Image, upload separate images for **App**, **Tablet** and **Web**. | Color |
-| **Background color** / **Dark theme** | Header colour in the light and dark app theme. | `#FFE94B` / `#000000` |
-| **Text color** / **Dark theme** | Colour of the header text. | `#000000` / `#FFFFFF` |
-| **Category icon** | Icon of this tab in the tab bar (category wise pages). | demo_banner_8.png |
-| **Search Suggestions** | Names that rotate in the app search bar. Type a name and press Enter. Leave empty to show random product names. | Milk, Bread, Eggs, Atta |
-
-#### Section types (**Add** under **Sections**)
-| Section | What it shows | Key settings |
-| --- | --- | --- |
-| **Banner Slider** | Sliding banners. | Style: full width, peek, card, story or spotlight; auto scroll and speed; **Add Banner** with an image per **App** / **Tablet** / **Web** and a **Redirect Type**. |
-| **Grid Banner** | Banners in a grid or a horizontal scroll. | Columns and rows per device, gap, corner radius. |
-| **Category Section** | Chosen categories (filled automatically when none are picked). | Columns per device, item colours. |
-| **Product Slider** | A row of products. | **Data Source**: **Manual selection**, **All Products**, **New Arrivals**, **Discounted products**, **Top Selling**, **Best Rated**, **Recently Visited**, **By Category** or **By Brand**; optional category or brand filter; **Limit**; **Shuffle Products**. |
-| **Tabbed Products** | Menu tabs above a product row; each tab has its own data source. | Tab style and active-tab look. |
-| **Top Brands** | Chosen brands, optionally with their names. | Show name, columns. |
-| **Title Image** / **Heading / Text** | An image or a text block, with an optional link. | Redirect. |
-| **Nearby Stores** | Stores that deliver to the customer, nearest first (filled automatically). | Show distance. |
-| **Shop by Country** | Countries of origin of products the customer can order (filled automatically). | — |
-
-Every section also has a title and background, image ratios per device, spacing and corner radius, **Show on platforms**, and texts per language. Banner and image **Redirect Type** options are **No redirect**, **Product**, **Category**, **Brand**, **Page Builder**, **Product list with filters** and **URL**. Builder images can be JPG, PNG, GIF, WebP or SVG up to 10 MB.
-
-#### Tutorial: Add a banner slider and a product slider, preview and publish
-Scenario: you are on the **Diwali** tab of **Diwali Sale Home** (created above) and want a festive banner and a row of discounted products.
-1. Make sure **Edit Draft** is selected.
-2. Click **Header Settings**, set the header **Background color** to `#FFE94B` (and a dark-theme colour), and add **Search Suggestions** such as "Sweets", "Dry fruits" and "Diyas".
-3. Click **Add** under **Sections** and choose **Banner Slider**.
-
-   ![Choosing a section type](/img/detailed-documentation/home-builder-add-section.webp)
-
-4. In the settings on the right, click **Add Banner**. Upload the banner for **App**, **Tablet** and **Web**, set **Redirect Type** to **Category** and pick **Fruits**. Add a second banner the same way.
-5. Click **Add** again and choose **Product Slider**. Enter the section title "Festive Specials", set **Data Source** to **Discounted products** and **Limit** to 10.
-6. Drag the sections by their handle so the banner is on top. The section menu (⋮) offers **Clone** and **Delete**, the switch hides a section, and **Save as Template** (at the top of the section settings) stores it for reuse with **Use Template**.
-7. Check the result with **Phone**, **Tablet** and **Web** in the preview.
-8. Click **Save Draft**, then **Publish** and confirm with **Yes, Sure** ("This will make the current draft live for customers.").
-
-**Result:** the page is **Published**. If it is **Active** and has no future go-live time, customers see it on the next refresh of the app or website home screen; otherwise it waits for its schedule (see 1.3).
-
-:::caution Common mistakes
-- Changes made with **Edit Published** go live only after **Publish Changes**; they don't touch the draft.
-- Each category tab has its own sections. To reuse a design, open the empty tab and use **Copy layout from** (same page) or **Clone category from layout** (another page).
-- A banner without an image shows "Image missing" in the Sections list. Upload at least the **App** image.
-:::
-
----
+Sections list, live preview (Phone, Tablet, Web) and the settings of the selected section. See [The Editor](./home-page-builder.mdx#2-the-editor-home_buildereditid) and [Section Types](./home-page-builder.mdx#5-section-types).
 
 ### 1.3 Scheduling Home Pages
-
-![Home Page Schedule](/img/detailed-documentation/home-builder-schedule.webp)
-
-#### Overview
-Use scheduling to run a campaign home page for a fixed period, and to publish draft changes at a set time. Both need the `home_builder_publish` permission and the Laravel scheduler (`php artisan schedule:run` every minute): the `home-layout:run-schedule` command switches home pages at the scheduled times.
-
-#### Field reference
-| Pop-up | Field | Required | What it does | Example |
-| --- | --- | --- | --- | --- |
-| **Home Page Schedule** (list action, or **Schedule** in the editor) | **Go live from** | No | When this home page is shown to customers. Leave empty to go live as soon as it is published and active. | 01 Nov 2026, 06:00 |
-| | **Set closing time** + **Close at** | No | Optional end of the period; must be after the go-live time. | 15 Nov 2026, 23:59 |
-| | **Switch to this home page after closing** | No | The page that takes over. If empty, the module's default home page is shown. | Grocery Default Home |
-| **Schedule Publish** (editor, draft) | **Publish date & time** | Yes | Publishes the current draft automatically at that moment, in your local time zone. | 31 Oct 2026, 22:00 |
-
-The summary line at the bottom of the Home Page Schedule pop-up explains the result, for example "Live from immediately, with no closing time."
-
-#### Tutorial: Schedule the Diwali home page
-1. Publish **Diwali Sale Home** and switch **Active** on in the list.
-2. Click **Home Page Schedule** (calendar) on its row.
-3. Set **Go live from** to 01 Nov 2026, 06:00.
-4. Turn on **Set closing time** and set **Close at** to 15 Nov 2026, 23:59.
-5. Leave **Switch to this home page after closing** empty to fall back to the default home page, and click **Save**.
-
-**Result:** the **State** shows **Scheduled** until 1 November. From then on the status strip shows "Customers currently see **Diwali Sale Home**"; after 15 November the default home page takes over and the state becomes **Closed**.
-
-:::tip Tips
-- **Schedule Publish** publishes the draft as it was when you saved the schedule; edits made later only apply if you save again before that time. **Cancel schedule** (in the blue bar or the Status column) removes it.
-- If nothing changes at the scheduled time, check that the scheduler runs on the server.
-:::
+**Home Page Schedule** sets a go-live and closing time and the page that takes over; **Schedule Publish** publishes a draft at a set time. Both need the Laravel scheduler. See [Scheduling](./home-page-builder.mdx#scheduling).
 
 ---
 

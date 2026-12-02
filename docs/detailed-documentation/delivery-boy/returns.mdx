@@ -1,0 +1,57 @@
+---
+sidebar_position: 2
+title: Return Requests
+description: Return pickups assigned to a delivery boy in the eMarket Delivery Boy Panel, the columns of the list, the statuses a rider sets and how the return-pickup bonus is earned.
+---
+
+# Return Requests
+
+## 1. Return Requests (`/delivery_boy/return_requests`)
+
+![Return Requests](/img/detailed-documentation/delivery-boy/return-requests.webp)
+
+### Overview
+Return pickups assigned to you. When a customer returns a delivered item, the admin or the seller sets the request to **Delivery Boy Assigned** and chooses you; it then appears here (and in the delivery boy app). Sidebar: **Return Requests**; the dashboard shows the count in the **Return Requests** card. **Refresh** reloads the list. The admin side is described in [Return Requests](../customer-finance.mdx#8-return-requests-return_requests).
+
+### Screen layout
+
+| Column | Meaning |
+| --- | --- |
+| ID | Return request number. |
+| User ID / Name | The customer who returns the item. |
+| Product Name / Variant / Quantity | The item to pick up (for example Toned Milk, 500 ml, 2). |
+| Total | Value of the returned item. |
+| Bonus(%) | Your bonus for this pickup. |
+| Status | Current status of the return. |
+| Reason | Customer's reason (for example "Product expired"). |
+| Date | Request date. |
+| Actions | Open the request to update its status. |
+
+### Statuses a rider works with
+
+| Status | Set by | Meaning |
+| --- | --- | --- |
+| Delivery Boy Assigned | Admin or seller | The pickup is yours. |
+| Out for Pickup | You | You are on your way to the customer. |
+| Received from Customer | You | You have the item. Your return-pickup bonus is credited to your **Balance** (see [Fund Transfers](./earnings.mdx)). |
+| Return to Seller | You | You handed the item back to the seller. |
+| Cancelled | You | The pickup could not be done (for example the customer no longer wants to return). |
+| Approved / Rejected | Admin or seller | Final decision; the customer's refund is handled by the store. |
+
+Statuses only move forward. **Approved**, **Rejected** and **Cancelled** are final.
+
+### Tutorial: Collect a returned item
+Scenario: return request **20**: **Siddharth Patil** returns 2 × Toned Milk 500 ml, reason "Product expired", assigned to you.
+
+1. Open **Return Requests** and find request 20 (status **Delivery Boy Assigned**).
+2. When you leave for the customer, open it from **Actions** and set **Out for Pickup**.
+3. At the door, check the product, variant and quantity against the row, then set **Received from Customer**.
+4. Bring the item to the store and set **Return to Seller**.
+
+**Result:** the request shows **Return to Seller**, your pickup bonus is in **Fund Transfers** as a Credit, and the store can approve the refund.
+
+:::caution Tips & common mistakes
+- Check quantity and variant before setting **Received from Customer**; this is what credits your bonus.
+- Do not skip steps: a status cannot be set back once saved.
+- An empty list ("There are no records to show") simply means no pickups are assigned to you.
+:::

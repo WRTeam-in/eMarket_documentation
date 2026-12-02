@@ -1,0 +1,187 @@
+---
+sidebar_position: 1
+title: Orders, Returns & Abandoned Carts
+description: How a seller lists and filters orders, processes self pickup orders, reads the order details page, changes the order status, assigns a delivery boy or courier, and checks return requests and abandoned carts in the eMarket seller panel.
+---
+
+# Orders, Returns & Abandoned Carts
+
+The seller sees only orders (and order items) that contain the seller's own products. One customer order can include products of several sellers; each seller handles their own items.
+
+| Sidebar entry | Route | Section |
+| --- | --- | --- |
+| Orders | `/seller/orders` | [1](#1-orders-sellerorders) |
+| Self Pickup Orders | `/seller/self_pickup_orders` | [2](#2-self-pickup-orders-sellerself_pickup_orders) |
+| (from a row) Order Details | `/seller/orders/view/:id` | [3](#3-order-details-sellerordersviewid) |
+| Return Requests | `/seller/return_requests` | [4](#4-return-requests-sellerreturn_requests) |
+| Abandoned Carts | `/seller/carts` | [5](#5-abandoned-carts-sellercarts) |
+
+Point of Sale bills are not in these lists; see [POS Reports](./reports.mdx#3-pos-reports-sellerpos_reports).
+
+---
+
+## 1. Orders (`/seller/orders`)
+
+![Order List](/img/detailed-documentation/seller/orders.webp)
+
+### Overview
+The **Order List** of all home-delivery and quick-delivery orders of the store, newest first. Use it to find orders to process and to open the order details.
+
+### Screen layout
+- **Filters** and **Columns** buttons, and two tabs: **Orders** (one row per order) and **Order Items** (one row per product line).
+- Pagination with **Per page**, and a totals bar: **Total Amount**, **Total D.Chrg** and **Total Final Amount** of the listed orders.
+
+![Order filters](/img/detailed-documentation/seller/orders-filters.webp)
+
+| Filter | What it does |
+| --- | --- |
+| From & To Date | Orders placed in this date range. |
+| From & To Delivery Date | Orders with a delivery date in this range. |
+| Status | All Orders, Payment Pending, Received, Processed, Shipped, Out For Delivery, Delivered, Cancelled, Returned. |
+| Clear filters | Removes all filters. |
+
+**Columns** shows a checklist to hide or show columns.
+
+| Column (Orders tab) | Meaning |
+| --- | --- |
+| Order ID | Order number; click to open the details. |
+| User / Mobile | Customer name and mobile. |
+| Total(₹) | Item total, with the payment method under it. |
+| D.Charges(₹) | Delivery charges. |
+| Wallet Used(₹) | Paid from the customer's wallet. |
+| F.Total(₹) | Final amount still to collect. |
+| P.Method | COD, Wallet or an online gateway. |
+| D.Time | Order date and time. |
+| Status | Current order status. |
+| Actions | View the order. |
+
+The **Order Items** tab has the columns Order ID, Order Item ID, **Commission** (for example *Not Credited* until the admin commission is settled), User Name, Product, Mobile, Total(₹), P.Method, D.Time, Status and Actions.
+
+### Tutorial: Find today's cash-on-delivery orders still to process
+1. Open **Orders** and click **Filters**.
+2. Pick today in **From & To Date** and choose **Status** `Received`.
+3. Look at **P.Method**: rows with `COD` must be paid on delivery.
+4. Click an **Order ID** to open it and move it on (section 3).
+
+**Result:** you see only the orders that still wait for you, and the totals bar shows their value.
+
+:::tip Tips
+- **F.Total** is the amount still to collect: `0` means the order is fully paid (for example by wallet).
+- Use the **Order Items** tab when one order has many products and you want one line per product.
+:::
+
+---
+
+## 2. Self Pickup Orders (`/seller/self_pickup_orders`)
+
+![Self Pickup Orders](/img/detailed-documentation/seller/self-pickup-orders.webp)
+
+### Overview
+Orders that customers collect at the store (when **Self Pickup Mode** is on in [My Profile](./settings.mdx#2-my-profile-sellerprofile)).
+
+### Screen layout
+- Four status cards with counts: **Pending**, **Ready For Pickup**, **Picked Up**, **Cancelled**.
+- **Filters**: **Date Range** and **Status**, with **Clear filters**; **Columns**.
+
+| Column | Meaning |
+| --- | --- |
+| Order ID | Order number. |
+| Customer | Customer name. |
+| Total Items | Number of items. |
+| Payment | Payment method / amount. |
+| Order Date & Time | When the order was placed. |
+| Status | Pending, Ready For Pickup, Picked Up or Cancelled. |
+| Action | Open the order. |
+
+### Tutorial: Hand a pickup order to the customer
+1. Filter on **Status** `Pending` to see the orders still to pack.
+2. When an order is packed, open it from **Action** and move it to **Ready For Pickup**.
+3. When the customer arrives, check the order number and move it to **Picked Up**.
+
+**Result:** the order moves to the **Picked Up** card and counts as completed in the [reports](./reports.mdx).
+
+---
+
+## 3. Order Details (`/seller/orders/view/:id`)
+
+![Order Details](/img/detailed-documentation/seller/order-details.webp)
+
+### Overview
+Everything about one order and the actions the seller can take on it. Opened with the Order ID or the view icon.
+
+### Screen layout
+- **Header**: "Order #12725", status badge, payment badge (for example *Paid via Wallet*), **Print Order** (the invoice, see [Invoice settings](./settings.mdx#1-invoice--receipt-settings-sellerinvoice_settings)) and **Delivery Receipt**. Below: Date, Seller, Payment Method and Delivery Type (Home Delivery, Quick Delivery).
+- **Order Progress**: Received → Processed → Shipped → Out For Delivery → Delivered, with the time of each step.
+- **Cards**: Items (and quantity), Payment Method (with Wallet Used), Delivery Time & Date, Payable Total.
+- **Items Ordered**: Product name, Variant, Addons (with addon price), Price, Quantity, Total.
+- **Billing Summary**: Subtotal, Addons, Delivery Charges, Additional Charges, Wallet Used, **Payable Total**.
+- **Shipping Address** with **Open in Maps**, **Delivery Time & Date**, **Delivery Partner Details**.
+- **Actions** panel and **Customer Details** (name, join date, email, phone; shown when the admin allows this seller to see customer details).
+
+### The Actions panel
+
+| Part | What it does |
+| --- | --- |
+| Order Status | Shows the **Current status** and a **NEXT STEP** button, for example **Mark as Processed**. A completed order shows "This order is completed; its status can no longer be changed." |
+| Delivery method | **Assign Delivery Partner** (one of your own delivery boys) or **External parcel (courier)** (enter the courier tracking instead). When a partner is assigned, courier tracking cannot be used. |
+| Assign Delivery Partner | Select a delivery boy (the number in brackets is his open orders), then **Assign**. After assignment the button reads **Change**; the partner cannot be changed once the order has gone too far. |
+
+### Tutorial: Process a new order and send it with your rider
+Scenario: order #12725 (₹1,524, paid by wallet) is **Received**.
+
+1. Open the order from the list.
+2. Check **Items Ordered** (variant and addons) and prepare the food.
+3. In **Actions → Order Status**, click **Mark as Processed**.
+4. In **Delivery method**, keep **Assign Delivery Partner**, choose `Jennifer French` and click **Assign**.
+5. Click **Print Order** to print the invoice for the bag, and **Delivery Receipt** for the rider.
+6. Use the next-step button again as the order moves on (Shipped, Out For Delivery). The rider marks it **Delivered** in the delivery boy app.
+
+**Result:** the order is assigned, the rider sees it in the app, and the progress bar shows each step.
+
+:::caution Tips & common mistakes
+- **Assign Delivery Partner** lists only your own delivery boys; it is used when your store delivers its own orders (set by the admin).
+- A status cannot go back. Check the order before clicking the next step.
+- Delivered and cancelled orders are locked.
+:::
+
+---
+
+## 4. Return Requests (`/seller/return_requests`)
+
+![Return Requests](/img/detailed-documentation/seller/return-requests.webp)
+
+### Overview
+Return requests customers sent for the seller's products (only for products set as **Is Returnable?** = Yes).
+
+| Column | Meaning |
+| --- | --- |
+| ID / User ID / Name | Request and customer. |
+| Product Name / Variant / Quantity | What is returned. |
+| Total | Value of the returned items. |
+| Status | For example Pending, Pickup In Progress, Approved or Rejected. |
+| Reason | Customer's reason. |
+| Date | When it was sent. |
+| Actions | Open / update the request. |
+
+Return totals and refunds are summarised in [Returns & Refunds](./reports.mdx#returns--refunds).
+
+---
+
+## 5. Abandoned Carts (`/seller/carts`)
+
+![Abandoned Carts](/img/detailed-documentation/seller/abandoned-carts.webp)
+
+### Overview
+Customers who put the seller's products in the cart but did not order. Use it to see which products customers hesitate on.
+
+| Column | Meaning |
+| --- | --- |
+| ID | Cart line ID. |
+| User | Customer. |
+| Product / Variant / Quantity | What is in the cart. |
+| Added On | When it was added. |
+| Actions | Delete icon: removes the cart line. |
+
+:::tip Tip
+If the same product shows up again and again, check its price, photos and delivery time; a discount or a [coupon](./reports.mdx#promo--coupons-report) can bring those customers back.
+:::

@@ -46,11 +46,28 @@ const FeatureList = [
     description: "Answers on installation, updates, and troubleshooting.",
     link: "/docs/faq/intro",
   },
+];
+
+// "Detailed Documentation" is split by panel: one page-by-page guide each
+// for the Admin, Seller and Delivery Boy web panels.
+const DetailedList = [
   {
-    title: "Detailed Documentation",
-    Svg: require("@site/static/img/documentation.png").default,
-    description: "In-depth setup, module, and configuration guides.",
+    title: "Admin Panel",
+    Svg: require("@site/static/img/admin.png").default,
+    description: "Every admin screen: orders, catalog, Home & Page Builder, tax, invoices, reports and settings.",
     link: "/docs/detailed-documentation",
+  },
+  {
+    title: "Seller Panel",
+    Svg: require("@site/static/img/documentation.png").default,
+    description: "Store dashboard, products, orders, POS and cash registers, staff roles, invoices and reports.",
+    link: "/docs/detailed-documentation/seller",
+  },
+  {
+    title: "Delivery Boy Panel",
+    Svg: require("@site/static/img/mobile.png").default,
+    description: "Assigned and requested orders, returns, cash collection, earnings, salary and profile.",
+    link: "/docs/detailed-documentation/delivery-boy",
   },
 ];
 
@@ -84,6 +101,19 @@ export default function HomepageFeatures() {
       <div className="container">
         <div className={styles.grid}>
           {FeatureList.map((props) => (
+            <Feature key={props.title} {...props} />
+          ))}
+        </div>
+        <div className={styles.groupHead}>
+          <Heading as="h2" className={styles.groupTitle}>
+            Detailed Documentation
+          </Heading>
+          <p className={styles.groupLead}>
+            Screen-by-screen guides with fields, tutorials and screenshots — pick your panel.
+          </p>
+        </div>
+        <div className={`${styles.grid} ${styles.grid3}`}>
+          {DetailedList.map((props) => (
             <Feature key={props.title} {...props} />
           ))}
         </div>

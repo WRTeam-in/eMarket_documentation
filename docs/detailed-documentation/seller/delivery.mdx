@@ -1,0 +1,112 @@
+---
+sidebar_position: 3
+title: Own Delivery Fleet
+description: How a seller who delivers their own orders approves delivery boy requests, adds and manages their own delivery boys with bonus settings, and records delivery boy salaries in the eMarket seller panel.
+---
+
+# Own Delivery Fleet
+
+These pages matter when the store delivers its own orders (**Who Delivers Their Orders** = the seller's own delivery boys, set at registration and changeable only by the admin). Riders of the fleet sign in to the delivery boy app and only receive this store's orders. They are assigned on the [order details page](./orders.mdx#3-order-details-sellerordersviewid).
+
+| Sidebar entry | Route |
+| --- | --- |
+| Delivery Boy Requests | `/seller/delivery_boy_requests` |
+| My Delivery Boys | `/seller/my_delivery_fleet` |
+| Delivery Boy Salary | `/seller/delivery_boy_salary` |
+
+The rider's work is summarised in the [Delivery Boy Report](./reports.mdx#delivery-boy-report).
+
+---
+
+## 1. Delivery Boy Requests (`/seller/delivery_boy_requests`)
+
+![Delivery Boy Requests](/img/detailed-documentation/seller/delivery-boy-requests.webp)
+
+### Overview
+Riders who registered in the delivery boy app and asked to join this store's fleet. The **Pending** filter shows requests still waiting.
+
+| Column | Meaning |
+| --- | --- |
+| ID / Name / Mobile / Email | The applicant. |
+| City | The rider's city. |
+| Status | For example Pending. |
+| Actions | Accept or reject the request. |
+
+### Tutorial: Accept a new rider
+1. Open **Delivery Boy Requests**; new requests show under **Pending**.
+2. Check the name, mobile and city (the city must be one your store serves).
+3. Accept the request in **Actions**.
+4. Open **My Delivery Boys**, click **Edit** on the rider and set the bonus.
+
+**Result:** the rider is part of your fleet and can be assigned to your orders.
+
+---
+
+## 2. My Delivery Boys (`/seller/my_delivery_fleet`)
+
+![My Delivery Boys](/img/detailed-documentation/seller/my-delivery-boys.webp)
+
+### Overview
+Your own riders. Grid or list view, **Refresh** and **Add Delivery Boy**.
+
+Each card shows the initial, name, mobile, email, city (for example *Bhuj - World*) and ID (`#25`), an **active switch** (on = the rider can work and be assigned), **Edit** and **Delete**.
+
+![Add Delivery Boy](/img/detailed-documentation/seller/delivery-boy-add.webp)
+
+### Field reference: Add Delivery Boy
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Name | Yes | Rider's name. | Hunter Clarke |
+| Mobile | Yes | Phone number. | 9298765409 |
+| Email | Yes | Login email for the delivery boy app. | rider1@realpizza.com |
+| Password | Yes | Login password. | |
+| Cities | Yes | "Only the cities your store serves are listed." | Bhuj |
+| Bonus Type | Yes | **Commission** (a share of each delivered order) or **Fixed/Salaried** (no per-order bonus; pay salary instead). | Commission |
+| Bonus Percentage (%) | Yes for Commission | Share of the order the rider earns. | 5 |
+| Minimum bonus amount / Maximum bonus amount | No | Limits per order; "Set 0 if you want to remove limit". | 15 / 50 |
+
+### Tutorial: Add a salaried rider
+Scenario: RealPizza hires Hunter Clarke full-time for ₹12,000 a month.
+
+1. Click **Add Delivery Boy**.
+2. Enter **Name**, **Mobile**, **Email**, **Password** and pick **Cities** `Bhuj`.
+3. Choose **Bonus Type** `Fixed/Salaried`.
+4. Click **Save**.
+5. At month end, record the salary in **Delivery Boy Salary** (section 3).
+
+**Result:** Hunter can sign in to the delivery boy app, appears in **Assign Delivery Partner** on your orders, and earns no per-order bonus.
+
+:::caution Tips & common mistakes
+- Turn the card switch off to pause a rider instead of deleting him.
+- Settle the rider's cash in hand before deleting him; check **Cash in hand** in the [Delivery Boy Report](./reports.mdx#delivery-boy-report).
+:::
+
+---
+
+## 3. Delivery Boy Salary (`/seller/delivery_boy_salary`)
+
+![Delivery Boy Salary](/img/detailed-documentation/seller/delivery-boy-salary.webp)
+
+### Overview
+A record of salaries paid to your riders. **Filters** (From & To Date), **Refresh**, **Add Salary**. Columns: **ID**, **Delivery Boy**, **Salary (₹)**, **Message**, **Date**, **Actions**.
+
+![Add Salary](/img/detailed-documentation/seller/salary-add.webp)
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Delivery Boy | Yes | One of your riders. | Hunter Clarke |
+| Salary | Yes | Amount paid. | 12000 |
+| Date | Yes | Payment date (today by default). | 30 Nov 2026 |
+| Message | No | Note, for example the month. | November 2026 salary |
+
+### Tutorial: Record November salary
+1. Click **Add Salary**.
+2. Pick **Delivery Boy** `Hunter Clarke`, **Salary** `12000`, keep **Date**, **Message** `November 2026 salary`.
+3. Click **Save**.
+
+**Result:** the payment is listed and can be found later with the date filter.
+
+:::tip Tip
+This page only records the payment; pay the rider yourself (cash or bank).
+:::

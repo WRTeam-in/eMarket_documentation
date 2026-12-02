@@ -1,0 +1,82 @@
+---
+sidebar_position: 5
+title: Withdrawals & Wallet
+description: How a seller requests a payout of the wallet balance and checks wallet transactions (order earnings and commissions) in the eMarket seller panel.
+---
+
+# Withdrawals & Wallet
+
+The seller's **wallet balance** is the money the store has earned on delivered orders after the admin commission (the commission % is shown on each [category](./catalog.mdx#1-categories-sellercategories)). The dashboard card **Balance** shows it. The seller gets the money by sending a withdrawal request, which the admin approves and pays.
+
+| Sidebar entry | Route |
+| --- | --- |
+| Withdrawal Requests | `/seller/withdrawal_requests` |
+| Wallet Transactions | `/seller/seller_wallet_transactions` |
+
+---
+
+## 1. Withdrawal Requests (`/seller/withdrawal_requests`)
+
+![Withdrawal Requests](/img/detailed-documentation/seller/withdrawal-requests.webp)
+
+### Overview
+The title is **Manage Withdraw Request**: all payout requests of the store and their status. A status filter (**All Statuses**, **Pending**, **Approved**, **Rejected**), search, **Refresh** and **Add Withdrawal Request**.
+
+| Column | Meaning |
+| --- | --- |
+| ID | Request ID. |
+| Amount (₹) | Amount asked for. |
+| Message | Your note to the admin. |
+| Status | Pending, Approved or Rejected. |
+| Remark | The admin's answer (for example the transfer reference or the reason for rejection). |
+| Receipt Image | Payment proof uploaded by the admin. |
+| Date | When the request was sent. |
+
+![Add Withdraw Request](/img/detailed-documentation/seller/withdrawal-add.webp)
+
+| Field | Required | What it does | Example |
+| --- | --- | --- | --- |
+| Balance | — | Your current wallet balance (read-only). | 3630.40 |
+| Amount | Yes | Amount to withdraw; not more than the balance. | 3000 |
+| Message | No | Note for the admin, for example the bank account to use. | Please pay to HDFC A/C ending 4321 |
+
+### Tutorial: Ask for a payout
+Scenario: the dashboard shows **Balance ₹ 3,630.40**.
+
+1. Open **Withdrawal Requests** and click **Add Withdrawal Request**.
+2. Check **Balance**, enter **Amount** `3000` and a **Message**.
+3. Click **Save**.
+4. Later, filter **Approved** and read the **Remark** and **Receipt Image**.
+
+**Result:** the request is **Pending** until the admin approves it in the admin panel ([Withdrawal Requests](../customer-finance.mdx#9-withdrawal-requests-withdrawal_requests)) and transfers the money.
+
+:::caution Tips & common mistakes
+- The admin pays to the bank details you gave at registration; mention a different account in **Message** if needed.
+- A rejected request shows the reason in **Remark**; send a new request after fixing it.
+:::
+
+---
+
+## 2. Wallet Transactions (`/seller/seller_wallet_transactions`)
+
+![Wallet Transactions](/img/detailed-documentation/seller/wallet-transactions.webp)
+
+### Overview
+Every movement of the seller wallet: earnings credited for order items and amounts debited (for example payouts).
+
+| Column | Meaning |
+| --- | --- |
+| ID | Transaction ID. |
+| Seller ID / Seller Name | Your store. |
+| Module | The module of the order (for example Food Delivery). |
+| Order ID / Order Item ID | The order line the money belongs to. |
+| Product Name | Product of that line. |
+| Type | Credit or debit. |
+| Amount | Amount moved. |
+| Status | Transaction status. |
+| Date | When it happened. |
+| Actions | Row actions. |
+
+:::tip Tip
+In [Orders → Order Items](./orders.mdx#1-orders-sellerorders) the **Commission** column shows *Not Credited* until the order line's earning reaches your wallet.
+:::

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: Platform & Store Settings
-description: Reference and tutorials for the Settings hub and every settings screen it opens - store settings, payment methods, additional charges, tax, Firebase, SMS, realtime, deeplinks, SEO, theme, external storage, account settings, system registration and add-ons.
+description: Reference and tutorials for the Settings hub and every settings screen it opens - store settings, payment methods, additional charges, tax, Firebase, SMS, realtime, deeplinks, SEO, theme, external storage, account settings, system registration, add-ons and invoice & receipt settings.
 ---
 
 # Platform & Store Settings
@@ -30,7 +30,7 @@ The Settings hub is the single entry point for configuration: sidebar **Settings
 | Group | Cards |
 | :--- | :--- |
 | **Store** | Store Setting, Address Setting, Currency Setting, Date, Time & Region |
-| **Selling** | Cart Setting, Product & Stock Setting, Payment Methods, Additional Charges, Seller Setting, Login Setting, Refer & Earn Setting |
+| **Selling** | Cart Setting, Product & Stock Setting, Payment Methods, Additional Charges, Invoice & Receipt Settings, Seller Setting, Login Setting, Refer & Earn Setting |
 | **Delivery** | Delivery Settings |
 | **Apps & Website** | App Setting, Deeplink Settings, General Web Settings, SEO Settings, Social Media |
 | **Content & Policies** | Contact Us, About Us, Customer Policies, Seller Policies, Delivery Boy Policies |
@@ -258,56 +258,84 @@ The demo store has **Packaging Fee** (₹10, on), **Small Cart Fee** (₹25, off
 
 ## 5. Tax Settings (`/settings/tax`)
 
-![Tax Settings](/img/detailed-documentation/tax-settings.webp)
+![Tax Settings: Tax Categories](/img/detailed-documentation/tax-settings.webp)
 
 ### Overview
-Tax categories (what you assign to products as **Tax Category**) and the tax rules each jurisdiction charges (permission `taxes`). Opened from sidebar **Products → Taxes**. A product is taxed by the active rule that matches its category, the country/state and the place of supply; customers see the component names (e.g. CGST, SGST, VAT) set on the rule.
+"Tax categories and the rules each jurisdiction charges" (permission `taxes`). Opened from sidebar **Products → Taxes**. A tax category is what you assign to a product as its **Tax Category**; a tax rule says how much a category is taxed in a country or state. A product is taxed by the active rule that matches its category, the country/state and the place of supply; customers see the component names (e.g. CGST, SGST, VAT) set on the rule. `/settings/tax?tab=rules` opens the Tax Rules tab directly.
 
 ### Screen layout
-- **Tax Categories** tab: columns ID, Name, Code, Products (number of products using the category; a category used by products cannot be deleted), Status, Actions.
-- **Tax Rules** tab: columns Jurisdiction (country and state, or "Whole country"), Tax Category, Place of Supply, Tax Components (chips such as "CGST 9%", "SGST 9%"), Total Rate, Status, Actions. With no rules yet, a warning explains that products whose category has no matching rule are not taxed.
-- **Filters**: All Statuses / Active / Deactive; on Tax Rules also All Countries and All Categories; a search box and a refresh button.
-- **+ Add**: opens the Add Tax Category or Add Tax Rule modal for the open tab.
+- Two tabs: **Tax Categories** and **Tax Rules**, with **Add** on the right of each.
+- **Tax Categories** filters: status (**All Statuses**, Active, Deactive), search and refresh.
+- **Tax Categories** columns:
+
+| Column | Meaning | Example |
+| :--- | :--- | :--- |
+| **ID** | Category number. | 3 |
+| **Name** | Admin label. | TAX |
+| **Code** | Identifier for imports and integrations. | TAX_3 |
+| **Products** | How many products use the category. A category used by products cannot be deleted. | 313 |
+| **Status** | Active or Deactive. | Active |
+| **Actions** | **Edit** and **Delete**. | — |
+
+![Tax Settings: Tax Rules](/img/detailed-documentation/tax-rules.webp)
+
+- **Tax Rules** filters: status (**All Statuses**), country (**All Countries**), tax category (**Select**), search and refresh.
+- **Tax Rules** columns:
+
+| Column | Meaning | Example |
+| :--- | :--- | :--- |
+| **Jurisdiction** | Country, and the state or "Whole country". | india · Whole country |
+| **Tax Category** | Category the rule applies to. | TAX |
+| **Place of Supply** | **Any**, same region or different region. | Any |
+| **Tax Components** | One chip per component with its rate. | TAX 18% |
+| **Total Rate** | Sum of the components. | 18% |
+| **Status** | Active or Deactive. | Active |
+| **Actions** | **Edit** and **Delete**. | — |
+
+With no rules yet, a warning explains that products whose category has no matching rule are not taxed.
 
 ### Field reference: Add Tax Category
 
+![Add Tax Category](/img/detailed-documentation/tax-category-add.webp)
+
 | Field | Required | What it does | Example |
 | :--- | :--- | :--- | :--- |
-| Name | Yes | Admin-only label. Customers see the component names from the rule. | `GST 18%` |
-| Code | Yes | Stable identifier used by imports and integrations. Letters, numbers and underscores. | `GST_18` |
-| Description | No | Internal note. | Standard-rated goods |
-| Status | — | Deactivate / Activate. | Activate |
+| **Name** | Yes | "Admin-only label. Customers see the tax component name (CGST, VAT) set on the tax rule." | `GST 18%` (placeholder "e.g. Standard Rate") |
+| **Code** | Yes | "A stable identifier used by imports and integrations. Letters, numbers and underscores." | `GST_18` |
+| **Description** | No | Internal note. | Standard-rated goods |
+
+The pop-up has no status field; the category's status is shown in the **Status** column.
 
 ### Field reference: Add Tax Rule
 
+![Add Tax Rule](/img/detailed-documentation/tax-rule-add.webp)
+
 | Field | Required | What it does | Example |
 | :--- | :--- | :--- | :--- |
-| Country | Yes | Country the rule applies in. | India |
-| State / Province / Region | No | Leave empty for the whole country. | Gujarat |
-| Tax Category | Yes | Category the rate applies to. | GST 18% |
-| Place of Supply | Yes | **Any**, **Same region (branch and customer)** or **Different region (branch vs customer)**. | Same region (branch and customer) |
-| Tax Components | Yes | **Add Component** rows of Component Name + percentage (0.001–100). Components are added together; the **Total Rate** is shown below. | CGST 9, SGST 9 |
-| Status | — | Deactivate / Activate. | Activate |
+| **Country** | Yes | Country the rule applies in (**Select country**). | India |
+| **State / Province / Region** | No | "Leave empty to apply the rule to the whole country." (placeholder "Whole country") | Gujarat |
+| **Tax Category** | Yes | "The category this rate applies to. Products with no tax category are not taxed." | GST 18% |
+| **Place of Supply** | Yes | **Any**, **Same region (branch and customer)** or **Different region (branch vs customer)**. "Intra and inter rules must total the same rate, or the cart total would change when the customer picks an address." | Same region (branch and customer) |
+| **Status** | — | **Deactivate** / **Activate**. | Activate |
+| **Tax Components** | Yes | **Add Component** adds a row of **Component Name** (e.g. CGST) and **Percentage**. "Components are added together and all apply to the same amount. Two rows of 9% make 18%." **Total Rate** is shown below. | CGST 9, SGST 9 → Total Rate 18% |
 
 ### Tutorial: Configure GST (CGST + SGST vs IGST)
 *Scenario: a seller in Gujarat sells 18 % goods; customers inside Gujarat pay CGST + SGST, customers in other states pay IGST.*
-1. On **Tax Categories** click **+ Add**, enter Name `GST 18%`, Code `GST_18`, Status **Activate**, and click **Save**.
-2. Open **Tax Rules** and click **+ Add**.
-3. Choose Country **India**, State **Gujarat**, Tax Category **GST 18%**, Place of Supply **Same region (branch and customer)**.
+1. On **Tax Categories** click **Add**, enter Name `GST 18%`, Code `GST_18`, and click **Save**.
+2. Open **Tax Rules** and click **Add**.
+3. Choose Country **India**, State **Gujarat**, Tax Category **GST 18%**, Place of Supply **Same region (branch and customer)**, Status **Activate**.
 4. Click **Add Component** so there are two rows: `CGST` `9` and `SGST` `9`. **Total Rate** shows 18 %. Click **Save**.
-
-   ![Add Tax Rule modal](/img/detailed-documentation/tax-rule-add.webp)
-
-5. Click **+ Add** again: India, Gujarat, GST 18%, Place of Supply **Different region (branch vs customer)**, one component `IGST` `18`. Click **Save**.
+5. Click **Add** again: India, Gujarat, GST 18%, Place of Supply **Different region (branch vs customer)**, one component `IGST` `18`. Click **Save**.
 6. Pick **GST 18%** as the **Tax Category** on the products (see [Products](./catalog.mdx#2-products)).
 
-**Result:** the Tax Rules list shows two GST 18% rows with a Total Rate of 18 % each, like the demo rows for GST 5% and GST 12%. Orders inside Gujarat are taxed CGST 9 % + SGST 9 %; orders from other states IGST 18 %.
+**Result:** the Tax Rules list shows two GST 18% rows with a Total Rate of 18 % each. Orders inside Gujarat are taxed CGST 9 % + SGST 9 %; orders from other states IGST 18 %. Filter the list by **All Countries** → India and the category to check them.
 
 :::caution Common mistakes
 - The same-region and different-region rules of one category must total the same rate.
 - A product whose category has no matching active rule is not taxed at all.
 - Every component needs a name and a percentage greater than 0 ("Every component percentage must be greater than 0.").
-- A category used by products cannot be deleted; a "Cannot delete" dialog says why. Switch it to Deactive instead.
+- A category used by products (see the **Products** column) cannot be deleted; a "Cannot delete" dialog says why. Switch it to Deactive instead.
+- The invoice's **Tax summary** table and the [Tax Report](./reports.mdx#1-reports-reportstype) use the component names you type here, so keep them consistent (CGST, SGST, IGST).
 :::
 
 ---
@@ -670,6 +698,101 @@ A group that is used in products, carts or orders cannot be deleted; a "Cannot d
 | **Setup Checklist** | `/setup_checklist` | Minimum settings and data each module needs before sellers, delivery boys and customers can start. |
 | **Logs** | `/logs` | Application logs by date, and how many days of logs to keep (Super Admin only). |
 | **System Updater** | `/system_updater` | Review the changes in this release, then update the system. |
+
+---
+
+## 17. Invoice & Receipt Settings (`/invoice_settings`)
+
+![Invoice & Receipt Settings](/img/detailed-documentation/invoice-settings.webp)
+
+### Overview
+"Invoice and delivery receipt layout: paper size, logo, colours, notes, tax summary and signature." Open it from the **Invoice & Receipt Settings** card (group **Selling**) on the Settings hub. The settings are "defaults for the whole store: admin panel invoices, the customer app invoice and delivery receipts of admin delivery boys. New sellers get a copy of these settings." Each seller can then change their own copy in the seller panel.
+
+### Screen layout
+- Four tabs, one per printed document:
+
+| Tab | Used for |
+| :--- | :--- |
+| **Invoice** | "Admin panel invoices and the invoice customers download in the app." |
+| **Delivery Receipt** | "Orders delivered by admin (shared pool) delivery boys. A seller's own delivery boys use that seller's receipt settings." |
+| **POS Invoice** | "Defaults for the Point of Sale receipt. Each seller prints POS sales with their own copy of these settings." |
+| **POS Return Invoice** | "Defaults for the receipt printed when a Point of Sale bill is returned." |
+
+- The settings of the tab on the left, in groups (**Paper & text**, **Branding** or **Logo**, **Store details**, **Content**), with **Save Changes** at the bottom.
+- **Live preview** on the right: a sample order with your unsaved changes ("The PDF is exactly what prints"). **Preview PDF** (Invoice, Delivery Receipt) or **Open print view** (POS tabs) opens the full document. The heading shows the paper, for example "Invoice · 210 mm".
+
+### Field reference: Invoice tab
+
+| Group | Field | What it does | Example |
+| :--- | :--- | :--- | :--- |
+| Paper & text | **Paper size** | **A4 (210 x 297 mm)**, **A5 (148 x 210 mm)**, **Letter (8.5 x 11 in)**, **80 mm thermal roll**, **58 mm thermal roll** or **Custom size** (width 40–400 mm, height 50–1200 mm). "A4 / A5 / Letter print the full layout. Thermal rolls print a one-column receipt-style invoice whose length fits the order." | A4 (210 x 297 mm) |
+| | **Font size (px)** | 6–20. | 11 |
+| | **Bold text** | "Prints all text in bold. Helps faint thermal printers." | Off |
+| Branding | **Colours** | **Colour** or **Black & white**. "Black & white prints headings and table headers in black: best for thermal and mono laser printers. Also used by the delivery receipt." | Colour |
+| | **Accent colour** | Colour of headings and table headers. "Follows the store's primary colour (Theme settings)." | `#219202` |
+| | **Show logo** | "Off: the store name is printed instead." | On |
+| | Logo upload | "PNG, JPG, WEBP or GIF, up to 2 MB. A wide logo on a transparent background prints best." Without one: "the Store Settings invoice logo (or store logo) is used." | invoice-logo.png |
+| | **Logo height (px)** | 10–120. | 40 |
+| Content | **Invoice title** | "e.g. Retail Invoice, Tax Invoice, Bill of Supply." | Tax Invoice |
+| | **Header note** | "Printed under the title: tax number, licence number or a short tagline." | GSTIN 24ABCDE1234F1Z5 |
+| | **Footer note** | "Small print at the bottom: terms, return policy or a legal line. Leave empty to print nothing." Up to 300 characters. | This is a computer-generated invoice and does not require a signature. |
+| | **Tax Number** (switch) → **Tax title**, **Tax value** | Prints "title: value" with the store details. "Type the store's tax number: admin documents have no seller to take it from." | GSTIN : 24ABCDE1234F1Z5 |
+| | **Tax summary** | "A table of tax per component and rate (e.g. CGST 2.5%, SGST 2.5%). Printed only when the order has tax." | On |
+| | **Thank-you note** (switch + text) | "A highlighted line at the very end of the invoice." | Thank you for shopping with us. |
+| | **Signature** (switch) → image, **Signature label** | "An authorised signature (uploaded image or a blank line) with a label." Optional scanned signature or stamp, PNG with transparent background, up to 2 MB. | Authorised Signatory |
+
+### Field reference: Delivery Receipt tab
+
+![Delivery Receipt tab](/img/detailed-documentation/invoice-settings-delivery-receipt.webp)
+
+| Field | What it does | Example |
+| :--- | :--- | :--- |
+| **Paper size** | A4, A5, **4 x 6 in shipping label**, 80 mm or 58 mm thermal roll. "4 x 6 in fits shipping label printers." | 80 mm thermal roll |
+| **Font size (px)**, **Bold text** | As on the Invoice tab. | 11 |
+| **Show logo**, logo upload, **Logo height (px)** | "Without a receipt logo the invoice logo is used." A simple black logo prints best on thermal paper. | On |
+| **Show prices** | **Automatic**, **Always** or **Never**. "Automatic: line prices only on cash-on-delivery orders printed on wide paper (the rider collects money). The amount to collect is always shown for cash orders." | Automatic |
+| **Footer note** | Small print at the bottom. | Check the seal before you sign. |
+| **Tax Number** → Tax title, Tax value | As on the Invoice tab. | — |
+| **Product list** | "Off: only the total quantity is printed (parcel label style)." | On |
+| **Signature line** → **Signature label** | "A line for the customer to sign on delivery." | Received by |
+
+### Field reference: POS Invoice and POS Return Invoice tabs
+
+![POS Invoice tab](/img/detailed-documentation/invoice-settings-pos-invoice.webp)
+
+| Field | What it does | Example |
+| :--- | :--- | :--- |
+| **Paper size** | **58 mm**, **80 mm**, **112 mm** or **152 mm thermal roll**, **A4**, **A5**, **Letter** or **Custom size**. "Thermal rolls print a receipt whose length fits the sale." | 80 mm thermal roll |
+| **Font size (px)** | 8–20. | 10 |
+| **Bold text** | All text bold. | On |
+| **Show logo**, upload, **Logo height (px)** | Thermal invoice logo. Without one the store logo is used (on the return receipt: the POS invoice logo, else the store logo). | On |
+| **Store Name**, **Store Address**, **Store phone**, **Store email** | Each switch prints that detail of the seller (store name, address from the seller profile, mobile, email). | All on |
+| **Tax Number** → Tax title, Tax value | "Empty title: the seller's tax name, else GSTIN. Empty value: the seller's own tax number." | — |
+| **Item details** (POS Invoice) | **Detailed** (unit, add-ons and rate per line) or **Compact** (name, quantity and amount only). | Compact |
+| **Receipt title** (POS Return Invoice) | "e.g. Return / Refund, Credit Note. The default title prints in the receipt language." | Credit Note |
+| **Header note**, **Footer note** | Free text above and below. | Exchange within 7 days with bill |
+| **Customer Details** | Customer name and mobile ("Cash Sale" for walk-in customers). | On |
+| **Thank-you note** | A highlighted line at the end. | Visit again! |
+| **Order barcode** / **Return number barcode** | A barcode of the invoice (or return) number at the bottom, for quick look-up at the counter. | On |
+
+![POS Return Invoice tab](/img/detailed-documentation/invoice-settings-pos-return-invoice.webp)
+
+### Tutorial: Print GST tax invoices on A4 and receipts on an 80 mm printer
+*Scenario: the accountant wants "Tax Invoice" with the GST number and a tax table; the riders carry an 80 mm thermal printer.*
+1. Open **Settings** → **Invoice & Receipt Settings**. On the **Invoice** tab keep **Paper size** *A4*.
+2. Set **Invoice title** to `Tax Invoice`. Turn on **Tax Number** and type **Tax title** `GSTIN` and **Tax value** `24ABCDE1234F1Z5`.
+3. Make sure **Tax summary** is on. Turn on **Signature**, upload the stamp and keep the label "Authorised Signatory".
+4. Watch the **Live preview**: the title, GSTIN line, tax table and signature appear. Click **Preview PDF** to check the printed page, then **Save Changes**.
+5. Open the **Delivery Receipt** tab, choose **80 mm thermal roll**, turn **Bold text** on and keep **Show prices** on *Automatic*. Click **Save Changes**.
+
+**Result:** order invoices (admin panel and customer app) print as A4 "Tax Invoice" pages with the GSTIN and a CGST/SGST table; admin delivery boys print compact receipts that show prices only on cash orders.
+
+:::tip Tips & common mistakes
+- Each tab has its own **Save Changes**; switching tabs without saving loses the changes of that tab.
+- These are store defaults. New sellers get a copy; sellers who already exist keep their own settings (they change them in the seller panel).
+- The tax table only appears when the order has tax. If it is empty, check the [Tax Settings](#5-tax-settings-settingstax) rules.
+- Use **Black & white** for thermal and mono laser printers; colour headers print as grey blocks.
+:::
 
 ---
 
