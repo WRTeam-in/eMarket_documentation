@@ -3,7 +3,7 @@ sidebar_position: 9
 title: SEO For Web
 ---
 
-Enabling SEO (Search Engine Optimization) for your eBroker web application requires a VPS server and additional configuration. This guide explains how to set it up.
+Enabling SEO (Search Engine Optimization) for your eMarket web application requires a VPS server and additional configuration. This guide explains how to set it up.
 
 :::warning
 This section is for advanced users who have a VPS server and are familiar with Node.js, npm, and pm2. If you don't need SEO functionality, you can use the [Deployment Without SEO](/docs/website/deploy-website-without-seo) approach instead.
@@ -19,13 +19,28 @@ To enable SEO for your web application:
 
  ![Out Folder](/img/website/images/make-SEO-true.webp)
 
+## What changes when SEO is on
+
+- Pages come from the server with the products, categories, blogs and policy text already inside, so Google can read them.
+- Images are resized and optimized automatically.
+- The website runs as a Node.js app on port 8001 (managed by PM2), not as plain files.
+- Logged-in parts of the website (cart, wishlist, profile) still load in the browser, as before.
+
+:::info Advanced (optional)
+You can add these server settings to the `.env` file on your VPS. None of them are required. Restart PM2 after changing them.
+
+- `SSR_CACHE_TTL` (default `300`): how many seconds to cache settings, theme and modules.
+- `SSR_API_TIMEOUT_MS` (default `4000`): how long (in milliseconds) to wait for the Admin Panel API before falling back to loading the page in the browser.
+- `SSR_PAGES` (default: all pages): a comma-separated list of pages that are allowed to render on the server. Remove a page from the list to turn server rendering off for it, without rebuilding.
+:::
+
 ## Server Requirements
 
 For SEO functionality, you'll need:
 
 - A VPS (Virtual Private Server) with at least 3-4GB of free RAM
 - SSH root access
-- Node.js (version 18 or later) installed
+- Node.js (version 20.9 or later) installed
 - A Linux-based operating system (preferably Debian-based)
 
 ## SEO Benefits

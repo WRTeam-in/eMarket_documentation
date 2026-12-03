@@ -3,62 +3,75 @@ sidebar_position: 11
 title: .htaccess Configuration
 ---
 
-This guide explains how to configure your Apache web server for both static and dynamic (SEO-enabled) deployments of the eBroker web application using .htaccess rules.
+This guide explains how to configure your Apache web server for both static and dynamic (SEO-enabled) deployments of the eMarket web application using .htaccess rules.
 
 ## Apache Configuration (.htaccess)
 
 ### Option 1: Static File Hosting (Default Configuration)
 
+The `.htaccess` file is included in the website package and is copied into the `out/` folder automatically when you run `npm run build`. Upload it along with the other files, since it's a hidden file.
+
 ```
 <IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteBase /
+  RewriteEngine On
+  RewriteBase /
 
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^categories/$ /404.html [L]
-    RewriteRule ^categories/([^/]+)/?$ /categories/[slug].html [L]
+  RewriteRule ^profile/$ /profile.html [L]
+  RewriteRule ^profile$ /profile.html [L]
 
-    RewriteRule ^order-detail/$ /order-detail.html [L]
-    RewriteRule ^order-detail/([^/]+)/?$ /order-detail/[orderid].html [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
 
-    RewriteRule ^product/$ /products.html [L]
-    RewriteRule ^product/([^/]+)/?$ /product/[slug].html [L]
+  RewriteRule ^categories/$ /404.html [L]
+  RewriteRule ^categories/(.+?)/?$ /categories/[...slug].html [L]
 
-    RewriteRule ^profile/orderhistory/$ /profile/orderhistory.html [L]
-    RewriteRule ^profile/orderhistory/([^/]+)/?$ /profile/orderhistory/[orderid].html [L]
+  RewriteRule ^blog/([^/]+)/?$ /blog/[slug].html [L]
 
-    RewriteRule ^profile/$ /profile.html [L]
-    RewriteRule ^profile/activeorders$ /profile/activeorders.html [L]
-    RewriteRule ^profile/address$ /profile/address.html [L]
-    RewriteRule ^profile/notifications$ /profile/notifications.html [L]
-    RewriteRule ^profile/orderhistory$ /profile/orderhistory.html [L]
-    RewriteRule ^profile/transaction$ /profile/transaction.html [L]
-    RewriteRule ^profile/wallethistory$ /profile/wallethistory.html [L]
-    RewriteRule ^profile/wishlist$ /profile/wishlist.html [L]
-    RewriteRule ^404$ /404.html [L]
-    RewriteRule ^about-us$ /about-us.html [L]
-    RewriteRule ^applications$ /applications.html [L]
-    RewriteRule ^brands$ /brands.html [L]
-    RewriteRule ^cancellation-policy$ /cancellation-policy.html [L]
-    RewriteRule ^cart$ /cart.html [L]
-    RewriteRule ^checkout$ /checkout.html [L]
-    RewriteRule ^contact-us$ /contact-us.html [L]
-    RewriteRule ^countries$ /countries.html [L]
-    RewriteRule ^faqs$ /faqs.html [L]
-    RewriteRule ^privacy-policy$ /privacy-policy.html [L]
-    RewriteRule ^products$ /products.html [L]
-    RewriteRule ^profile$ /profile.html [L]
-    RewriteRule ^return-and-exchange-policy$ /return-and-exchange-policy.html [L]
-    RewriteRule ^sellers$ /sellers.html [L]
-    RewriteRule ^shipping-policy$ /shipping-policy.html [L]
-    RewriteRule ^terms-and-conditions$ /terms-and-conditions.html [L]
-    RewriteRule ^web-payment-status$ /web-payment-status.html [L]
+  RewriteRule ^page/$ /404.html [L]
+  RewriteRule ^page/([^/]+)/?$ /page/[slug].html [L]
 
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^order-detail/$ /order-detail.html [L]
+  RewriteRule ^order-detail/([^/]+)/?$ /order-detail/[orderid].html [L]
 
-    RewriteRule ^(.*)$ /index.html [L]
+  RewriteRule ^product/$ /products.html [L]
+  RewriteRule ^product/([^/]+)/?$ /product/[slug].html [L]
+
+  RewriteRule ^profile/orderhistory/$ /profile/orderhistory.html [L]
+  RewriteRule ^profile/orderhistory/([^/]+)/?$ /profile/orderhistory/[orderid].html [L]
+
+  RewriteRule ^profile/activeorders$ /profile/activeorders.html [L]
+  RewriteRule ^profile/address$ /profile/address.html [L]
+  RewriteRule ^profile/notification-setting$ /profile/notification-setting.html [L]
+  RewriteRule ^profile/notifications$ /profile/notifications.html [L]
+  RewriteRule ^profile/orderhistory$ /profile/orderhistory.html [L]
+  RewriteRule ^profile/requested-products$ /profile/requested-products.html [L]
+  RewriteRule ^profile/resetpassword$ /profile/resetpassword.html [L]
+  RewriteRule ^profile/subscription$ /profile/subscription.html [L]
+  RewriteRule ^profile/transaction$ /profile/transaction.html [L]
+  RewriteRule ^profile/wallethistory$ /profile/wallethistory.html [L]
+  RewriteRule ^profile/wishlist$ /profile/wishlist.html [L]
+
+  RewriteRule ^404$ /404.html [L]
+  RewriteRule ^about-us$ /about-us.html [L]
+  RewriteRule ^blogs$ /blogs.html [L]
+  RewriteRule ^applications$ /applications.html [L]
+  RewriteRule ^brands$ /brands.html [L]
+  RewriteRule ^cancellation-policy$ /cancellation-policy.html [L]
+  RewriteRule ^cart$ /cart.html [L]
+  RewriteRule ^checkout$ /checkout.html [L]
+  RewriteRule ^contact-us$ /contact-us.html [L]
+  RewriteRule ^countries$ /countries.html [L]
+  RewriteRule ^faqs$ /faqs.html [L]
+  RewriteRule ^privacy-policy$ /privacy-policy.html [L]
+  RewriteRule ^products$ /products.html [L]
+  RewriteRule ^return-and-exchange-policy$ /return-and-exchange-policy.html [L]
+  RewriteRule ^sellers$ /sellers.html [L]
+  RewriteRule ^shipping-policy$ /shipping-policy.html [L]
+  RewriteRule ^terms-and-conditions$ /terms-and-conditions.html [L]
+  RewriteRule ^web-payment-status$ /web-payment-status.html [L]
+
+  RewriteRule ^.*$ /index.html [L]
 </IfModule>
 ```
 

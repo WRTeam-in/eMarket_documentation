@@ -33,7 +33,9 @@ This guide provides instructions on how to open and run the eMarket website loca
 5. To create a build folder for your project, run:
 
    ```bash
-   npm run export
+   npm run build
    ```
+
+   The build is created in the `out` folder when `NEXT_PUBLIC_SEO` is not `"true"`, and in the `.next/standalone/` folder when it is `"true"`.
 
    ![Build Folder](/img/website/images/nextjs-build-folder.webp)

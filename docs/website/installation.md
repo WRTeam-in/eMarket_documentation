@@ -10,8 +10,8 @@ This guide will walk you through the process of installing and setting up the eM
 
 Before you begin, make sure your system meets the following requirements:
 
-- Node.js (version 14.x or higher)
-- npm (version 6.x or higher)
+- Node.js (version 20.9 or higher)
+- npm (comes with Node.js)
 - Git (optional, for version control)
 
 ## Installation Steps
@@ -44,7 +44,7 @@ These commands should display the installed versions of Node.js and npm.
 Open your terminal/command prompt and navigate to the extracted project directory:
 
 ```bash
-cd path/to/egroccer-website
+cd path/to/your-website-folder
 ```
 
 ### 5. Install Dependencies
@@ -59,21 +59,7 @@ This command will install all the packages listed in the `package.json` file.
 
 ### 6. Configure Environment Variables
 
-Create a `.env` file in the root directory of your project:
-
-```bash
-cp .env.example .env
-```
-
-If there's no `.env.example` file, create a new `.env` file and add the required environment variables:
-
-```
-NEXT_PUBLIC_API_URL=your_api_url
-NEXT_PUBLIC_SITE_URL=your_site_url
-# Add other required environment variables
-```
-
-Make sure to update these values according to your setup. See [Environment Variables Setup](./setup-env-variables.md) for more details.
+Open the `.env` file in the project root and fill in the values. See [Environment Variables Setup](./setup-env-variables.md).
 
 ### 7. Firebase Configuration (Optional)
 
@@ -94,10 +80,10 @@ This will start the Next.js development server, usually at http://localhost:3000
 When you're ready to deploy, create an optimized production build:
 
 ```bash
-npm run export
+npm run build
 ```
 
-This will generate the static files in the `out` directory that you can deploy to any static hosting service.
+If `NEXT_PUBLIC_SEO` is not set to `"true"`, this will generate the static files in the `out` directory that you can deploy to any static hosting service. If `NEXT_PUBLIC_SEO` is set to `"true"`, the build output goes to the `.next/standalone/` directory instead.
 
 ## Verify Installation
 
