@@ -521,9 +521,9 @@ const TOPICS = [
   },
   {
     icon: "smartphone",
-    title: "Flutter 3.47.2 Modern App Architecture",
+    title: "Flutter 3.50.1 Modern App Architecture",
     description:
-      "Customer App and Delivery Partner App upgraded to Flutter 3.47.2 for superior rendering performance, smoother 120Hz scrolling, and OS security.",
+      "Customer App and Delivery Partner App upgraded to Flutter 3.50.1 for superior rendering performance, smoother 120Hz scrolling, and OS security.",
   },
   {
     icon: "globe",
