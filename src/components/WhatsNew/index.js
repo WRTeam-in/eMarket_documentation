@@ -2,26 +2,31 @@ import React from "react";
 import Link from "@docusaurus/Link";
 import styles from "./styles.module.css";
 
-const RELEASE = { version: "4.0.3", date: "22 Oct 2026" };
+const RELEASE = { version: "4.0.4", date: "2 Dec 2026" };
 
 const ITEMS = [
-  { emoji: "📍", title: "Live Delivery Tracking", text: "Customers watch the delivery boy move on the map in real time, along the road route." },
-  { emoji: "🗺️", title: "OpenStreetMap Support", text: "Choose free OpenStreetMap or Google Maps for the apps from the Admin Panel." },
-  { emoji: "🧾", title: "One-Screen Cart & Checkout", text: "Cart and checkout combined into a single screen in the Customer App and Website." },
-  { emoji: "🎙️", title: "Multi-Product Voice Search", text: "Say several products in one sentence and search for all of them at once." },
-  { emoji: "🔎", title: "Search from Home", text: "Search products right from the home screen, without opening a new page." },
-  { emoji: "🔁", title: "Out-of-Stock Replacements", text: "Swap out-of-stock cart items for similar products." },
-  { emoji: "🛒", title: "Abandoned Carts", text: "Sellers follow up on abandoned carts from the Seller Panel and Partner App." },
-  { emoji: "🏙️", title: "Multi-City Delivery Boys", text: "Delivery boys can serve more than one city." },
-  { emoji: "✨", title: "Liquid Glass on iOS 26", text: "The Customer App takes on Apple's Liquid Glass look on iOS 26 and later." },
-  { emoji: "🌙", title: "Redesigned Panels", text: "Modern Admin, Seller and Delivery Boy panels with dark mode and full RTL support." },
-  { emoji: "🚀", title: "Laravel 12 & Next.js 16", text: "Backend and Website upgraded for performance, security and long-term support." },
+  { emoji: "🏗️", title: "Home Builder", text: "Drag-and-drop, module-wise home pages with category tabs, templates, scheduling, live preview, header themes and module colours." },
+  { emoji: "📄", title: "Page Builder", text: "Custom landing pages with banners, sliders, product rows, category tiles and seller tiles." },
+  { emoji: "🧾", title: "Advanced Tax", text: "Address-based tax with itemised breakdowns and configurable tax titles on invoices, receipts and POS." },
+  { emoji: "💼", title: "Seller Commission", text: "Commission set per seller and per seller category, fixed when the order is placed." },
+  { emoji: "🎟️", title: "Hidden & User-Specific Promo Codes", text: "Promo codes that stay hidden or work only for chosen customers." },
+  { emoji: "🛵", title: "Auto-Assign Delivery Boys", text: "Orders go to delivery boys automatically, based on your assignment logic." },
+  { emoji: "🔐", title: "Delivery OTP", text: "Customers confirm delivery with an OTP, which they can regenerate." },
+  { emoji: "📦", title: "Parcel Tracking", text: "Courier name, tracking number and tracking link for parcel deliveries." },
+  { emoji: "📊", title: "12 New Reports", text: "Seller filters, KPIs, charts and CSV export in the Admin Panel." },
+  { emoji: "🧮", title: "Redesigned POS", text: "Barcode scanning, keyboard shortcuts, cash registers, returns and reports, on any screen size." },
+  { emoji: "✅", title: "Setup Checklist & System Status", text: "Track setup progress and check server health from the Admin Panel." },
+  { emoji: "📱", title: "Flutter 3.50.1", text: "Customer App and Partner App upgraded to Flutter 3.50.1, Kotlin 2.4.21 and Android Gradle 9.1.1." },
 ];
 
 const EARLIER = [
+  "📍 Live Delivery Tracking",
+  "🗺️ OpenStreetMap Support",
+  "🧾 One-Screen Cart & Checkout",
+  "🎙️ Multi-Product Voice Search",
+  "✨ Liquid Glass on iOS 26",
   "⚡ Quick Delivery (15 & 30 min)",
   "🍔 Food Delivery Module",
-  "📱 Flutter 3.47.2",
   "🎨 Module-Wise Theme Colors",
   "🛠️ Seller-Level Attributes",
   "🖼️ WebP Images",

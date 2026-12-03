@@ -12,17 +12,17 @@ Follow that guide first, then return here for the eMarket-specific versions and 
 
 ## Required Versions
 
-The common guide installs the latest Flutter and JDK. eMarket **4.0.3** is built and tested against these specific versions:
+The common guide installs the latest Flutter and JDK. eMarket **4.0.4** is built and tested against these specific versions:
 
 | Component | Version |
 | --------- | ------- |
-| Flutter | 3.47.8 |
+| Flutter | 3.50.1 |
 | JDK | 25 |
-| Kotlin | 2.4.0 |
-| AGP | 9.1.0 |
+| Kotlin | 2.4.21 |
+| AGP | 9.1.1 |
 | Gradle | gradle-9.5.1-all.zip |
 
-The partner app uses the same Flutter, JDK and Gradle as the customer app, but its own Kotlin and AGP versions. Using a different Flutter or JDK version is the most common cause of build failures. If you are on an older eMarket release, check the [Version Compatibility Table](../changelog/version-compatibility.md) for the matching versions.
+The partner app uses the same Flutter, JDK, Kotlin, AGP and Gradle versions as the customer app. Using a different Flutter or JDK version is the most common cause of build failures. If you are on an older eMarket release, check the [Version Compatibility Table](../changelog/version-compatibility.md) for the matching versions.
 
 ## Verify Your Setup
 

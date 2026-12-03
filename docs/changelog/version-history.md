@@ -6,6 +6,44 @@ sidebar_position: 1
 
 This page lists all released versions of the eMarket platform with release dates and key changes. For the Flutter, Kotlin, AGP, Gradle and JDK versions each release needs, see the [Version Compatibility Table](./version-compatibility.md).
 
+## Version 4.0.4 - 2 December 2026
+
+- <span class="label label-added">ADDED</span> Home Builder with drag-and-drop module-wise home page creation, category tabs, templates, scheduling, live preview, header themes and module colours (Admin Panel, Website, Customer App)
+- <span class="label label-added">ADDED</span> Page Builder for creating custom landing pages with banners, sliders, product rows, category tiles and seller tiles (Admin Panel, Website, Customer App)
+- <span class="label label-added">ADDED</span> Advanced tax system with address-based tax calculation and itemised tax breakdown (Admin Panel, Seller Panel, Customer App, Partner App)
+- <span class="label label-added">ADDED</span> Configurable tax titles and values on invoices, receipts and POS invoices (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Seller-wise and seller-category-wise commission configuration (Admin Panel, Partner App)
+- <span class="label label-added">ADDED</span> Hidden promo codes and user-specific promo codes (Admin Panel, Customer App, Website)
+- <span class="label label-added">ADDED</span> Automatic delivery boy assignment based on configured assignment logic (Admin Panel, Partner App)
+- <span class="label label-added">ADDED</span> Delivery OTP verification with OTP regeneration (Admin Panel, Customer App, Partner App)
+- <span class="label label-added">ADDED</span> External parcel tracking with courier name, tracking number and tracking link (Admin Panel, Customer App, Partner App)
+- <span class="label label-added">ADDED</span> Seller category access control for all or selected categories (Admin Panel, Partner App)
+- <span class="label label-added">ADDED</span> 12 new reports with seller filters, KPIs, charts and CSV export (Admin Panel)
+- <span class="label label-added">ADDED</span> System Status page, Setup Checklist and setup progress tracking (Admin Panel)
+- <span class="label label-added">ADDED</span> Abandoned cart listing, Logs page with retention settings and demo mode with read-only panels (Admin Panel)
+- <span class="label label-added">ADDED</span> Verified email and mobile number changes, and SMS OTP auto-fill support on Android (Customer App)
+- <span class="label label-added">ADDED</span> Seller announcements and delivery receipt PDF generation (Admin Panel, Partner App)
+- <span class="label label-improved">IMPROVED</span> POS with barcode scanning, keyboard shortcuts, cash registers, returns, tax management and reports, optimised for all screen sizes (Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Admin and Seller Panel redesign with new login pages, topic-wise Store Settings, single-page or stepper-based product forms, redesigned Payment Methods, Product Ratings and City pages (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Custom staff roles and user management for sellers, with individual report permissions for admin roles (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Seller and delivery boy registration workflows with approval, rejection reasons, blocking, resubmission, multiple city support and deleted sellers tab (Admin Panel, Seller Panel, Partner App, Website)
+- <span class="label label-improved">IMPROVED</span> Shared UI components and improved mobile readability across order and notification pages (Admin Panel, Seller Panel, Delivery Boy Panel)
+- <span class="label label-improved">IMPROVED</span> Notifications for deleted orders (Admin Panel)
+- <span class="label label-improved">IMPROVED</span> API and dashboard performance through lookup caching and database indexing (Backend)
+- <span class="label label-improved">IMPROVED</span> Seller commission applied consistently across all modules and fixed at the time of order placement (Backend)
+- <span class="label label-improved">IMPROVED</span> Login and account security with Firebase token verification, OTP attempt limits and re-verification before account deletion (Customer App)
+- <span class="label label-improved">IMPROVED</span> Account security with current password verification for email and password changes, 8-character rider password requirements and protected rider commission fields (Partner App)
+- <span class="label label-improved">IMPROVED</span> File upload restrictions to images and PDF files up to 5 MB (Customer App, Partner App)
+- <span class="label label-improved">IMPROVED</span> Paystack hosted checkout, iOS subscription purchase retry, App Store receipt verification and promo code re-validation at checkout (Customer App)
+- <span class="label label-improved">IMPROVED</span> Forward-only order status updates, admin attributes in variant picker, translated error messages and account deletion confirmations (Partner App)
+- <span class="label label-updated">UPDATED</span> Flutter upgraded to version 3.50.1 (Customer App, Partner App)
+- <span class="label label-updated">UPDATED</span> TinyMCE upgraded to version 8.10.2 (Admin Panel)
+- <span class="label label-updated">UPDATED</span> Material UI migration, new rich text editor, Android Gradle upgraded to version 9.1.1 and Kotlin to version 2.4.21 (Customer App, Partner App)
+- <span class="label label-updated">UPDATED</span> Support for the new payment methods format (Customer App)
+- <span class="label label-fixed">FIXED</span> Phone number leading zero, prescription image grouping, empty-screen crashes, seller phone display on old orders and form field limits (Customer App)
+- <span class="label label-fixed">FIXED</span> Dark mode colours, attribute text display and stuck order status picker (Partner App)
+- <span class="label label-fixed">SECURITY</span> Strengthened route protection across the system (Backend, Customer App, Partner App, Website)
+
 ## Version 4.0.3 - 3 November 2026
 
 - <span class="label label-added">ADDED</span> Food item customisation directly from Quick View (Website)
