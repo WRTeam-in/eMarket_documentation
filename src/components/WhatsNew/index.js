@@ -2,24 +2,28 @@ import React from "react";
 import Link from "@docusaurus/Link";
 import styles from "./styles.module.css";
 
-const RELEASE = { version: "4.0.4", date: "2 Dec 2026" };
+const RELEASE = { version: "4.0.5", date: "TODO: release date" };
 
 const ITEMS = [
-  { emoji: "🏗️", title: "Home Builder", text: "Drag-and-drop, module-wise home pages with category tabs, templates, scheduling, live preview, header themes and module colours." },
-  { emoji: "📄", title: "Page Builder", text: "Custom landing pages with banners, sliders, product rows, category tiles and seller tiles." },
-  { emoji: "🧾", title: "Advanced Tax", text: "Address-based tax with itemised breakdowns and configurable tax titles on invoices, receipts and POS." },
-  { emoji: "💼", title: "Seller Commission", text: "Commission set per seller and per seller category, fixed when the order is placed." },
-  { emoji: "🎟️", title: "Hidden & User-Specific Promo Codes", text: "Promo codes that stay hidden or work only for chosen customers." },
-  { emoji: "🛵", title: "Auto-Assign Delivery Boys", text: "Orders go to delivery boys automatically, based on your assignment logic." },
-  { emoji: "🔐", title: "Delivery OTP", text: "Customers confirm delivery with an OTP, which they can regenerate." },
-  { emoji: "📦", title: "Parcel Tracking", text: "Courier name, tracking number and tracking link for parcel deliveries." },
-  { emoji: "📊", title: "12 New Reports", text: "Seller filters, KPIs, charts and CSV export in the Admin Panel." },
-  { emoji: "🧮", title: "Redesigned POS", text: "Barcode scanning, keyboard shortcuts, cash registers, returns and reports, on any screen size." },
-  { emoji: "✅", title: "Setup Checklist & System Status", text: "Track setup progress and check server health from the Admin Panel." },
-  { emoji: "📱", title: "Flutter 3.50.1", text: "Customer App and Partner App upgraded to Flutter 3.50.1, Kotlin 2.4.21 and Android Gradle 9.1.1." },
+  { emoji: "💬", title: "Live Chat", text: "Chat between customers, sellers, delivery boys and the store, with photos, videos, voice and documents." },
+  { emoji: "🤖", title: "AI Providers", text: "Connect OpenAI, Claude, Gemini or another provider and control how sellers use it." },
+  { emoji: "✍️", title: "Write with AI", text: "Create product descriptions, promo codes and message templates in seconds." },
+  { emoji: "🎬", title: "Scroll & Shop", text: "Sellers post short videos with their products attached. Customers watch, like, save, share and report them, and buy right from the video." },
 ];
 
 const EARLIER = [
+  "🏗️ Home Builder",
+  "📄 Page Builder",
+  "🧾 Advanced Tax",
+  "💼 Seller Commission",
+  "🎟️ Hidden & User-Specific Promo Codes",
+  "🛵 Auto-Assign Delivery Boys",
+  "🔐 Delivery OTP",
+  "📦 Parcel Tracking",
+  "📊 12 New Reports",
+  "🧮 Redesigned POS",
+  "✅ Setup Checklist & System Status",
+  "📱 Flutter 3.50.1",
   "📍 Live Delivery Tracking",
   "🗺️ OpenStreetMap Support",
   "🧾 One-Screen Cart & Checkout",

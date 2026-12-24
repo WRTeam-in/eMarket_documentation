@@ -4,6 +4,10 @@ sidebar_position: 10
 
 # Gemini API Integration Guide
 
+:::info
+From version 4.0.5, AI providers including Gemini are set up on the [AI Settings](./ai-settings.md) page.
+:::
+
 eMarket uses Google **Gemini** (AI) to write product descriptions and blog content, and to fill in translations (the **Translate Empty Fields** / **Translate & Overwrite** buttons on multi-language fields). This guide shows how to generate a **Gemini API Key** and add it to the admin panel.
 Reference: [Google Gemini API Docs](https://ai.google.dev/gemini-api/docs)
 
