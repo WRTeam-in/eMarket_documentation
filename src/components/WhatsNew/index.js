@@ -2,24 +2,29 @@ import React from "react";
 import Link from "@docusaurus/Link";
 import styles from "./styles.module.css";
 
-const RELEASE = { version: "4.0.4", date: "2 Dec 2026" };
+const RELEASE = { version: "4.0.5", date: "24 Dec 2026" };
 
 const ITEMS = [
-  { emoji: "🏗️", title: "Home Builder", text: "Drag-and-drop, module-wise home pages with category tabs, templates, scheduling, live preview, header themes and module colours." },
-  { emoji: "📄", title: "Page Builder", text: "Custom landing pages with banners, sliders, product rows, category tiles and seller tiles." },
-  { emoji: "🧾", title: "Advanced Tax", text: "Address-based tax with itemised breakdowns and configurable tax titles on invoices, receipts and POS." },
-  { emoji: "💼", title: "Seller Commission", text: "Commission set per seller and per seller category, fixed when the order is placed." },
-  { emoji: "🎟️", title: "Hidden & User-Specific Promo Codes", text: "Promo codes that stay hidden or work only for chosen customers." },
-  { emoji: "🛵", title: "Auto-Assign Delivery Boys", text: "Orders go to delivery boys automatically, based on your assignment logic." },
-  { emoji: "🔐", title: "Delivery OTP", text: "Customers confirm delivery with an OTP, which they can regenerate." },
-  { emoji: "📦", title: "Parcel Tracking", text: "Courier name, tracking number and tracking link for parcel deliveries." },
-  { emoji: "📊", title: "12 New Reports", text: "Seller filters, KPIs, charts and CSV export in the Admin Panel." },
-  { emoji: "🧮", title: "Redesigned POS", text: "Barcode scanning, keyboard shortcuts, cash registers, returns and reports, on any screen size." },
-  { emoji: "✅", title: "Setup Checklist & System Status", text: "Track setup progress and check server health from the Admin Panel." },
-  { emoji: "📱", title: "Flutter 3.50.1", text: "Customer App and Partner App upgraded to Flutter 3.50.1, Kotlin 2.4.21 and Android Gradle 9.1.1." },
+  { emoji: "💬", title: "Real-Time Chat", text: "Chat with attachments and read receipts, in the apps and all three panels." },
+  { emoji: "🎬", title: "Reels & Product Videos", text: "Reels and product videos with likes, views and reporting, plus separate videos for each variant." },
+  { emoji: "🎡", title: "Spin the Wheel & Scratch Cards", text: "Spin the Wheel and Scratch Cards for customers in the Customer App." },
+  { emoji: "💰", title: "Wallet Cashback Promo Codes", text: "Promo codes that give customers cashback in their wallet." },
+  { emoji: "🔔", title: "Stock, Price & Cart Alerts", text: "Back-in-stock alerts, price-drop alerts and abandoned cart reminders." },
+  { emoji: "🏪", title: "Seller Store Pages", text: "Seller store pages in the Customer App and on the Website." },
+  { emoji: "🛵", title: "Rider Management", text: "Rider selection, bulk assignment, cash settlement and live tracking." },
+  { emoji: "🧭", title: "My Route", text: "A route page with a live map in the Delivery Boy Panel, plus suggested order groups." },
+  { emoji: "🤖", title: "Write with AI", text: "AI providers and Write with AI in the Admin and Seller Panels." },
+  { emoji: "🚚", title: "Shiprocket Add-on", text: "Shiprocket add-on and a new Add-on Manager in the Admin and Seller Panels." },
+  { emoji: "🛡️", title: "Zone Super Admin", text: "An Admin Panel role with zone-only access." },
+  { emoji: "📊", title: "Reports & Dashboards", text: "Reports Overview, scheduled email reports, saved views and custom dashboards." },
 ];
 
 const EARLIER = [
+  "🏗️ Home Builder",
+  "📄 Page Builder",
+  "🧾 Advanced Tax",
+  "🔐 Delivery OTP",
+  "🧮 Redesigned POS",
   "📍 Live Delivery Tracking",
   "🗺️ OpenStreetMap Support",
   "🧾 One-Screen Cart & Checkout",

@@ -6,6 +6,48 @@ sidebar_position: 1
 
 This page lists all released versions of the eMarket platform with release dates and key changes. For the Flutter, Kotlin, AGP, Gradle and JDK versions each release needs, see the [Version Compatibility Table](./version-compatibility.md).
 
+## Version 4.0.5 - 24 December 2026
+
+- <span class="label label-added">ADDED</span> Real-time chat with attachments (Customer App, Partner App, Admin Panel, Seller Panel, Delivery Boy Panel)
+- <span class="label label-added">ADDED</span> Chat read receipts (Customer App, Partner App, Admin Panel, Seller Panel, Delivery Boy Panel)
+- <span class="label label-added">ADDED</span> Reels and product videos with likes, views and reporting (Customer App, Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Variant-wise product videos (Customer App, Website, Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Spin the Wheel and Scratch Cards (Customer App, Admin Panel)
+- <span class="label label-added">ADDED</span> Wallet cashback promo codes (Customer App, Admin Panel)
+- <span class="label label-added">ADDED</span> Back-in-stock and price-drop alerts (Customer App, Admin Panel)
+- <span class="label label-added">ADDED</span> Abandoned cart reminders (Customer App, Admin Panel)
+- <span class="label label-added">ADDED</span> Seller store pages (Customer App, Website, Seller Panel)
+- <span class="label label-added">ADDED</span> Rider selection and bulk assignment (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Rider cash settlement and live tracking (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Google Maps billing alerts (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Suggested order groups (Admin Panel, Seller Panel, Delivery Boy Panel)
+- <span class="label label-added">ADDED</span> My Route page with live map (Delivery Boy Panel)
+- <span class="label label-added">ADDED</span> Product review status with resubmission (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Estimated earnings and Getting Started Checklist (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Translations Grid and Rating Moderation (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> AI providers and Write with AI (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Shiprocket add-on and Add-on Manager (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Activity logs with sign-in tracking (Admin Panel, Seller Panel)
+- <span class="label label-added">ADDED</span> Zone Super Admin with zone-only access (Admin Panel)
+- <span class="label label-added">ADDED</span> Cron Jobs and Database Backup (Admin Panel)
+- <span class="label label-added">ADDED</span> Notification Settings and Maintenance Mode (Admin Panel)
+- <span class="label label-added">ADDED</span> SMS OTP gateways and SMS templates (Customer App, Admin Panel)
+- <span class="label label-added">ADDED</span> Razorpay payment webhook (Backend)
+- <span class="label label-improved">IMPROVED</span> Advanced order filters and bulk actions (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> New order sounds and Previous/Next navigation (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Order tabs, status chips and bulk status updates (Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Seller-wise invoices with business details and numbering (Customer App, Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Bulk invoice and receipt downloads (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Combined PDF and direct printing (Admin Panel, Seller Panel, Delivery Boy Panel)
+- <span class="label label-improved">IMPROVED</span> Order search with date and status filters (Customer App, Website)
+- <span class="label label-improved">IMPROVED</span> Reports Overview and scheduled email reports (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Saved views and custom dashboards (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Inline stock editing and low-stock alerts (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Autosaved product drafts (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Calendar, fireworks and moving image effects (Customer App, Website, Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Quick Search and Staff Notes (Admin Panel, Seller Panel)
+- <span class="label label-improved">IMPROVED</span> Auto app icon, install name and link preview (Admin Panel, Seller Panel, Delivery Boy Panel)
+
 ## Version 4.0.4 - 2 December 2026
 
 - <span class="label label-added">ADDED</span> Home Builder with drag-and-drop module-wise home page creation, category tabs, templates, scheduling, live preview, header themes and module colours (Admin Panel, Website, Customer App)

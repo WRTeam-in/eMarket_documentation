@@ -12,7 +12,7 @@ Follow that guide first, then return here for the eMarket-specific versions and 
 
 ## Required Versions
 
-The common guide installs the latest Flutter and JDK. eMarket **4.0.4** is built and tested against these specific versions:
+The common guide installs the latest Flutter and JDK. eMarket **4.0.5** is built and tested against these specific versions:
 
 | Component | Version |
 | --------- | ------- |
